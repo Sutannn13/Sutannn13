@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="How I build: From database schema to deployed product across Data and Domain, API and Automation, and Product Interface.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-label="How I build: Web Developer Intern at PT Kamiko Cipta Solusi building backend APIs, workflows, and web interfaces across Data and Domain, API and Automation, and Product Interface.">
   <style>
     @keyframes floatA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
     @keyframes floatB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-11px); } }
@@ -59,7 +59,7 @@
   <rect x="0.75" y="0.75" width="1198.5" height="428.5" rx="12" fill="#f1ece3" stroke="#d6cfc2" stroke-width="1.15"/><line x1="16" y1="1.6" x2="1184" y2="1.6" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1"/>
 
   <text x="48" y="64" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5" fill="#161614">From database schema to deployed product.</text>
-  <text x="48" y="96" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" fill="#4a4741">Information Technology student and backend-focused full-stack developer in Depok, Indonesia. Turning manual</text>
+  <text x="48" y="96" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" fill="#4a4741">Web Developer Intern at PT Kamiko Cipta Solusi and final-year IT student in Depok, Indonesia. Turning manual</text>
   <text x="48" y="120" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" fill="#4a4741">processes and scattered operational data into dependable APIs, workflows, and clear web interfaces.</text>
   <line x1="48" y1="146" x2="1152" y2="146" stroke="#d6cfc2" stroke-width="1"/>
 
@@ -96,7 +96,7 @@
 
   <g text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">
     <text x="210" y="368" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="#161614">Data &amp; Domain</text>
-    <text x="210" y="394" font-size="14.5" fill="#4a4741">MySQL · Supabase · Schema Design</text>
+    <text x="210" y="394" font-size="14.5" fill="#4a4741">PostgreSQL · MySQL · Supabase</text>
 
     <text x="600" y="368" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="#161614">API &amp; Automation</text>
     <text x="600" y="394" font-size="14.5" fill="#4a4741">Laravel · PHP · REST API · Workflows</text>

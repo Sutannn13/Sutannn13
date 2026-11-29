@@ -12,7 +12,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
-    <img src="./assets/architecture-dark.svg" width="100%" alt="From database schema to deployed product: 3D isometric system architecture connecting Data and Domain, API and Automation, and Product Interface." />
+    <img src="./assets/architecture-dark.svg" width="100%" alt="Web Developer Intern at PT Kamiko Cipta Solusi: 3D isometric system architecture connecting Data and Domain, API and Automation, and Product Interface." />
   </picture>
 </div>
 

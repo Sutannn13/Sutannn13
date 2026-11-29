@@ -337,7 +337,7 @@ def build_architecture_svg(t: dict) -> str:
     s3_p2 = studio_prism(990, 267, 54, 25, 11, "slate", t)
     s3_p3 = studio_prism(990, 238, 44, 20, 11, "brass", t)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="How I build: From database schema to deployed product across Data and Domain, API and Automation, and Product Interface.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="How I build: Web Developer Intern at PT Kamiko Cipta Solusi building backend APIs, workflows, and web interfaces across Data and Domain, API and Automation, and Product Interface.">
   <style>
     @keyframes floatA {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-7px); }} }}
     @keyframes floatB {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-11px); }} }}
@@ -367,7 +367,7 @@ def build_architecture_svg(t: dict) -> str:
   {quiet_panel_frame(w, h, t, surface=t['surface_deep'])}
 
   <text x="48" y="64" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-0.5" fill="{t['text_primary']}">From database schema to deployed product.</text>
-  <text x="48" y="96" font-family="{SANS}" font-size="16" fill="{t['text_secondary']}">Information Technology student and backend-focused full-stack developer in Depok, Indonesia. Turning manual</text>
+  <text x="48" y="96" font-family="{SANS}" font-size="16" fill="{t['text_secondary']}">Web Developer Intern at PT Kamiko Cipta Solusi and final-year IT student in Depok, Indonesia. Turning manual</text>
   <text x="48" y="120" font-family="{SANS}" font-size="16" fill="{t['text_secondary']}">processes and scattered operational data into dependable APIs, workflows, and clear web interfaces.</text>
   <line x1="48" y1="146" x2="{w-48}" y2="146" stroke="{t['border']}" stroke-width="1"/>
 
@@ -404,7 +404,7 @@ def build_architecture_svg(t: dict) -> str:
 
   <g text-anchor="middle" font-family="{SANS}">
     <text x="210" y="368" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="{t['text_primary']}">Data &amp; Domain</text>
-    <text x="210" y="394" font-size="14.5" fill="{t['text_secondary']}">MySQL · Supabase · Schema Design</text>
+    <text x="210" y="394" font-size="14.5" fill="{t['text_secondary']}">PostgreSQL · MySQL · Supabase</text>
 
     <text x="600" y="368" font-size="19.5" font-weight="700" letter-spacing="-0.3" fill="{t['text_primary']}">API &amp; Automation</text>
     <text x="600" y="394" font-size="14.5" fill="{t['text_secondary']}">Laravel · PHP · REST API · Workflows</text>
@@ -698,10 +698,10 @@ def build_stack_monument_svg(t: dict) -> str:
         )
 
     stack_rows = [
-        ("01", "Backend systems", "Laravel · PHP · REST API · MySQL · API testing"),
-        ("02", "Product interface", "TypeScript · JavaScript · Next.js · Tailwind CSS"),
-        ("03", "Workflow & ops", "Git · GitHub Actions · Postman · Figma · Deployment"),
-        ("04", "Extending next", "Supabase · Realtime data · Automated testing · System design"),
+        ("01", "Backend systems", "Laravel 12 · PHP · REST API · PostgreSQL · MySQL"),
+        ("02", "Product interface", "TypeScript · React · Next.js · Tailwind CSS"),
+        ("03", "Workflow & ops", "Git · GitHub Actions · Laravel Reverb · Postman"),
+        ("04", "Extending next", "Supabase · Realtime systems · Automated testing"),
     ]
     rows_svg: list[str] = []
     for idx, (num, label, tools) in enumerate(stack_rows):
@@ -861,7 +861,7 @@ def build_footer_svg(t: dict) -> str:
         cls = "wave-a" if i % 2 == 0 else "wave-b"
         waves.append(f'<path d="{d}" fill="none" stroke="{stroke_c}" stroke-width="{sw}" opacity="{op:.2f}" class="{cls}"/>')
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Closing invitation: Observe the problem, Design the flow, Ship the system. Open for junior roles, internships, and product collaborations.">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Closing invitation: Observe the problem, Design the flow, Ship the system. Web Developer Intern at PT Kamiko Cipta Solusi, open to focused product collaborations.">
   <style>
     @keyframes driftA {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(-34px); }} }}
     @keyframes driftB {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(34px); }} }}
@@ -883,7 +883,7 @@ def build_footer_svg(t: dict) -> str:
     {''.join(waves)}
   </g>
   <text x="600" y="66" text-anchor="middle" font-family="{SERIF}" font-size="30" font-weight="700" letter-spacing="-0.4" fill="{t['text_primary']}">Observe the problem · Design the flow · Ship the system</text>
-  <text x="600" y="100" text-anchor="middle" font-family="{SANS}" font-size="16" fill="{t['text_secondary']}">Open to junior backend or full-stack roles, internships, and focused product builds.</text>
+  <text x="600" y="100" text-anchor="middle" font-family="{SANS}" font-size="15.5" fill="{t['text_secondary']}">Web Developer Intern at PT Kamiko Cipta Solusi. Open to focused product collaborations and technical discussions.</text>
   <text x="600" y="128" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{t['text_muted']}">Sutan Arlie Johan · Depok, Indonesia · sutanarliejohan@gmail.com</text>
 </svg>
 """

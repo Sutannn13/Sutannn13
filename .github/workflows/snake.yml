@@ -1,4 +1,4 @@
-# Generates dual-theme contribution snake SVGs matching the Architectural Kinetic Studio palette.
+# Generates dual-theme contribution snake SVGs matching the High-Bit JRPG Guild / Observatory palette.
 name: Refresh contribution snake
 
 on:
@@ -20,8 +20,8 @@ jobs:
         with:
           github_user_name: Sutannn13
           outputs: |
-            assets/snake-light.svg?palette=github-light&color_snake=%23b5451b&color_dots=%23eee9df,%23e2c7b8,%23d69d83,%23c76d49,%23b5451b
-            assets/snake-dark.svg?palette=github-dark&color_snake=%23e57a52&color_dots=%231c2028,%233b2720,%23663829,%239e4f34,%23e57a52
+            assets/snake-light.svg?palette=github-light&color_snake=%23ad3f18&color_dots=%23ebe1cc,%23dfd0b0,%23cfa66e,%23c47435,%23ad3f18
+            assets/snake-dark.svg?palette=github-dark&color_snake=%23f0b954&color_dots=%23141824,%23362a1d,%23664924,%23ab782f,%23f0b954
 
       - name: Commit updated contribution snakes
         run: |

@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="Selected work: 6 verified builds · 1 live production">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 58" width="1200" height="58" role="img" aria-label="Section 02: Quest Board (6 verified builds · 1 live realm)">
+  <title>Section 02: Quest Board (6 verified builds · 1 live realm)</title>
   <style>
-    @keyframes vernier { 0% { transform: translateX(0px); } 50% { transform: translateX(240px); } 100% { transform: translateX(0px); } }
-    .vn { animation: vernier 9s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    @media (prefers-reduced-motion: reduce) { .vn { animation: none !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
-  <line x1="0" y1="48" x2="1200" y2="48" stroke="#2b323f" stroke-width="1.2"/>
-  <rect x="0" y="46.8" width="84" height="2.6" fill="#e57a52" class="vn"/>
-  <text x="0" y="34" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#e57a52">02</text>
-  <text x="38" y="36" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6" fill="#f3efe6">Selected work</text>
-  <text x="1200" y="34" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#969187">6 verified builds · 1 live production</text>
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="12" width="44" height="28" fill="#d9a245"/>
+    <rect x="2" y="14" width="40" height="24" fill="#0f121b"/>
+    <rect x="0" y="48" width="1200" height="2" fill="#262f45"/>
+    <rect x="0" y="46" width="148" height="4" fill="#d9a245"/>
+    <rect x="148" y="46" width="8" height="4" fill="#fae09b"/>
+  </g>
+  <text x="22" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f0b954">02</text>
+  <text x="58" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#f5eedc">Quest Board</text>
+  <text x="1196" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9a9384">6 verified builds · 1 live realm</text>
 </svg>

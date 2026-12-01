@@ -1,75 +1,148 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Repository language distribution and working stack: 20 original public repositories (22 total). TypeScript 9, JavaScript 4, Python 2, CSS 2, PHP 1, Blade 1, HTML 1.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Language distribution and Working Grimoire stack">
+  <title>Language distribution and Working Grimoire stack</title>
   <style>
-    @keyframes barBreath { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-    @keyframes datumSweep {
-      0% { transform: translateX(0px); opacity: 0.25; }
-      50% { transform: translateX(460px); opacity: 0.95; }
-      100% { transform: translateX(0px); opacity: 0.25; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
-    @keyframes rowGlide {
-      0% { transform: translateX(0px); opacity: 0.2; }
-      50% { transform: translateX(418px); opacity: 0.9; }
-      100% { transform: translateX(0px); opacity: 0.2; }
-    }
-    .bar-col { animation: barBreath 5.0s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    .datum { animation: datumSweep 7.6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    .row-scan { animation: rowGlide 7.0s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    @media (prefers-reduced-motion: reduce) { .bar-col, .datum, .row-scan { animation: none !important; } }
   </style>
-  <defs>
-    <filter id="sblur" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-    </filter>
-    <linearGradient id="sl-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b4556"/><stop offset="100%" stop-color="#262d3a"/></linearGradient>
-    <linearGradient id="sl-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#262d3a"/><stop offset="100%" stop-color="#171c25"/></linearGradient>
-    <linearGradient id="sl-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171c25"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <linearGradient id="ac-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7a889"/><stop offset="100%" stop-color="#d96c43"/></linearGradient>
-    <linearGradient id="ac-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d96c43"/><stop offset="100%" stop-color="#8c3b1e"/></linearGradient>
-    <linearGradient id="ac-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8c3b1e"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <linearGradient id="br-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0cb8d"/><stop offset="100%" stop-color="#c48d44"/></linearGradient>
-    <linearGradient id="br-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c48d44"/><stop offset="100%" stop-color="#7c5522"/></linearGradient>
-    <linearGradient id="br-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c5522"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <radialGradient id="spot-warm" cx="78%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#e57a52" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#e57a52" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-brass" cx="76%" cy="50%" r="46%">
-      <stop offset="0%" stop-color="#d9a45b" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#d9a45b" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-mini" cx="82%" cy="36%" r="36%">
-      <stop offset="0%" stop-color="#e57a52" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#e57a52" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="12" fill="#11141a" stroke="#2b323f" stroke-width="1.15"/><line x1="16" y1="1.6" x2="1184" y2="1.6" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1"/>
-
-  <text x="48" y="46" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" fill="#f3efe6">Language distribution</text>
-  <text x="614" y="46" text-anchor="end" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="11.5" fill="#969187">20 original repos (22 public)</text>
-  <line x1="48" y1="60" x2="614" y2="60" stroke="#2b323f" stroke-width="1"/>
-
-  <!-- Architectural elevation ticks behind the 3D prisms -->
-  <g stroke="#2b323f" stroke-width="1" stroke-dasharray="2 6" opacity="0.45">
-    <line x1="58" y1="120" x2="594" y2="120"/>
-    <line x1="58" y1="194" x2="594" y2="194"/>
+  <g shape-rendering="crispEdges">
+    <rect x="8" y="4" width="1184" height="352" fill="#141824"/>
+    <rect x="4" y="8" width="1192" height="344" fill="#141824"/>
+    <rect x="12" y="0" width="1176" height="4" fill="#080a10"/>
+    <rect x="12" y="356" width="1176" height="4" fill="#080a10"/>
+    <rect x="0" y="12" width="4" height="336" fill="#080a10"/>
+    <rect x="1196" y="12" width="4" height="336" fill="#080a10"/>
+    <rect x="8" y="4" width="4" height="4" fill="#080a10"/>
+    <rect x="4" y="8" width="4" height="4" fill="#080a10"/>
+    <rect x="1188" y="4" width="4" height="4" fill="#080a10"/>
+    <rect x="1192" y="8" width="4" height="4" fill="#080a10"/>
+    <rect x="8" y="352" width="4" height="4" fill="#080a10"/>
+    <rect x="4" y="348" width="4" height="4" fill="#080a10"/>
+    <rect x="1188" y="352" width="4" height="4" fill="#080a10"/>
+    <rect x="1192" y="348" width="4" height="4" fill="#080a10"/>
+    <rect x="12" y="4" width="1176" height="4" fill="#485370"/>
+    <rect x="4" y="12" width="4" height="336" fill="#485370"/>
+    <rect x="12" y="352" width="1176" height="4" fill="#262d40"/>
+    <rect x="1192" y="12" width="4" height="336" fill="#262d40"/>
+    <rect x="16" y="8" width="1168" height="4" fill="#0c0f17"/>
+    <rect x="16" y="348" width="1168" height="4" fill="#0c0f17"/>
+    <rect x="8" y="16" width="4" height="328" fill="#0c0f17"/>
+    <rect x="1188" y="16" width="4" height="328" fill="#0c0f17"/>
+    <rect x="16" y="12" width="1168" height="4" fill="#242b3e"/>
+    <rect x="16" y="344" width="1168" height="4" fill="#10141f"/>
+    <rect x="8" y="8" width="4" height="4" fill="#fae09b"/>
+    <rect x="12" y="8" width="4" height="4" fill="#d9a245"/>
+    <rect x="8" y="12" width="4" height="4" fill="#d9a245"/>
+    <rect x="16" y="8" width="4" height="4" fill="#875c1d"/>
+    <rect x="8" y="16" width="4" height="4" fill="#875c1d"/>
+    <rect x="12" y="12" width="4" height="4" fill="#fae09b"/>
+    <rect x="1188" y="8" width="4" height="4" fill="#fae09b"/>
+    <rect x="1184" y="8" width="4" height="4" fill="#d9a245"/>
+    <rect x="1188" y="12" width="4" height="4" fill="#d9a245"/>
+    <rect x="1180" y="8" width="4" height="4" fill="#875c1d"/>
+    <rect x="1188" y="16" width="4" height="4" fill="#875c1d"/>
+    <rect x="1184" y="12" width="4" height="4" fill="#fae09b"/>
+    <rect x="8" y="348" width="4" height="4" fill="#fae09b"/>
+    <rect x="12" y="348" width="4" height="4" fill="#d9a245"/>
+    <rect x="8" y="344" width="4" height="4" fill="#d9a245"/>
+    <rect x="16" y="348" width="4" height="4" fill="#875c1d"/>
+    <rect x="8" y="340" width="4" height="4" fill="#875c1d"/>
+    <rect x="12" y="344" width="4" height="4" fill="#fae09b"/>
+    <rect x="1188" y="348" width="4" height="4" fill="#fae09b"/>
+    <rect x="1184" y="348" width="4" height="4" fill="#d9a245"/>
+    <rect x="1188" y="344" width="4" height="4" fill="#d9a245"/>
+    <rect x="1180" y="348" width="4" height="4" fill="#875c1d"/>
+    <rect x="1188" y="340" width="4" height="4" fill="#875c1d"/>
+    <rect x="1184" y="344" width="4" height="4" fill="#fae09b"/>
   </g>
-  <line x1="58" y1="272" x2="594" y2="272" stroke="#2b323f" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <rect x="58" y="271" width="76" height="2.4" fill="#e57a52" class="datum"/>
-  <g class="bar-col" style="animation-delay:0.00s"><ellipse cx="96" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="74.0,116.0 96.0,126.0 96.0,272.0 74.0,262.0" fill="url(#ac-l)"/><polygon points="118.0,116.0 96.0,126.0 96.0,272.0 118.0,262.0" fill="url(#ac-r)"/><polygon points="96.0,106.0 118.0,116.0 96.0,126.0 74.0,116.0" fill="url(#ac-t)"/><polyline points="74.0,116.0 96.0,126.0 118.0,116.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="96.0" y1="126.0" x2="96.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="96" y="98.0" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">9</text><text x="96" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">TS</text></g><g class="bar-col" style="animation-delay:0.24s"><ellipse cx="172" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="150.0,197.1 172.0,207.1 172.0,272.0 150.0,262.0" fill="url(#br-l)"/><polygon points="194.0,197.1 172.0,207.1 172.0,272.0 194.0,262.0" fill="url(#br-r)"/><polygon points="172.0,187.1 194.0,197.1 172.0,207.1 150.0,197.1" fill="url(#br-t)"/><polyline points="150.0,197.1 172.0,207.1 194.0,197.1" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="172.0" y1="207.1" x2="172.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="172" y="179.1" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">4</text><text x="172" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">JS</text></g><g class="bar-col" style="animation-delay:0.48s"><ellipse cx="248" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="226.0,229.6 248.0,239.6 248.0,272.0 226.0,262.0" fill="url(#sl-l)"/><polygon points="270.0,229.6 248.0,239.6 248.0,272.0 270.0,262.0" fill="url(#sl-r)"/><polygon points="248.0,219.6 270.0,229.6 248.0,239.6 226.0,229.6" fill="url(#sl-t)"/><polyline points="226.0,229.6 248.0,239.6 270.0,229.6" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="248.0" y1="239.6" x2="248.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="248" y="211.6" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">2</text><text x="248" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">PY</text></g><g class="bar-col" style="animation-delay:0.72s"><ellipse cx="324" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="302.0,229.6 324.0,239.6 324.0,272.0 302.0,262.0" fill="url(#sl-l)"/><polygon points="346.0,229.6 324.0,239.6 324.0,272.0 346.0,262.0" fill="url(#sl-r)"/><polygon points="324.0,219.6 346.0,229.6 324.0,239.6 302.0,229.6" fill="url(#sl-t)"/><polyline points="302.0,229.6 324.0,239.6 346.0,229.6" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="324.0" y1="239.6" x2="324.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="324" y="211.6" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">2</text><text x="324" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">CSS</text></g><g class="bar-col" style="animation-delay:0.96s"><ellipse cx="400" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="378.0,238.0 400.0,248.0 400.0,272.0 378.0,262.0" fill="url(#sl-l)"/><polygon points="422.0,238.0 400.0,248.0 400.0,272.0 422.0,262.0" fill="url(#sl-r)"/><polygon points="400.0,228.0 422.0,238.0 400.0,248.0 378.0,238.0" fill="url(#sl-t)"/><polyline points="378.0,238.0 400.0,248.0 422.0,238.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="400.0" y1="248.0" x2="400.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="400" y="220.0" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">1</text><text x="400" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">PHP</text></g><g class="bar-col" style="animation-delay:1.20s"><ellipse cx="476" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="454.0,238.0 476.0,248.0 476.0,272.0 454.0,262.0" fill="url(#sl-l)"/><polygon points="498.0,238.0 476.0,248.0 476.0,272.0 498.0,262.0" fill="url(#sl-r)"/><polygon points="476.0,228.0 498.0,238.0 476.0,248.0 454.0,238.0" fill="url(#sl-t)"/><polyline points="454.0,238.0 476.0,248.0 498.0,238.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="476.0" y1="248.0" x2="476.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="476" y="220.0" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">1</text><text x="476" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">BLD</text></g><g class="bar-col" style="animation-delay:1.44s"><ellipse cx="552" cy="280" rx="26" ry="8" fill="#06080c" opacity="0.56" filter="url(#sblur)"/><polygon points="530.0,238.0 552.0,248.0 552.0,272.0 530.0,262.0" fill="url(#sl-l)"/><polygon points="574.0,238.0 552.0,248.0 552.0,272.0 574.0,262.0" fill="url(#sl-r)"/><polygon points="552.0,228.0 574.0,238.0 552.0,248.0 530.0,238.0" fill="url(#sl-t)"/><polyline points="530.0,238.0 552.0,248.0 574.0,238.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="552.0" y1="248.0" x2="552.0" y2="272.0" stroke="#fff4e6" stroke-opacity="0.15" stroke-width="0.95"/><text x="552" y="220.0" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#f3efe6">1</text><text x="552" y="302" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#b6b1a6">HTML</text></g>
-
-  <text x="48" y="334" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="11.5" fill="#969187">Source: github.com/Sutannn13 original public repositories · Nov 2026</text>
-
-  <line x1="646" y1="30" x2="646" y2="330" stroke="#2b323f" stroke-width="1" stroke-dasharray="3 5"/>
-
-  <text x="680" y="46" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="700" fill="#f3efe6">Working stack</text>
-  <text x="1152" y="46" text-anchor="end" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="11.5" fill="#e57a52">Daily tools</text>
-  <line x1="680" y1="60" x2="1152" y2="60" stroke="#2b323f" stroke-width="1"/>
-
-  <text x="680" y="104" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#e57a52">01</text><text x="710" y="104" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#f3efe6">Backend systems</text><text x="710" y="126" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">Laravel 12 · PHP · REST API · PostgreSQL · MySQL</text><line x1="680" y1="137" x2="1152" y2="137" stroke="#2b323f" stroke-width="1"/><rect x="680" y="136" width="54" height="2" fill="#e57a52" class="row-scan" style="animation-delay:0.0s"/><text x="680" y="163" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#e57a52">02</text><text x="710" y="163" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#f3efe6">Product interface</text><text x="710" y="185" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">TypeScript · React · Next.js · Tailwind CSS</text><line x1="680" y1="196" x2="1152" y2="196" stroke="#2b323f" stroke-width="1"/><rect x="680" y="195" width="54" height="2" fill="#e57a52" class="row-scan" style="animation-delay:0.7s"/><text x="680" y="222" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#e57a52">03</text><text x="710" y="222" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#f3efe6">Workflow &amp; ops</text><text x="710" y="244" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">Git · GitHub Actions · Laravel Reverb · Postman</text><line x1="680" y1="255" x2="1152" y2="255" stroke="#2b323f" stroke-width="1"/><rect x="680" y="254" width="54" height="2" fill="#e57a52" class="row-scan" style="animation-delay:1.4s"/><text x="680" y="281" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" font-weight="700" fill="#e57a52">04</text><text x="710" y="281" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.2" fill="#f3efe6">Extending next</text><text x="710" y="303" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">Supabase · Realtime systems · Automated testing</text>
+  <g shape-rendering="crispEdges"><rect x="612" y="28" width="2" height="304" fill="#262f45"/><rect x="612" y="28" width="2" height="34" fill="#d9a245"/></g>
+  <text x="42" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#f5eedc">Language distribution</text>
+  <text x="580" y="54" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9a9384">20 original repos (22 public)</text>
+  <text x="646" y="54" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" fill="#f5eedc">Working grimoire</text>
+  <text x="1156" y="54" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#e57a52">Daily tools</text>
+  <g shape-rendering="crispEdges"><rect x="42" y="274" width="538" height="6" fill="#663e28"/><rect x="42" y="274" width="538" height="2" fill="#d9a245"/></g>
+  <g shape-rendering="crispEdges">
+    <rect x="66" y="104" width="44" height="170" fill="#080a10"/>
+    <rect x="68" y="106" width="40" height="168" fill="#e57a52"/>
+    <rect x="68" y="106" width="10" height="168" fill="#fff0ba" opacity="0.35"/>
+    <rect x="64" y="100" width="48" height="8" fill="#d9a245"/>
+    <rect x="66" y="102" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="88" y="92" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">9</text>
+  <text x="88" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">TS</text>
+  <g shape-rendering="crispEdges">
+    <rect x="138" y="184" width="44" height="90" fill="#080a10"/>
+    <rect x="140" y="186" width="40" height="88" fill="#f0b954"/>
+    <rect x="140" y="186" width="10" height="88" fill="#fae09b" opacity="0.35"/>
+    <rect x="136" y="180" width="48" height="8" fill="#d9a245"/>
+    <rect x="138" y="182" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="160" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">4</text>
+  <text x="160" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">JS</text>
+  <g shape-rendering="crispEdges">
+    <rect x="210" y="216" width="44" height="58" fill="#080a10"/>
+    <rect x="212" y="218" width="40" height="56" fill="#53b8a8"/>
+    <rect x="212" y="218" width="10" height="56" fill="#efe5cc" opacity="0.35"/>
+    <rect x="208" y="212" width="48" height="8" fill="#d9a245"/>
+    <rect x="210" y="214" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="232" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">2</text>
+  <text x="232" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">PY</text>
+  <g shape-rendering="crispEdges">
+    <rect x="282" y="216" width="44" height="58" fill="#080a10"/>
+    <rect x="284" y="218" width="40" height="56" fill="#68789c"/>
+    <rect x="284" y="218" width="10" height="56" fill="#a9b7d4" opacity="0.35"/>
+    <rect x="280" y="212" width="48" height="8" fill="#d9a245"/>
+    <rect x="282" y="214" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="304" y="204" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">2</text>
+  <text x="304" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">CSS</text>
+  <g shape-rendering="crispEdges">
+    <rect x="354" y="232" width="44" height="42" fill="#080a10"/>
+    <rect x="356" y="234" width="40" height="40" fill="#c9533e"/>
+    <rect x="356" y="234" width="10" height="40" fill="#e57a52" opacity="0.35"/>
+    <rect x="352" y="228" width="48" height="8" fill="#d9a245"/>
+    <rect x="354" y="230" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="376" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">1</text>
+  <text x="376" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">PHP</text>
+  <g shape-rendering="crispEdges">
+    <rect x="426" y="232" width="44" height="42" fill="#080a10"/>
+    <rect x="428" y="234" width="40" height="40" fill="#d9a245"/>
+    <rect x="428" y="234" width="10" height="40" fill="#fae09b" opacity="0.35"/>
+    <rect x="424" y="228" width="48" height="8" fill="#d9a245"/>
+    <rect x="426" y="230" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="448" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">1</text>
+  <text x="448" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">BLD</text>
+  <g shape-rendering="crispEdges">
+    <rect x="498" y="232" width="44" height="42" fill="#080a10"/>
+    <rect x="500" y="234" width="40" height="40" fill="#9c643c"/>
+    <rect x="500" y="234" width="10" height="40" fill="#d9a245" opacity="0.35"/>
+    <rect x="496" y="228" width="48" height="8" fill="#d9a245"/>
+    <rect x="498" y="230" width="44" height="4" fill="#fae09b"/>
+  </g>
+  <text x="520" y="220" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#f5eedc">1</text>
+  <text x="520" y="298" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#c4bba7">HTML</text>
+  <text x="42" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#9a9384">Source: github.com/Sutannn13 public original repositories · Verified Dec 2026</text>
+  <g shape-rendering="crispEdges"><rect x="646" y="86" width="32" height="24" fill="#d9a245"/><rect x="648" y="88" width="28" height="20" fill="#0f121b"/></g>
+  <text x="662" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f0b954">01</text>
+  <text x="692" y="102" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f5eedc">Backend systems</text>
+  <text x="692" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c4bba7">Laravel 12 · PHP · REST API · PostgreSQL · MySQL</text>
+  <g shape-rendering="crispEdges"><rect x="646" y="137" width="510" height="1" fill="#262f45"/></g>
+  <g shape-rendering="crispEdges"><rect x="646" y="148" width="32" height="24" fill="#d9a245"/><rect x="648" y="150" width="28" height="20" fill="#0f121b"/></g>
+  <text x="662" y="164" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f0b954">02</text>
+  <text x="692" y="164" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f5eedc">Product interface</text>
+  <text x="692" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c4bba7">TypeScript · React · Next.js · Tailwind CSS</text>
+  <g shape-rendering="crispEdges"><rect x="646" y="199" width="510" height="1" fill="#262f45"/></g>
+  <g shape-rendering="crispEdges"><rect x="646" y="210" width="32" height="24" fill="#d9a245"/><rect x="648" y="212" width="28" height="20" fill="#0f121b"/></g>
+  <text x="662" y="226" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f0b954">03</text>
+  <text x="692" y="226" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f5eedc">Workflow &amp; ops</text>
+  <text x="692" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c4bba7">Git · GitHub Actions · Laravel Reverb · Postman</text>
+  <g shape-rendering="crispEdges"><rect x="646" y="261" width="510" height="1" fill="#262f45"/></g>
+  <g shape-rendering="crispEdges"><rect x="646" y="272" width="32" height="24" fill="#d9a245"/><rect x="648" y="274" width="28" height="20" fill="#0f121b"/></g>
+  <text x="662" y="288" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f0b954">04</text>
+  <text x="692" y="288" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f5eedc">Extending next</text>
+  <text x="692" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c4bba7">Supabase · Realtime systems · Automated testing</text>
 </svg>

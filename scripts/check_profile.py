@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight self-check verifying README asset links, APNG headers, and hygiene."""
+"""Self-check verifying README asset links, 6 pixel APNG headers, WCAG AA contrast, and SVG hygiene."""
 
 from __future__ import annotations
 
@@ -10,6 +10,48 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
+
+
+def _rel_luminance(hex_color: str) -> float:
+    h = hex_color.lstrip("#")
+    rgb = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast_ratio(fg: str, bg: str) -> float:
+    l1, l2 = _rel_luminance(fg), _rel_luminance(bg)
+    hi, lo = max(l1, l2), min(l1, l2)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def verify_wcag() -> int:
+    pairs = [
+        # Dark: Midnight Observatory (#141824)
+        ("#f5eedc", "#141824", 4.5, "dark text"),
+        ("#c4bba7", "#141824", 4.5, "dark sub"),
+        ("#9a9384", "#141824", 4.5, "dark mut"),
+        ("#f0b954", "#141824", 4.5, "dark gold"),
+        ("#e57a52", "#141824", 4.5, "dark ember"),
+        ("#68c992", "#141824", 4.5, "dark emerald"),
+        ("#68c992", "#162c24", 4.5, "dark live pill"),
+        ("#f5eedc", "#1b2133", 4.5, "dark tag text"),
+        ("#f0b954", "#0f121b", 4.5, "dark badge gold"),
+        # Light: Daylight Guild Parchment (#f6efe0)
+        ("#1b1611", "#f6efe0", 4.5, "light text"),
+        ("#473c30", "#f6efe0", 4.5, "light sub"),
+        ("#615344", "#f6efe0", 4.5, "light mut"),
+        ("#8c5611", "#f6efe0", 4.5, "light gold"),
+        ("#ad3f18", "#f6efe0", 4.5, "light ember"),
+        ("#1c6940", "#f6efe0", 4.5, "light emerald"),
+        ("#1c6940", "#dfede3", 4.5, "light live pill"),
+        ("#1b1611", "#ede3cf", 4.5, "light tag text"),
+        ("#8c5611", "#ebe1cc", 4.5, "light badge gold"),
+    ]
+    for fg, bg, minimum, label in pairs:
+        ratio = contrast_ratio(fg, bg)
+        assert ratio >= minimum, f"WCAG FAIL {label}: {fg} on {bg} = {ratio:.2f}:1 (< {minimum}:1)"
+    return len(pairs)
 
 
 def main() -> None:
@@ -23,10 +65,12 @@ def main() -> None:
         p = ROOT / ref.lstrip("./")
         assert p.is_file() and p.stat().st_size > 0, f"Missing or empty asset: {ref}"
 
-    # Verify APNG animation header (acTL) on all true 3D PBR raymarched banners
+    # Verify APNG animation header (acTL) on all 6 pixel-art animated banners
     apng_files = (
         "hero-dark.png",
         "hero-light.png",
+        "dialog-dark.png",
+        "dialog-light.png",
         "project-maus-kitchen-dark.png",
         "project-maus-kitchen-light.png",
     )
@@ -47,7 +91,11 @@ def main() -> None:
         if not svg.name.startswith("snake-"):
             assert "\u2014" not in txt, f"{svg.name}: em dash found"
 
-    print(f"PASS: verified {len(refs)} README assets, {len(apng_files)} animated 3D PBR APNGs, and all SVG guards.")
+    wcag_count = verify_wcag()
+    print(
+        f"PASS: verified {len(refs)} README assets, {len(apng_files)} animated pixel APNGs, "
+        f"{wcag_count}/{wcag_count} WCAG AA palette pairs, and all SVG guards."
+    )
 
 
 if __name__ == "__main__":

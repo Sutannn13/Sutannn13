@@ -2,7 +2,15 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.png" />
-    <img src="./assets/hero-dark.png" width="100%" alt="Sutan Arlie Johan, backend-focused full-stack developer based in Depok, Indonesia, beside a rotating 3D architectural monolith and orbital rings." />
+    <img src="./assets/hero-dark.png" width="100%" alt="Sutan Arlie Johan, Backend and Full-Stack Guild Architect based in Depok, Indonesia, inside an animated 16-bit pixel fantasy observatory beside a lantern, grimoire, and cute ginger pixel cat familiar." />
+  </picture>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/dialog-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/dialog-light.png" />
+    <img src="./assets/dialog-dark.png" width="100%" alt="Animated JRPG fantasy dialog box with Sutan's talking pixel portrait and peeking cat familiar introducing his role as Web Developer Intern at PT Kamiko Cipta Solusi and inviting visitors to explore the Quest Board." />
   </picture>
 </div>
 
@@ -12,7 +20,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg" />
-    <img src="./assets/architecture-dark.svg" width="100%" alt="Web Developer Intern at PT Kamiko Cipta Solusi: 3D isometric system architecture connecting Data and Domain, API and Automation, and Product Interface." />
+    <img src="./assets/architecture-dark.svg" width="100%" alt="Craft Architecture: Web Developer Intern at PT Kamiko Cipta Solusi connecting Data and Domain, API and Automation, and Product Interface." />
   </picture>
 </div>
 
@@ -22,7 +30,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/section-work-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/section-work-light.svg" />
-    <img src="./assets/section-work-dark.svg" width="100%" alt="Section 02: Selected work, 6 verified builds including 1 live production product." />
+    <img src="./assets/section-work-dark.svg" width="100%" alt="Section 02: Quest Board, 6 verified builds including 1 live production realm." />
   </picture>
 </div>
 
@@ -31,7 +39,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/project-maus-kitchen-dark.png" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/project-maus-kitchen-light.png" />
-      <img src="./assets/project-maus-kitchen-dark.png" width="100%" alt="Mau's Kitchen: live production web product for menu discovery, structured ordering, and daily kitchen operations at maukitchen.my.id, with a 3D PBR order-flow diorama." />
+      <img src="./assets/project-maus-kitchen-dark.png" width="100%" alt="Mau's Kitchen: live production web product for menu discovery, structured ordering, and daily kitchen operations at maukitchen.my.id, with an animated pixel tavern-kitchen order-flow diorama." />
     </picture>
   </a>
 </div>
@@ -48,7 +56,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/section-activity-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/section-activity-light.svg" />
-    <img src="./assets/section-activity-dark.svg" width="100%" alt="Section 03: Activity and stack, live daily contribution graph and 20 original repositories." />
+    <img src="./assets/section-activity-dark.svg" width="100%" alt="Section 03: Activity and Grimoire, daily contribution chronicle and 20 original repositories." />
   </picture>
 </div>
 
@@ -56,7 +64,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
-    <img src="./assets/snake-dark.svg" width="100%" alt="Animated snake traversing Sutannn13's GitHub contribution graph, refreshed daily via GitHub Actions." />
+    <img src="./assets/snake-dark.svg" width="100%" alt="Animated snake traversing Sutannn13's GitHub contribution graph in Lantern Gold and Amber tones, refreshed daily via GitHub Actions." />
   </picture>
 </div>
 
@@ -66,7 +74,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-monument-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-monument-light.svg" />
-    <img src="./assets/stack-monument-dark.svg" width="100%" alt="3D isometric language chart of 20 original public repositories (TypeScript 9, JavaScript 4, Python 2, CSS 2, PHP 1, Blade 1, HTML 1) alongside daily working stack." />
+    <img src="./assets/stack-monument-dark.svg" width="100%" alt="Pixel pillar language distribution of 20 original public repositories alongside Working Grimoire stack." />
   </picture>
 </div>
 
@@ -76,7 +84,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/section-record-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/section-record-light.svg" />
-    <img src="./assets/section-record-dark.svg" width="100%" alt="Section 04: Track record covering Bootcamp, HKI Copyright, SINTA 2 publication, and certifications." />
+    <img src="./assets/section-record-dark.svg" width="100%" alt="Section 04: Guild Record covering Bootcamp, HKI Copyright, SINTA 2 publication, and certifications." />
   </picture>
 </div>
 
@@ -84,7 +92,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/track-record-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/track-record-light.svg" />
-    <img src="./assets/track-record-dark.svg" width="100%" alt="3D isometric credentials showcase: 2nd Place UBSI West Java IT Bootcamp, Registered HKI Copyright Inventor, SINTA 2 Research Contributor in JITK, MikroTik MTCNA and Cisco Networking." />
+    <img src="./assets/track-record-dark.svg" width="100%" alt="Guild Record credentials: 2nd Place UBSI West Java IT Bootcamp, Registered HKI Copyright Inventor, SINTA 2 Research Contributor in JITK, MikroTik MTCNA and Cisco Networking." />
   </picture>
 </div>
 
@@ -94,8 +102,8 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img src="./assets/footer-dark.svg" width="100%" alt="Closing invitation and 3D perspective architectural horizon: Observe the problem, Design the flow, Ship the system." />
+    <img src="./assets/footer-dark.svg" width="100%" alt="Closing invitation with pixel observatory horizon and stargazing cat silhouette: Observe the problem, Design the flow, Ship the system." />
   </picture>
 </div>
 
-<p align="center"><a href="mailto:sutanarliejohan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-contact-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-contact-email-light.svg" /><img src="./assets/btn-contact-email-dark.svg" width="49%" alt="Start a conversation via email: sutanarliejohan@gmail.com" /></picture></a>&nbsp;<a href="https://www.linkedin.com/in/sutan-arlie-johan-38877635b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-contact-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-contact-linkedin-light.svg" /><img src="./assets/btn-contact-linkedin-dark.svg" width="49%" alt="Connect on LinkedIn" /></picture></a></p>
+<p align="center"><a href="mailto:sutanarliejohan@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-contact-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-contact-email-light.svg" /><img src="./assets/btn-contact-email-dark.svg" width="49%" alt="Send a message via email: sutanarliejohan@gmail.com" /></picture></a>&nbsp;<a href="https://www.linkedin.com/in/sutan-arlie-johan-38877635b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/btn-contact-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/btn-contact-linkedin-light.svg" /><img src="./assets/btn-contact-linkedin-dark.svg" width="49%" alt="Connect on LinkedIn" /></picture></a></p>

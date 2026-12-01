@@ -1,53 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="236" viewBox="0 0 380 236" role="img" aria-label="Press Release Generator: TypeScript tool converting structured 5W+1H field notes into consistent press release drafts.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 236" width="380" height="236" role="img" aria-label="Press Release Generator: Turns structured 5W+1H field notes into consistent press release drafts.">
+  <title>Press Release Generator: Turns structured 5W+1H field notes into consistent press release drafts.</title>
   <style>
-    @keyframes sheetA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    @keyframes sheetB { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
-    .sa { animation: sheetA 4.6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    .sb { animation: sheetB 4.6s cubic-bezier(0.32, 0.72, 0, 1) 0.35s infinite; }
-    @media (prefers-reduced-motion: reduce) { .sa, .sb { animation: none !important; } }
+.bob { animation: bob 4.6s steps(3) infinite; } @keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
-  <defs>
-    <filter id="sblur" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-    </filter>
-    <linearGradient id="sl-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b4556"/><stop offset="100%" stop-color="#262d3a"/></linearGradient>
-    <linearGradient id="sl-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#262d3a"/><stop offset="100%" stop-color="#171c25"/></linearGradient>
-    <linearGradient id="sl-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#171c25"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <linearGradient id="ac-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7a889"/><stop offset="100%" stop-color="#d96c43"/></linearGradient>
-    <linearGradient id="ac-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d96c43"/><stop offset="100%" stop-color="#8c3b1e"/></linearGradient>
-    <linearGradient id="ac-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8c3b1e"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <linearGradient id="br-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0cb8d"/><stop offset="100%" stop-color="#c48d44"/></linearGradient>
-    <linearGradient id="br-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c48d44"/><stop offset="100%" stop-color="#7c5522"/></linearGradient>
-    <linearGradient id="br-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c5522"/><stop offset="100%" stop-color="#06080c"/></linearGradient>
-
-    <radialGradient id="spot-warm" cx="78%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#e57a52" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#e57a52" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-brass" cx="76%" cy="50%" r="46%">
-      <stop offset="0%" stop-color="#d9a45b" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#d9a45b" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-mini" cx="82%" cy="36%" r="36%">
-      <stop offset="0%" stop-color="#e57a52" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#e57a52" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="378.5" height="234.5" rx="12" fill="#151920" stroke="#2b323f" stroke-width="1.15"/><rect x="1" y="1" width="378" height="234" rx="12" fill="url(#spot-mini)"/><line x1="16" y1="1.6" x2="364" y2="1.6" stroke="#ffffff" stroke-opacity="0.13" stroke-width="1"/>
-  <text x="26" y="52" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#f3efe6">Press Release</text>
-  <text x="26" y="78" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4" fill="#f3efe6">Generator</text>
-  <text x="26" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">Turns structured 5W+1H field notes</text>
-  <text x="26" y="136" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" fill="#b6b1a6">into consistent press release drafts.</text>
-  <rect x="26" y="160" width="96" height="24" rx="6" fill="#1e232d" stroke="#2b323f"/>
-  <text x="74" y="176" text-anchor="middle" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="11.5" fill="#f3efe6">TypeScript</text>
-  <text x="26" y="212" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" fill="#e57a52">Inspect repository</text>
-  <circle cx="158.0" cy="207.0" r="10.0" fill="#1e232d" stroke="#2b323f" stroke-width="1"/><path d="M155.4,202.8 L160.8,207.0 L155.4,211.2" fill="none" stroke="#e57a52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <ellipse cx="310" cy="122" rx="38" ry="11" fill="#06080c" opacity="0.54" filter="url(#sblur)"/>
-  <polygon points="276.0,101.0 310.0,116.0 310.0,123.0 276.0,108.0" fill="url(#sl-l)"/><polygon points="344.0,101.0 310.0,116.0 310.0,123.0 344.0,108.0" fill="url(#sl-r)"/><polygon points="310.0,86.0 344.0,101.0 310.0,116.0 276.0,101.0" fill="url(#sl-t)"/><polyline points="276.0,101.0 310.0,116.0 344.0,101.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><g class="sa"><polygon points="276.0,81.0 310.0,96.0 310.0,103.0 276.0,88.0" fill="url(#br-l)"/><polygon points="344.0,81.0 310.0,96.0 310.0,103.0 344.0,88.0" fill="url(#br-r)"/><polygon points="310.0,66.0 344.0,81.0 310.0,96.0 276.0,81.0" fill="url(#br-t)"/><polyline points="276.0,81.0 310.0,96.0 344.0,81.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/></g><g class="sb"><polygon points="276.0,61.0 310.0,76.0 310.0,83.0 276.0,68.0" fill="url(#ac-l)"/><polygon points="344.0,61.0 310.0,76.0 310.0,83.0 344.0,68.0" fill="url(#ac-r)"/><polygon points="310.0,46.0 344.0,61.0 310.0,76.0 276.0,61.0" fill="url(#ac-t)"/><polyline points="276.0,61.0 310.0,76.0 344.0,61.0" fill="none" stroke="#fff4e6" stroke-opacity="0.28" stroke-width="1.15" stroke-linejoin="round"/><line x1="296" y1="60" x2="318" y2="51" stroke="#fff4e6" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/><line x1="303" y1="65" x2="325" y2="56" stroke="#fff4e6" stroke-opacity="0.40" stroke-width="1.2" stroke-linecap="round"/></g>
+  <g shape-rendering="crispEdges">
+    <rect x="6" y="3" width="368" height="230" fill="#141824"/>
+    <rect x="3" y="6" width="374" height="224" fill="#141824"/>
+    <rect x="9" y="0" width="362" height="3" fill="#080a10"/>
+    <rect x="9" y="233" width="362" height="3" fill="#080a10"/>
+    <rect x="0" y="9" width="3" height="218" fill="#080a10"/>
+    <rect x="377" y="9" width="3" height="218" fill="#080a10"/>
+    <rect x="6" y="3" width="3" height="3" fill="#080a10"/>
+    <rect x="3" y="6" width="3" height="3" fill="#080a10"/>
+    <rect x="371" y="3" width="3" height="3" fill="#080a10"/>
+    <rect x="374" y="6" width="3" height="3" fill="#080a10"/>
+    <rect x="6" y="230" width="3" height="3" fill="#080a10"/>
+    <rect x="3" y="227" width="3" height="3" fill="#080a10"/>
+    <rect x="371" y="230" width="3" height="3" fill="#080a10"/>
+    <rect x="374" y="227" width="3" height="3" fill="#080a10"/>
+    <rect x="9" y="3" width="362" height="3" fill="#485370"/>
+    <rect x="3" y="9" width="3" height="218" fill="#485370"/>
+    <rect x="9" y="230" width="362" height="3" fill="#262d40"/>
+    <rect x="374" y="9" width="3" height="218" fill="#262d40"/>
+    <rect x="12" y="6" width="356" height="3" fill="#0c0f17"/>
+    <rect x="12" y="227" width="356" height="3" fill="#0c0f17"/>
+    <rect x="6" y="12" width="3" height="212" fill="#0c0f17"/>
+    <rect x="371" y="12" width="3" height="212" fill="#0c0f17"/>
+    <rect x="12" y="9" width="356" height="3" fill="#242b3e"/>
+    <rect x="12" y="224" width="356" height="3" fill="#10141f"/>
+    <rect x="6" y="6" width="3" height="3" fill="#fae09b"/>
+    <rect x="9" y="6" width="3" height="3" fill="#d9a245"/>
+    <rect x="6" y="9" width="3" height="3" fill="#d9a245"/>
+    <rect x="12" y="6" width="3" height="3" fill="#875c1d"/>
+    <rect x="6" y="12" width="3" height="3" fill="#875c1d"/>
+    <rect x="9" y="9" width="3" height="3" fill="#fae09b"/>
+    <rect x="371" y="6" width="3" height="3" fill="#fae09b"/>
+    <rect x="368" y="6" width="3" height="3" fill="#d9a245"/>
+    <rect x="371" y="9" width="3" height="3" fill="#d9a245"/>
+    <rect x="365" y="6" width="3" height="3" fill="#875c1d"/>
+    <rect x="371" y="12" width="3" height="3" fill="#875c1d"/>
+    <rect x="368" y="9" width="3" height="3" fill="#fae09b"/>
+    <rect x="6" y="227" width="3" height="3" fill="#fae09b"/>
+    <rect x="9" y="227" width="3" height="3" fill="#d9a245"/>
+    <rect x="6" y="224" width="3" height="3" fill="#d9a245"/>
+    <rect x="12" y="227" width="3" height="3" fill="#875c1d"/>
+    <rect x="6" y="221" width="3" height="3" fill="#875c1d"/>
+    <rect x="9" y="224" width="3" height="3" fill="#fae09b"/>
+    <rect x="371" y="227" width="3" height="3" fill="#fae09b"/>
+    <rect x="368" y="227" width="3" height="3" fill="#d9a245"/>
+    <rect x="371" y="224" width="3" height="3" fill="#d9a245"/>
+    <rect x="365" y="227" width="3" height="3" fill="#875c1d"/>
+    <rect x="371" y="221" width="3" height="3" fill="#875c1d"/>
+    <rect x="368" y="224" width="3" height="3" fill="#fae09b"/>
+  </g>
+  <text x="26" y="46" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#f5eedc">Press Release</text>
+  <text x="26" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#f5eedc">Generator</text>
+  <text x="26" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#c4bba7">Turns structured 5W+1H field notes</text>
+  <text x="26" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#c4bba7">into consistent press release drafts.</text>
+  <g shape-rendering="crispEdges"><rect x="26" y="152" width="90" height="24" fill="#39435e"/><rect x="28" y="154" width="86" height="20" fill="#1b2133"/><rect x="28" y="154" width="86" height="2" fill="#242b3e"/></g>
+  <text x="71" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#f5eedc">TypeScript</text>
+  <text x="26" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#e57a52">Inspect repository</text>
+  <g shape-rendering="crispEdges">
+    <rect x="168" y="196" width="2" height="2" fill="#e57a52"/>
+    <rect x="168" y="198" width="4" height="2" fill="#e57a52"/>
+    <rect x="168" y="200" width="6" height="2" fill="#e57a52"/>
+    <rect x="168" y="202" width="4" height="2" fill="#e57a52"/>
+    <rect x="168" y="204" width="2" height="2" fill="#e57a52"/>
+  </g>
+  <g shape-rendering="crispEdges"><rect x="276" y="22" width="78" height="72" fill="#0c0f17"/><rect x="279" y="25" width="72" height="66" fill="#0f121b"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="326" y="30" width="12" height="4" fill="#080a10"/>
+    <rect x="322" y="34" width="4" height="4" fill="#080a10"/>
+    <rect x="326" y="34" width="12" height="4" fill="#fae09b"/>
+    <rect x="338" y="34" width="4" height="4" fill="#080a10"/>
+    <rect x="318" y="38" width="4" height="4" fill="#080a10"/>
+    <rect x="322" y="38" width="4" height="4" fill="#fae09b"/>
+    <rect x="326" y="38" width="12" height="4" fill="#d9a245"/>
+    <rect x="338" y="38" width="4" height="4" fill="#080a10"/>
+    <rect x="314" y="42" width="4" height="4" fill="#080a10"/>
+    <rect x="318" y="42" width="4" height="4" fill="#fae09b"/>
+    <rect x="322" y="42" width="12" height="4" fill="#d9a245"/>
+    <rect x="334" y="42" width="4" height="4" fill="#080a10"/>
+    <rect x="310" y="46" width="4" height="4" fill="#080a10"/>
+    <rect x="314" y="46" width="4" height="4" fill="#fae09b"/>
+    <rect x="318" y="46" width="12" height="4" fill="#d9a245"/>
+    <rect x="330" y="46" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="50" width="20" height="4" fill="#080a10"/>
+    <rect x="314" y="50" width="4" height="4" fill="#fae09b"/>
+    <rect x="318" y="50" width="8" height="4" fill="#d9a245"/>
+    <rect x="326" y="50" width="4" height="4" fill="#080a10"/>
+    <rect x="290" y="54" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="54" width="16" height="4" fill="#efe5cc"/>
+    <rect x="310" y="54" width="4" height="4" fill="#080a10"/>
+    <rect x="314" y="54" width="4" height="4" fill="#fae09b"/>
+    <rect x="318" y="54" width="4" height="4" fill="#d9a245"/>
+    <rect x="322" y="54" width="4" height="4" fill="#080a10"/>
+    <rect x="290" y="58" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="58" width="4" height="4" fill="#efe5cc"/>
+    <rect x="298" y="58" width="8" height="4" fill="#3b4763"/>
+    <rect x="306" y="58" width="4" height="4" fill="#efe5cc"/>
+    <rect x="310" y="58" width="4" height="4" fill="#080a10"/>
+    <rect x="314" y="58" width="4" height="4" fill="#d9a245"/>
+    <rect x="318" y="58" width="4" height="4" fill="#080a10"/>
+    <rect x="290" y="62" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="62" width="16" height="4" fill="#efe5cc"/>
+    <rect x="310" y="62" width="8" height="4" fill="#080a10"/>
+    <rect x="290" y="66" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="66" width="4" height="4" fill="#efe5cc"/>
+    <rect x="298" y="66" width="8" height="4" fill="#3b4763"/>
+    <rect x="306" y="66" width="4" height="4" fill="#efe5cc"/>
+    <rect x="310" y="66" width="4" height="4" fill="#080a10"/>
+    <rect x="290" y="70" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="70" width="16" height="4" fill="#efe5cc"/>
+    <rect x="310" y="70" width="4" height="4" fill="#080a10"/>
+    <rect x="294" y="74" width="16" height="4" fill="#080a10"/>
+  </g>
 </svg>

@@ -1,111 +1,143 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="498" height="296" viewBox="0 0 498 296" role="img" aria-label="Solar System AR: interactive WebAR learning experience combining product UI and 3D augmented reality with A-Frame and AR.js.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 498 296" width="498" height="296" role="img" aria-label="Solar System AR: WebAR browser learning tool">
+  <title>Solar System AR: WebAR browser learning tool</title>
   <style>
-    @keyframes spinA { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinB { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes sunPulse { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.44; } }
-    .orb1 { animation: spinA 6.2s linear infinite; }
-    .orb2 { animation: spinA 10.8s linear infinite; }
-    .orb3 { animation: spinB 16s linear infinite; }
-    .halo { animation: sunPulse 4.8s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    @media (prefers-reduced-motion: reduce) { .orb1, .orb2, .orb3, .halo { animation: none !important; } }
+.bob { animation: bob 4.6s steps(3) infinite; } @keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
-  <defs>
-    <filter id="sblur" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="5.5"/>
-    </filter>
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
-    </filter>
-    <linearGradient id="sl-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eee8dd"/><stop offset="100%" stop-color="#dbd3c5"/></linearGradient>
-    <linearGradient id="sl-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dbd3c5"/><stop offset="100%" stop-color="#c1b8a8"/></linearGradient>
-    <linearGradient id="sl-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c1b8a8"/><stop offset="100%" stop-color="#a99f8e"/></linearGradient>
-
-    <linearGradient id="ac-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#df6b40"/><stop offset="100%" stop-color="#b5451b"/></linearGradient>
-    <linearGradient id="ac-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b5451b"/><stop offset="100%" stop-color="#78280b"/></linearGradient>
-    <linearGradient id="ac-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#78280b"/><stop offset="100%" stop-color="#a99f8e"/></linearGradient>
-
-    <linearGradient id="br-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ad7d33"/><stop offset="100%" stop-color="#7d5318"/></linearGradient>
-    <linearGradient id="br-l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7d5318"/><stop offset="100%" stop-color="#4f330a"/></linearGradient>
-    <linearGradient id="br-r" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f330a"/><stop offset="100%" stop-color="#a99f8e"/></linearGradient>
-
-    <radialGradient id="spot-warm" cx="78%" cy="48%" r="48%">
-      <stop offset="0%" stop-color="#b5451b" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#b5451b" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-brass" cx="76%" cy="50%" r="46%">
-      <stop offset="0%" stop-color="#7d5318" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#7d5318" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="spot-mini" cx="82%" cy="36%" r="36%">
-      <stop offset="0%" stop-color="#b5451b" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#b5451b" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <defs>
-    <radialGradient id="sunGrad" cx="34%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#ad7d33"/>
-      <stop offset="52%" stop-color="#b5451b"/>
-      <stop offset="100%" stop-color="#78280b"/>
-    </radialGradient>
-    <radialGradient id="pAcc" cx="32%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#df6b40"/>
-      <stop offset="100%" stop-color="#78280b"/>
-    </radialGradient>
-    <radialGradient id="pBrs" cx="32%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#ad7d33"/>
-      <stop offset="100%" stop-color="#4f330a"/>
-    </radialGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="496.5" height="294.5" rx="12" fill="#f1ece3" stroke="#d6cfc2" stroke-width="1.15"/><rect x="1" y="1" width="496" height="294" rx="12" fill="url(#spot-warm)"/><line x1="16" y1="1.6" x2="482" y2="1.6" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1"/>
-
-  <text x="32" y="70" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#161614">Solar System AR</text>
-  <text x="32" y="98" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12.5" fill="#7d5318">WebAR · A-Frame · AR.js</text>
-
-  <text x="32" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" fill="#4a4741">Browser learning tool</text>
-  <text x="32" y="164" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" fill="#4a4741">uniting product UI with</text>
-  <text x="32" y="188" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15.5" fill="#4a4741">3D augmented reality.</text>
-
-  <g font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="12" fill="#161614">
-    <rect x="32" y="212" width="102" height="26" rx="6" fill="#ece6db" stroke="#d6cfc2"/>
-    <text x="83" y="229" text-anchor="middle">TypeScript</text>
+  <g shape-rendering="crispEdges">
+    <rect x="8" y="4" width="482" height="288" fill="#f6efe0"/>
+    <rect x="4" y="8" width="490" height="280" fill="#f6efe0"/>
+    <rect x="12" y="0" width="474" height="4" fill="#4a331d"/>
+    <rect x="12" y="292" width="474" height="4" fill="#4a331d"/>
+    <rect x="0" y="12" width="4" height="272" fill="#4a331d"/>
+    <rect x="494" y="12" width="4" height="272" fill="#4a331d"/>
+    <rect x="8" y="4" width="4" height="4" fill="#4a331d"/>
+    <rect x="4" y="8" width="4" height="4" fill="#4a331d"/>
+    <rect x="486" y="4" width="4" height="4" fill="#4a331d"/>
+    <rect x="490" y="8" width="4" height="4" fill="#4a331d"/>
+    <rect x="8" y="288" width="4" height="4" fill="#4a331d"/>
+    <rect x="4" y="284" width="4" height="4" fill="#4a331d"/>
+    <rect x="486" y="288" width="4" height="4" fill="#4a331d"/>
+    <rect x="490" y="284" width="4" height="4" fill="#4a331d"/>
+    <rect x="12" y="4" width="474" height="4" fill="#a88358"/>
+    <rect x="4" y="12" width="4" height="272" fill="#a88358"/>
+    <rect x="12" y="288" width="474" height="4" fill="#694a2b"/>
+    <rect x="490" y="12" width="4" height="272" fill="#694a2b"/>
+    <rect x="16" y="8" width="466" height="4" fill="#3d2916"/>
+    <rect x="16" y="284" width="466" height="4" fill="#3d2916"/>
+    <rect x="8" y="16" width="4" height="264" fill="#3d2916"/>
+    <rect x="486" y="16" width="4" height="264" fill="#3d2916"/>
+    <rect x="16" y="12" width="466" height="4" fill="#fffbf2"/>
+    <rect x="16" y="280" width="466" height="4" fill="#dfd2b8"/>
+    <rect x="8" y="8" width="4" height="4" fill="#f5d482"/>
+    <rect x="12" y="8" width="4" height="4" fill="#c2892b"/>
+    <rect x="8" y="12" width="4" height="4" fill="#c2892b"/>
+    <rect x="16" y="8" width="4" height="4" fill="#784e14"/>
+    <rect x="8" y="16" width="4" height="4" fill="#784e14"/>
+    <rect x="12" y="12" width="4" height="4" fill="#f5d482"/>
+    <rect x="486" y="8" width="4" height="4" fill="#f5d482"/>
+    <rect x="482" y="8" width="4" height="4" fill="#c2892b"/>
+    <rect x="486" y="12" width="4" height="4" fill="#c2892b"/>
+    <rect x="478" y="8" width="4" height="4" fill="#784e14"/>
+    <rect x="486" y="16" width="4" height="4" fill="#784e14"/>
+    <rect x="482" y="12" width="4" height="4" fill="#f5d482"/>
+    <rect x="8" y="284" width="4" height="4" fill="#f5d482"/>
+    <rect x="12" y="284" width="4" height="4" fill="#c2892b"/>
+    <rect x="8" y="280" width="4" height="4" fill="#c2892b"/>
+    <rect x="16" y="284" width="4" height="4" fill="#784e14"/>
+    <rect x="8" y="276" width="4" height="4" fill="#784e14"/>
+    <rect x="12" y="280" width="4" height="4" fill="#f5d482"/>
+    <rect x="486" y="284" width="4" height="4" fill="#f5d482"/>
+    <rect x="482" y="284" width="4" height="4" fill="#c2892b"/>
+    <rect x="486" y="280" width="4" height="4" fill="#c2892b"/>
+    <rect x="478" y="284" width="4" height="4" fill="#784e14"/>
+    <rect x="486" y="276" width="4" height="4" fill="#784e14"/>
+    <rect x="482" y="280" width="4" height="4" fill="#f5d482"/>
   </g>
-  <text x="32" y="267" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" font-weight="700" fill="#b5451b">Inspect repository</text>
-  <circle cx="170.0" cy="262.0" r="11.0" fill="#ece6db" stroke="#d6cfc2" stroke-width="1"/><path d="M167.4,257.8 L172.8,262.0 L167.4,266.2" fill="none" stroke="#b5451b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <ellipse cx="374" cy="238" rx="78" ry="17" fill="#a99f8e" opacity="0.54" filter="url(#sblur)"/>
-
-  <!-- BACK half-arcs passing BEHIND the central 3D sun sphere -->
-  <g transform="translate(374,148) rotate(-18) scale(1, 0.44)">
-    <path d="M-96,0 A96,96 0 0,1 96,0" fill="none" stroke="#766f64" stroke-width="1.4" stroke-dasharray="6 6" opacity="0.6"/>
+  <text x="32" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#8c5611">WEBAR · A-FRAME · AR.JS</text>
+  <text x="32" y="88" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="700" fill="#1b1611">Solar System AR</text>
+  <text x="32" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#473c30">Browser learning tool</text>
+  <text x="32" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#473c30">uniting product UI with</text>
+  <text x="32" y="168" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#473c30">3D augmented reality.</text>
+  <g shape-rendering="crispEdges"><rect x="32" y="198" width="90" height="24" fill="#bfa986"/><rect x="34" y="200" width="86" height="20" fill="#ede3cf"/><rect x="34" y="200" width="86" height="2" fill="#fffbf2"/></g>
+  <text x="77" y="214" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1b1611">TypeScript</text>
+  <text x="32" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#ad3f18">Inspect repository</text>
+  <g shape-rendering="crispEdges">
+    <rect x="184" y="246" width="2" height="2" fill="#ad3f18"/>
+    <rect x="184" y="248" width="4" height="2" fill="#ad3f18"/>
+    <rect x="184" y="250" width="6" height="2" fill="#ad3f18"/>
+    <rect x="184" y="252" width="4" height="2" fill="#ad3f18"/>
+    <rect x="184" y="254" width="2" height="2" fill="#ad3f18"/>
   </g>
-  <g transform="translate(374,148) rotate(12) scale(1, 0.46)">
-    <path d="M-68,0 A68,68 0 0,1 68,0" fill="none" stroke="#766f64" stroke-width="1.3" opacity="0.55"/>
-  </g>
-  <g transform="translate(374,148) rotate(-8) scale(1, 0.42)">
-    <path d="M-44,0 A44,44 0 0,1 44,0" fill="none" stroke="#b5451b" stroke-width="1.3" opacity="0.55"/>
-  </g>
-
-  <!-- Central shaded 3D solar sphere with subtle specular rim -->
-  <circle cx="374" cy="148" r="33" fill="#b5451b" class="halo" filter="url(#sblur)"/>
-  <circle cx="374" cy="148" r="23" fill="url(#sunGrad)"/>
-  <ellipse cx="367" cy="140" rx="6" ry="3.8" fill="#ffffff" opacity="0.45" transform="rotate(-28 367 140)"/>
-
-  <!-- FRONT half-arcs wrapping IN FRONT of the sun + shaded orbiting planets -->
-  <g transform="translate(374,148) rotate(-18) scale(1, 0.44)">
-    <path d="M-96,0 A96,96 0 0,0 96,0" fill="none" stroke="#766f64" stroke-width="1.6" stroke-dasharray="6 6"/>
-    <g class="orb3">
-      <ellipse cx="96" cy="0" rx="18" ry="8" fill="none" stroke="#ad7d33" stroke-width="1.6" opacity="0.8"/>
-      <circle cx="96" cy="0" r="9.5" fill="url(#pBrs)"/>
-    </g>
-  </g>
-  <g transform="translate(374,148) rotate(12) scale(1, 0.46)">
-    <path d="M-68,0 A68,68 0 0,0 68,0" fill="none" stroke="#766f64" stroke-width="1.5"/>
-    <g class="orb2">
-      <circle cx="-68" cy="0" r="10.5" fill="url(#pAcc)"/>
-    </g>
-  </g>
-  <g transform="translate(374,148) rotate(-8) scale(1, 0.42)">
-    <path d="M-44,0 A44,44 0 0,0 44,0" fill="none" stroke="#b5451b" stroke-width="1.5" opacity="0.9"/>
-    <g class="orb1"><circle cx="44" cy="0" r="7.5" fill="#161614"/></g>
+  <g shape-rendering="crispEdges"><rect x="282" y="64" width="184" height="176" fill="#3d2916"/><rect x="286" y="68" width="176" height="168" fill="#ebe1cc"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="410" y="102" width="8" height="8" fill="#4a331d"/>
+    <rect x="418" y="102" width="8" height="8" fill="#f5d482"/>
+    <rect x="426" y="102" width="8" height="8" fill="#4a331d"/>
+    <rect x="354" y="110" width="40" height="8" fill="#4a331d"/>
+    <rect x="338" y="118" width="16" height="8" fill="#4a331d"/>
+    <rect x="354" y="118" width="40" height="8" fill="#ad3f18"/>
+    <rect x="394" y="118" width="16" height="8" fill="#4a331d"/>
+    <rect x="330" y="126" width="8" height="8" fill="#4a331d"/>
+    <rect x="338" y="126" width="16" height="8" fill="#ad3f18"/>
+    <rect x="354" y="126" width="40" height="8" fill="#b53f2a"/>
+    <rect x="394" y="126" width="16" height="8" fill="#ad3f18"/>
+    <rect x="410" y="126" width="8" height="8" fill="#4a331d"/>
+    <rect x="434" y="126" width="8" height="8" fill="#4a331d"/>
+    <rect x="442" y="126" width="8" height="8" fill="#c2892b"/>
+    <rect x="314" y="134" width="16" height="8" fill="#4a331d"/>
+    <rect x="330" y="134" width="8" height="8" fill="#ad3f18"/>
+    <rect x="338" y="134" width="16" height="8" fill="#b53f2a"/>
+    <rect x="354" y="134" width="40" height="8" fill="#f5d482"/>
+    <rect x="394" y="134" width="8" height="8" fill="#b53f2a"/>
+    <rect x="402" y="134" width="16" height="8" fill="#ad3f18"/>
+    <rect x="418" y="134" width="16" height="8" fill="#4a331d"/>
+    <rect x="434" y="134" width="8" height="8" fill="#c2892b"/>
+    <rect x="442" y="134" width="8" height="8" fill="#4a331d"/>
+    <rect x="306" y="142" width="8" height="8" fill="#4a331d"/>
+    <rect x="314" y="142" width="8" height="8" fill="#c2892b"/>
+    <rect x="322" y="142" width="8" height="8" fill="#4a331d"/>
+    <rect x="330" y="142" width="8" height="8" fill="#ad3f18"/>
+    <rect x="338" y="142" width="16" height="8" fill="#b53f2a"/>
+    <rect x="354" y="142" width="8" height="8" fill="#f5d482"/>
+    <rect x="362" y="142" width="32" height="8" fill="#ad3f18"/>
+    <rect x="394" y="142" width="8" height="8" fill="#b53f2a"/>
+    <rect x="402" y="142" width="16" height="8" fill="#ad3f18"/>
+    <rect x="418" y="142" width="8" height="8" fill="#4a331d"/>
+    <rect x="426" y="142" width="8" height="8" fill="#c2892b"/>
+    <rect x="434" y="142" width="8" height="8" fill="#4a331d"/>
+    <rect x="298" y="150" width="8" height="8" fill="#4a331d"/>
+    <rect x="306" y="150" width="16" height="8" fill="#c2892b"/>
+    <rect x="322" y="150" width="8" height="8" fill="#4a331d"/>
+    <rect x="330" y="150" width="8" height="8" fill="#ad3f18"/>
+    <rect x="338" y="150" width="32" height="8" fill="#b53f2a"/>
+    <rect x="370" y="150" width="48" height="8" fill="#ad3f18"/>
+    <rect x="418" y="150" width="16" height="8" fill="#4a331d"/>
+    <rect x="298" y="158" width="8" height="8" fill="#4a331d"/>
+    <rect x="306" y="158" width="8" height="8" fill="#c2892b"/>
+    <rect x="314" y="158" width="24" height="8" fill="#4a331d"/>
+    <rect x="338" y="158" width="72" height="8" fill="#ad3f18"/>
+    <rect x="410" y="158" width="8" height="8" fill="#4a331d"/>
+    <rect x="418" y="158" width="8" height="8" fill="#c2892b"/>
+    <rect x="426" y="158" width="8" height="8" fill="#4a331d"/>
+    <rect x="306" y="166" width="16" height="8" fill="#4a331d"/>
+    <rect x="338" y="166" width="16" height="8" fill="#4a331d"/>
+    <rect x="354" y="166" width="40" height="8" fill="#ad3f18"/>
+    <rect x="394" y="166" width="16" height="8" fill="#4a331d"/>
+    <rect x="410" y="166" width="8" height="8" fill="#c2892b"/>
+    <rect x="418" y="166" width="8" height="8" fill="#4a331d"/>
+    <rect x="314" y="174" width="8" height="8" fill="#4a331d"/>
+    <rect x="322" y="174" width="8" height="8" fill="#5e6a82"/>
+    <rect x="330" y="174" width="8" height="8" fill="#4a331d"/>
+    <rect x="354" y="174" width="40" height="8" fill="#4a331d"/>
+    <rect x="394" y="174" width="16" height="8" fill="#c2892b"/>
+    <rect x="410" y="174" width="8" height="8" fill="#4a331d"/>
+    <rect x="314" y="182" width="24" height="8" fill="#4a331d"/>
+    <rect x="386" y="182" width="16" height="8" fill="#4a331d"/>
+    <rect x="338" y="190" width="8" height="8" fill="#4a331d"/>
+    <rect x="346" y="190" width="8" height="8" fill="#f5d482"/>
+    <rect x="354" y="190" width="8" height="8" fill="#4a331d"/>
   </g>
 </svg>

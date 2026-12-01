@@ -1,12 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="58" viewBox="0 0 1200 58" role="img" aria-label="Activity &amp; stack: Daily graph · 20 original repos">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 58" width="1200" height="58" role="img" aria-label="Section 03: Activity &amp; Grimoire (Daily chronicle · 20 original repos)">
+  <title>Section 03: Activity &amp; Grimoire (Daily chronicle · 20 original repos)</title>
   <style>
-    @keyframes vernier { 0% { transform: translateX(0px); } 50% { transform: translateX(240px); } 100% { transform: translateX(0px); } }
-    .vn { animation: vernier 9s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
-    @media (prefers-reduced-motion: reduce) { .vn { animation: none !important; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
-  <line x1="0" y1="48" x2="1200" y2="48" stroke="#d6cfc2" stroke-width="1.2"/>
-  <rect x="0" y="46.8" width="84" height="2.6" fill="#b5451b" class="vn"/>
-  <text x="0" y="34" font-family="'Cascadia Mono', Consolas, ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#b5451b">03</text>
-  <text x="38" y="36" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6" fill="#161614">Activity &amp; stack</text>
-  <text x="1200" y="34" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5" fill="#5c5850">Daily graph · 20 original repos</text>
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="12" width="44" height="28" fill="#c2892b"/>
+    <rect x="2" y="14" width="40" height="24" fill="#ebe1cc"/>
+    <rect x="0" y="48" width="1200" height="2" fill="#d6c7ad"/>
+    <rect x="0" y="46" width="148" height="4" fill="#c2892b"/>
+    <rect x="148" y="46" width="8" height="4" fill="#f5d482"/>
+  </g>
+  <text x="22" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#8c5611">03</text>
+  <text x="58" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#1b1611">Activity &amp; Grimoire</text>
+  <text x="1196" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#615344">Daily chronicle · 20 original repos</text>
 </svg>

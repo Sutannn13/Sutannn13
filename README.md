@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/rpg/hero-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/rpg/hero-light.png" />
-    <img src="./assets/rpg/hero-dark.png" width="100%" alt="Sutan Arlie Johan, Backend and Full-Stack Guild Architect based in Depok, Indonesia, inside an animated 16-bit pixel fantasy observatory beside a lantern, grimoire, and cute ginger pixel cat familiar." />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/rpg/hero-v2-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/rpg/hero-v2-light.png" />
+    <img src="./assets/rpg/hero-v2-dark.png" width="100%" alt="Sutan Arlie Johan, Web Developer Intern at PT Kamiko Cipta Solusi based in Depok, Indonesia, inside an animated 16-bit pixel fantasy observatory beside a lantern, grimoire, and cute ginger pixel cat familiar." />
   </picture>
 </div>
 

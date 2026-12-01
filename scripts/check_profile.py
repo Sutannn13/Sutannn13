@@ -64,8 +64,8 @@ def main() -> None:
         assert p.is_file() and p.stat().st_size > 0, f"Missing or empty asset: {ref}"
 
     apng_files = (
-        "hero-dark.png",
-        "hero-light.png",
+        "hero-v2-dark.png",
+        "hero-v2-light.png",
         "dialog-dark.png",
         "dialog-light.png",
         "architecture-dark.png",

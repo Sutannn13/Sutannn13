@@ -690,8 +690,8 @@ def render_hero(mode: str) -> None:
         put(px, w, h, ox, 49, p["brass"])
         put(px, w, h, ox, 51, p["brass"])
         put(px, w, h, ox + 1, 50, p["gold_hi"])
-        draw_5x7(px, w, h, 13, 62, "Backend & Full-Stack", p["text_sub"], p["text_sh"], scale=1)
-        draw_5x7(px, w, h, 13, 71, "Guild Architect", p["gold"], p["text_sh"], scale=1)
+        draw_5x7(px, w, h, 13, 62, "Web Developer Intern", p["text_sub"], p["text_sh"], scale=1)
+        draw_5x7(px, w, h, 13, 71, "PT Kamiko Cipta Solusi", p["gold"], p["text_sh"], scale=1)
         tx = 13
         for tag in ("LARAVEL", "TS", "PGSQL", "NEXT.JS"):
             tw = measure_3x5(tag) + 6
@@ -702,7 +702,7 @@ def render_hero(mode: str) -> None:
 
         frames.append(img.resize((w * SCALE, h * SCALE), Image.NEAREST))
 
-    out = OUT_DIR / f"hero-{mode}.png"
+    out = OUT_DIR / f"hero-v2-{mode}.png"
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=125, loop=0, optimize=True)
     print(f"Rendered {out.name}: {out.stat().st_size / 1024:.1f} KB ({len(frames)}f)")
 

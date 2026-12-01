@@ -7,7 +7,7 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets"
+ASSETS = ROOT / "assets" / "rpg"
 
 SERIF = "Georgia, 'Times New Roman', serif"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -644,58 +644,7 @@ def build_project_cards(mode: str) -> None:
     sp = sprite_palette(p)
     style = ".bob { animation: bob 4.6s steps(3) infinite; } @keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }"
 
-    # Skill Path AI (684x296, 57%)
-    w, h = 684, 296
-    t1, w1 = pixel_tag(34, 198, "TypeScript", p)
-    t2, _ = pixel_tag(34 + w1 + 10, 198, "Career Engine", p)
-    body = "\n".join([
-        jrpg_frame(w, h, p, u=4),
-        f'  <text x="34" y="48" font-family="{MONO}" font-size="12" font-weight="700" fill="{p["gold"]}">QUEST · 3 STARS ON GITHUB · TYPESCRIPT</text>',
-        f'  <text x="34" y="88" font-family="{SERIF}" font-size="30" font-weight="700" fill="{p["text"]}">Skill Path AI</text>',
-        f'  <text x="34" y="122" font-family="{SANS}" font-size="15" fill="{p["sub"]}">Turns an existing developer profile into</text>',
-        f'  <text x="34" y="145" font-family="{SANS}" font-size="15" fill="{p["sub"]}">a structured skill roadmap, portfolio guide,</text>',
-        f'  <text x="34" y="168" font-family="{SANS}" font-size="15" fill="{p["sub"]}">and clear career direction.</text>',
-        t1, t2,
-        f'  <text x="34" y="256" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{p["ember"]}">Inspect repository</text>',
-        pixel_chevron(186, 246, p["ember"]),
-        # Right pixel diorama socket
-        f'  <g shape-rendering="crispEdges">'
-        f'<rect x="444" y="34" width="204" height="228" fill="{p["frame_in"]}"/>'
-        f'<rect x="448" y="38" width="196" height="220" fill="{p["bg_deep"]}"/>'
-        f'<rect x="466" y="228" width="160" height="8" fill="{p["wood_2"]}"/>'
-        f'</g>',
-        pixel_sprite(SPRITE_SKILL_TOWER, sp, 466, 72, 9, cls="bob"),
-    ])
-    (ASSETS / f"project-skill-path-{mode}.svg").write_text(
-        svg_wrap(w, h, "Skill Path AI: 3-star TypeScript career roadmap engine", style, body),
-        encoding="utf-8",
-    )
-
-    # Solar System AR (498x296, 41.5%)
-    w, h = 498, 296
-    t1, _ = pixel_tag(32, 198, "TypeScript", p)
-    body = "\n".join([
-        jrpg_frame(w, h, p, u=4),
-        f'  <text x="32" y="48" font-family="{MONO}" font-size="12" font-weight="700" fill="{p["gold"]}">WEBAR · A-FRAME · AR.JS</text>',
-        f'  <text x="32" y="88" font-family="{SERIF}" font-size="28" font-weight="700" fill="{p["text"]}">Solar System AR</text>',
-        f'  <text x="32" y="122" font-family="{SANS}" font-size="15" fill="{p["sub"]}">Browser learning tool</text>',
-        f'  <text x="32" y="145" font-family="{SANS}" font-size="15" fill="{p["sub"]}">uniting product UI with</text>',
-        f'  <text x="32" y="168" font-family="{SANS}" font-size="15" fill="{p["sub"]}">3D augmented reality.</text>',
-        t1,
-        f'  <text x="32" y="256" font-family="{MONO}" font-size="12.5" font-weight="700" fill="{p["ember"]}">Inspect repository</text>',
-        pixel_chevron(184, 246, p["ember"]),
-        f'  <g shape-rendering="crispEdges">'
-        f'<rect x="282" y="64" width="184" height="176" fill="{p["frame_in"]}"/>'
-        f'<rect x="286" y="68" width="176" height="168" fill="{p["bg_deep"]}"/>'
-        f'</g>',
-        pixel_sprite(SPRITE_ORRERY, sp, 298, 102, 8, cls="bob"),
-    ])
-    (ASSETS / f"project-solar-ar-{mode}.svg").write_text(
-        svg_wrap(w, h, "Solar System AR: WebAR browser learning tool", style, body),
-        encoding="utf-8",
-    )
-
-    # Row 3 (3 x 380x236, 32.2%)
+    # Row 3 (3 x 380x236, 32.2%) — Skill Path AI & Solar System AR are full 2D pixel APNGs
     small_cards = [
         (
             "project-press-release",
@@ -739,7 +688,6 @@ def build_project_cards(mode: str) -> None:
             *tag_svg,
             f'  <text x="26" y="206" font-family="{MONO}" font-size="12" font-weight="700" fill="{p["ember"]}">Inspect repository</text>',
             pixel_chevron(168, 196, p["ember"]),
-            # Pixel sprite socket top-right
             f'  <g shape-rendering="crispEdges">'
             f'<rect x="276" y="22" width="78" height="72" fill="{p["frame_in"]}"/>'
             f'<rect x="279" y="25" width="72" height="66" fill="{p["bg_deep"]}"/>'
@@ -926,13 +874,11 @@ def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     for mode in ("dark", "light"):
         build_command_buttons(mode)
-        build_architecture(mode)
         build_sections(mode)
         build_wide_buttons(mode)
         build_project_cards(mode)
         build_stack_monument(mode)
         build_track_record(mode)
-        build_footer(mode)
     count = len([f for f in ASSETS.glob("*.svg") if not f.name.startswith("snake-")])
     print(f"Generated {count} dual-theme High-Bit JRPG pixel SVGs in {ASSETS}")
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 58" width="1200" height="58" role="img" aria-label="Section 03: Activity &amp; Grimoire (Daily chronicle · 20 original repos)">
+  <title>Section 03: Activity &amp; Grimoire (Daily chronicle · 20 original repos)</title>
+  <style>
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="11" width="48" height="30" fill="#4a331d"/>
+    <rect x="2" y="13" width="44" height="26" fill="#c48a2b"/>
+    <rect x="4" y="15" width="40" height="22" fill="#ebe1cc"/>
+    <rect x="2" y="13" width="4" height="4" fill="#fae093"/>
+    <rect x="0" y="49" width="1200" height="2" fill="#d6c7ad"/>
+    <rect x="0" y="47" width="164" height="4" fill="#c48a2b"/>
+    <rect x="164" y="47" width="12" height="4" fill="#fae093"/>
+    <rect x="1188" y="47" width="12" height="4" fill="#784e14"/>
+  </g>
+  <text x="24" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#8c5611">03</text>
+  <text x="62" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" fill="#1b1611">Activity &amp; Grimoire</text>
+  <text x="1196" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#615344">Daily chronicle · 20 original repos</text>
+</svg>

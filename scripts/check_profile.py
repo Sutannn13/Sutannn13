@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-check verifying README asset links, 14 pixel APNG headers, WCAG AA contrast, and SVG hygiene."""
+"""Self-check verifying README asset links, 20 animated 32-bit pixel APNGs, WCAG AA contrast, and SVG guards."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-RPG_DIR = ROOT / "assets" / "rpg"
+RPG_DIR = ROOT / "assets" / "rpg-v2"
 
 
 def _rel_luminance(hex_color: str) -> float:
@@ -64,8 +64,8 @@ def main() -> None:
         assert p.is_file() and p.stat().st_size > 0, f"Missing or empty asset: {ref}"
 
     apng_files = (
-        "hero-v2-dark.png",
-        "hero-v2-light.png",
+        "hero-dark.png",
+        "hero-light.png",
         "dialog-dark.png",
         "dialog-light.png",
         "architecture-dark.png",
@@ -76,6 +76,12 @@ def main() -> None:
         "project-skill-path-light.png",
         "project-solar-ar-dark.png",
         "project-solar-ar-light.png",
+        "project-press-release-dark.png",
+        "project-press-release-light.png",
+        "project-fresh-fish-dark.png",
+        "project-fresh-fish-light.png",
+        "project-hmti-dark.png",
+        "project-hmti-light.png",
         "footer-dark.png",
         "footer-light.png",
     )
@@ -97,7 +103,7 @@ def main() -> None:
 
     wcag_count = verify_wcag()
     print(
-        f"PASS: verified {len(refs)} README assets, {len(apng_files)} animated 2D pixel APNGs, "
+        f"PASS: verified {len(refs)} README assets, {len(apng_files)} animated 32-bit pixel APNGs, "
         f"{wcag_count}/{wcag_count} WCAG AA palette pairs, and all SVG guards."
     )
 

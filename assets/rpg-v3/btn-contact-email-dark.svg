@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 62" width="580" height="62" role="img" aria-label="Send a message (EMAIL DIRECT)">
+  <title>Send a message (EMAIL DIRECT)</title>
+  <defs>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2133"/><stop offset="100%" stop-color="#0e111a"/></linearGradient>
+  </defs>
+  <style>
+.pulse { animation: pl 2.8s steps(2) infinite; } @keyframes pl { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="6" y="2" width="568" height="58" fill="url(#btnGrad)"/>
+    <rect x="2" y="6" width="576" height="50" fill="url(#btnGrad)"/>
+    <rect x="4" y="4" width="572" height="54" fill="url(#btnGrad)"/>
+    <rect x="8" y="0" width="564" height="2" fill="#07090f"/>
+    <rect x="8" y="60" width="564" height="2" fill="#07090f"/>
+    <rect x="0" y="8" width="2" height="46" fill="#07090f"/>
+    <rect x="578" y="8" width="2" height="46" fill="#07090f"/>
+    <rect x="4" y="2" width="4" height="2" fill="#07090f"/>
+    <rect x="2" y="4" width="2" height="4" fill="#07090f"/>
+    <rect x="572" y="2" width="4" height="2" fill="#07090f"/>
+    <rect x="576" y="4" width="2" height="4" fill="#07090f"/>
+    <rect x="4" y="58" width="4" height="2" fill="#07090f"/>
+    <rect x="2" y="54" width="2" height="4" fill="#07090f"/>
+    <rect x="572" y="58" width="4" height="2" fill="#07090f"/>
+    <rect x="576" y="54" width="2" height="4" fill="#07090f"/>
+    <rect x="8" y="2" width="564" height="2" fill="#dba446"/>
+    <rect x="2" y="8" width="2" height="46" fill="#dba446"/>
+    <rect x="8" y="4" width="564" height="2" fill="#353e56"/>
+    <rect x="4" y="8" width="2" height="46" fill="#353e56"/>
+    <rect x="8" y="58" width="564" height="2" fill="#875c1d"/>
+    <rect x="576" y="8" width="2" height="46" fill="#875c1d"/>
+    <rect x="10" y="6" width="560" height="2" fill="#0a0d14"/>
+    <rect x="10" y="54" width="560" height="2" fill="#0a0d14"/>
+    <rect x="6" y="10" width="2" height="42" fill="#0a0d14"/>
+    <rect x="572" y="10" width="2" height="42" fill="#0a0d14"/>
+    <rect x="10" y="8" width="560" height="2" fill="#293248"/>
+    <rect x="10" y="52" width="560" height="2" fill="#0e121c"/>
+    <rect x="4" y="4" width="2" height="2" fill="#fff0b5"/>
+    <rect x="6" y="4" width="2" height="2" fill="#fff0b5"/>
+    <rect x="4" y="6" width="2" height="2" fill="#fff0b5"/>
+    <rect x="6" y="6" width="2" height="2" fill="#dba446"/>
+    <rect x="8" y="4" width="2" height="2" fill="#dba446"/>
+    <rect x="4" y="8" width="2" height="2" fill="#dba446"/>
+    <rect x="10" y="4" width="2" height="2" fill="#875c1d"/>
+    <rect x="4" y="10" width="2" height="2" fill="#875c1d"/>
+    <rect x="574" y="4" width="2" height="2" fill="#fff0b5"/>
+    <rect x="572" y="4" width="2" height="2" fill="#fff0b5"/>
+    <rect x="574" y="6" width="2" height="2" fill="#fff0b5"/>
+    <rect x="572" y="6" width="2" height="2" fill="#dba446"/>
+    <rect x="570" y="4" width="2" height="2" fill="#dba446"/>
+    <rect x="574" y="8" width="2" height="2" fill="#dba446"/>
+    <rect x="568" y="4" width="2" height="2" fill="#875c1d"/>
+    <rect x="574" y="10" width="2" height="2" fill="#875c1d"/>
+    <rect x="4" y="56" width="2" height="2" fill="#fff0b5"/>
+    <rect x="6" y="56" width="2" height="2" fill="#fff0b5"/>
+    <rect x="4" y="54" width="2" height="2" fill="#fff0b5"/>
+    <rect x="6" y="54" width="2" height="2" fill="#dba446"/>
+    <rect x="8" y="56" width="2" height="2" fill="#dba446"/>
+    <rect x="4" y="52" width="2" height="2" fill="#dba446"/>
+    <rect x="10" y="56" width="2" height="2" fill="#875c1d"/>
+    <rect x="4" y="50" width="2" height="2" fill="#875c1d"/>
+    <rect x="574" y="56" width="2" height="2" fill="#fff0b5"/>
+    <rect x="572" y="56" width="2" height="2" fill="#fff0b5"/>
+    <rect x="574" y="54" width="2" height="2" fill="#fff0b5"/>
+    <rect x="572" y="54" width="2" height="2" fill="#dba446"/>
+    <rect x="570" y="56" width="2" height="2" fill="#dba446"/>
+    <rect x="574" y="52" width="2" height="2" fill="#dba446"/>
+    <rect x="568" y="56" width="2" height="2" fill="#875c1d"/>
+    <rect x="574" y="50" width="2" height="2" fill="#875c1d"/>
+  </g>
+  <g shape-rendering="crispEdges"><rect x="24" y="27" width="8" height="8" fill="#f0b954"/><rect class="pulse" x="26" y="29" width="4" height="4" fill="#fff0b5"/></g>
+  <text x="44" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="700" fill="#f5eedc">Send a message</text>
+  <g shape-rendering="crispEdges"><rect x="414" y="19" width="118" height="24" fill="#f0b954"/><rect x="416" y="21" width="114" height="20" fill="#0e111a"/></g>
+  <text x="473" y="35" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#f0b954">EMAIL DIRECT</text>
+  <g class="pulse" shape-rendering="crispEdges">
+    <rect x="550" y="26" width="2" height="2" fill="#f0b954"/>
+    <rect x="550" y="28" width="4" height="2" fill="#f0b954"/>
+    <rect x="550" y="30" width="6" height="2" fill="#f0b954"/>
+    <rect x="550" y="32" width="4" height="2" fill="#f0b954"/>
+    <rect x="550" y="34" width="2" height="2" fill="#f0b954"/>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 56" width="1200" height="56" role="img" aria-label="Activity &amp; Grimoire (DAILY CHRONICLE · 20 ORIGINAL REPOS)">
+  <title>Activity &amp; Grimoire (DAILY CHRONICLE · 20 ORIGINAL REPOS)</title>
+  <style>
+.shimmer { animation: sh 3.6s steps(2) infinite; } @keyframes sh { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="0" y="10" width="34" height="34" fill="#06080e"/>
+    <rect x="2" y="12" width="30" height="30" fill="#0d111b"/>
+    <rect x="2" y="12" width="30" height="2" fill="#dba446"/>
+    <rect x="2" y="12" width="4" height="4" fill="#fff0b5"/>
+    <rect x="28" y="38" width="4" height="4" fill="#875c1d"/>
+    <rect x="0" y="50" width="1200" height="2" fill="#28324a"/>
+    <rect x="0" y="48" width="210" height="4" fill="#dba446"/>
+    <rect x="210" y="48" width="16" height="4" fill="#fff0b5"/>
+    <rect x="1184" y="48" width="16" height="4" fill="#875c1d"/>
+  </g>
+  <g class="shimmer" shape-rendering="crispEdges">
+    <rect x="15" y="17" width="4" height="2" fill="#06080e"/>
+    <rect x="13" y="19" width="2" height="2" fill="#06080e"/>
+    <rect x="15" y="19" width="4" height="2" fill="#fff0b5"/>
+    <rect x="19" y="19" width="2" height="2" fill="#06080e"/>
+    <rect x="11" y="21" width="2" height="2" fill="#06080e"/>
+    <rect x="13" y="21" width="2" height="2" fill="#fff0b5"/>
+    <rect x="15" y="21" width="4" height="2" fill="#dba446"/>
+    <rect x="19" y="21" width="2" height="2" fill="#fff0b5"/>
+    <rect x="21" y="21" width="2" height="2" fill="#06080e"/>
+    <rect x="9" y="23" width="2" height="2" fill="#06080e"/>
+    <rect x="11" y="23" width="2" height="2" fill="#fff0b5"/>
+    <rect x="13" y="23" width="10" height="2" fill="#dba446"/>
+    <rect x="23" y="23" width="2" height="2" fill="#06080e"/>
+    <rect x="7" y="25" width="2" height="2" fill="#06080e"/>
+    <rect x="9" y="25" width="2" height="2" fill="#fff0b5"/>
+    <rect x="11" y="25" width="4" height="2" fill="#dba446"/>
+    <rect x="15" y="25" width="4" height="2" fill="#53b8a8"/>
+    <rect x="19" y="25" width="4" height="2" fill="#dba446"/>
+    <rect x="23" y="25" width="2" height="2" fill="#875c1d"/>
+    <rect x="25" y="25" width="2" height="2" fill="#06080e"/>
+    <rect x="7" y="27" width="2" height="2" fill="#06080e"/>
+    <rect x="9" y="27" width="6" height="2" fill="#dba446"/>
+    <rect x="15" y="27" width="4" height="2" fill="#53b8a8"/>
+    <rect x="19" y="27" width="4" height="2" fill="#dba446"/>
+    <rect x="23" y="27" width="2" height="2" fill="#875c1d"/>
+    <rect x="25" y="27" width="2" height="2" fill="#06080e"/>
+    <rect x="9" y="29" width="2" height="2" fill="#06080e"/>
+    <rect x="11" y="29" width="10" height="2" fill="#dba446"/>
+    <rect x="21" y="29" width="2" height="2" fill="#875c1d"/>
+    <rect x="23" y="29" width="2" height="2" fill="#06080e"/>
+    <rect x="11" y="31" width="2" height="2" fill="#06080e"/>
+    <rect x="13" y="31" width="4" height="2" fill="#dba446"/>
+    <rect x="17" y="31" width="4" height="2" fill="#875c1d"/>
+    <rect x="21" y="31" width="2" height="2" fill="#06080e"/>
+    <rect x="13" y="33" width="2" height="2" fill="#06080e"/>
+    <rect x="15" y="33" width="4" height="2" fill="#875c1d"/>
+    <rect x="19" y="33" width="2" height="2" fill="#06080e"/>
+    <rect x="15" y="35" width="4" height="2" fill="#06080e"/>
+  </g>
+  <text x="48" y="35" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" fill="#f5eedc">Activity &amp; Grimoire</text>
+  <text x="1196" y="33" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.8" fill="#9a9384">DAILY CHRONICLE · 20 ORIGINAL REPOS</text>
+</svg>

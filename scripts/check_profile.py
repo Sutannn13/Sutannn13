@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-RPG_DIR = ROOT / "assets" / "rpg-v3"
+RPG_DIR = ROOT / "assets" / "rpg-v4"
 
 
 def _rel_luminance(hex_color: str) -> float:
@@ -82,6 +82,8 @@ def main() -> None:
         "project-fresh-fish-light.png",
         "project-hmti-dark.png",
         "project-hmti-light.png",
+        "stack-monument-dark.png",
+        "stack-monument-light.png",
         "footer-dark.png",
         "footer-light.png",
     )

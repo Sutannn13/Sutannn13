@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 316" width="1200" height="316" role="img" aria-label="Guild Record: Bootcamp, HKI Copyright, SINTA 2 publication, MikroTik and Cisco">
+  <title>Guild Record: Bootcamp, HKI Copyright, SINTA 2 publication, MikroTik and Cisco</title>
+  <defs>
+    <radialGradient id="hallGlow" cx="50%" cy="50%" r="65%"><stop offset="0%" stop-color="#fcf7ec"/><stop offset="100%" stop-color="#ebe1cc"/></radialGradient>
+    <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 0 L24 12 L12 24 L0 12 Z" fill="none" stroke="#c2b193" stroke-width="1" opacity="0.22"/></pattern>
+  </defs>
+  <style>
+.bob { animation: bob 4.2s steps(2) infinite; }
+.tw { animation: tw 3.0s steps(2) infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }
+@keyframes tw { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="6" y="3" width="1188" height="310" fill="#efe6d3"/>
+    <rect x="3" y="6" width="1194" height="304" fill="#efe6d3"/>
+    <rect x="9" y="0" width="1182" height="3" fill="#4a331d"/>
+    <rect x="9" y="313" width="1182" height="3" fill="#4a331d"/>
+    <rect x="0" y="9" width="3" height="298" fill="#4a331d"/>
+    <rect x="1197" y="9" width="3" height="298" fill="#4a331d"/>
+    <rect x="3" y="3" width="6" height="3" fill="#4a331d"/>
+    <rect x="3" y="6" width="3" height="3" fill="#4a331d"/>
+    <rect x="1191" y="3" width="6" height="3" fill="#4a331d"/>
+    <rect x="1194" y="6" width="3" height="3" fill="#4a331d"/>
+    <rect x="3" y="310" width="6" height="3" fill="#4a331d"/>
+    <rect x="3" y="307" width="3" height="3" fill="#4a331d"/>
+    <rect x="1191" y="310" width="6" height="3" fill="#4a331d"/>
+    <rect x="1194" y="307" width="3" height="3" fill="#4a331d"/>
+    <rect x="9" y="3" width="1182" height="3" fill="#b08a5d"/>
+    <rect x="3" y="9" width="3" height="298" fill="#b08a5d"/>
+    <rect x="9" y="310" width="1182" height="3" fill="#694a2b"/>
+    <rect x="1194" y="9" width="3" height="298" fill="#694a2b"/>
+    <rect x="9" y="9" width="1182" height="298" fill="#3d2916"/>
+    <rect x="12" y="12" width="1176" height="292" fill="url(#hallGlow)"/>
+    <rect x="12" y="12" width="1176" height="3" fill="#fffdf7"/>
+    <rect x="12" y="301" width="1176" height="3" fill="#d9cab0"/>
+    <rect x="6" y="6" width="3" height="3" fill="#fae093"/>
+    <rect x="9" y="6" width="3" height="3" fill="#c48a2b"/>
+    <rect x="6" y="9" width="3" height="3" fill="#c48a2b"/>
+    <rect x="12" y="6" width="3" height="3" fill="#784e14"/>
+    <rect x="6" y="12" width="3" height="3" fill="#784e14"/>
+    <rect x="1191" y="6" width="3" height="3" fill="#fae093"/>
+    <rect x="1188" y="6" width="3" height="3" fill="#c48a2b"/>
+    <rect x="1191" y="9" width="3" height="3" fill="#c48a2b"/>
+    <rect x="1185" y="6" width="3" height="3" fill="#784e14"/>
+    <rect x="1191" y="12" width="3" height="3" fill="#784e14"/>
+    <rect x="6" y="307" width="3" height="3" fill="#fae093"/>
+    <rect x="9" y="307" width="3" height="3" fill="#c48a2b"/>
+    <rect x="6" y="304" width="3" height="3" fill="#c48a2b"/>
+    <rect x="12" y="307" width="3" height="3" fill="#784e14"/>
+    <rect x="6" y="301" width="3" height="3" fill="#784e14"/>
+    <rect x="1191" y="307" width="3" height="3" fill="#fae093"/>
+    <rect x="1188" y="307" width="3" height="3" fill="#c48a2b"/>
+    <rect x="1191" y="304" width="3" height="3" fill="#c48a2b"/>
+    <rect x="1185" y="307" width="3" height="3" fill="#784e14"/>
+    <rect x="1191" y="301" width="3" height="3" fill="#784e14"/>
+    <rect x="594" y="3" width="3" height="3" fill="#784e14"/>
+    <rect x="597" y="3" width="3" height="3" fill="#c48a2b"/>
+    <rect x="600" y="3" width="3" height="3" fill="#fae093"/>
+    <rect x="603" y="3" width="3" height="3" fill="#c48a2b"/>
+    <rect x="606" y="3" width="3" height="3" fill="#784e14"/>
+    <rect x="594" y="310" width="3" height="3" fill="#784e14"/>
+    <rect x="597" y="310" width="3" height="3" fill="#c48a2b"/>
+    <rect x="600" y="310" width="3" height="3" fill="#fae093"/>
+    <rect x="603" y="310" width="3" height="3" fill="#c48a2b"/>
+    <rect x="606" y="310" width="3" height="3" fill="#784e14"/>
+  </g>
+  <rect x="18" y="18" width="1164" height="280" fill="url(#lattice)"/>
+  <g shape-rendering="crispEdges"><rect x="600" y="28" width="2" height="260" fill="#d4c4a8"/><rect x="34" y="157" width="1132" height="2" fill="#d4c4a8"/><rect x="593" y="150" width="16" height="16" fill="#4a331d"/><rect x="595" y="152" width="12" height="12" fill="#c48a2b"/><rect x="598" y="155" width="6" height="6" fill="#fae093"/></g>
+  <g shape-rendering="crispEdges"><rect x="44" y="48" width="82" height="82" fill="#4a331d"/><rect x="46" y="50" width="78" height="78" fill="#8c6840"/><rect x="48" y="52" width="74" height="74" fill="#ebe1cc"/><rect x="48" y="52" width="74" height="2" fill="#c48a2b"/><rect x="62" y="113" width="46" height="6" fill="#784d30"/><rect x="66" y="111" width="38" height="2" fill="#784e14"/><rect x="48" y="52" width="6" height="6" fill="#fae093"/><rect x="116" y="120" width="6" height="6" fill="#784e14"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="65" y="58" width="40" height="4" fill="#4a331d"/>
+    <rect x="61" y="62" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="62" width="4" height="4" fill="#c48a2b"/>
+    <rect x="69" y="62" width="32" height="4" fill="#fae093"/>
+    <rect x="101" y="62" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="62" width="4" height="4" fill="#4a331d"/>
+    <rect x="57" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="66" width="4" height="4" fill="#c48a2b"/>
+    <rect x="65" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="66" width="4" height="4" fill="#c48a2b"/>
+    <rect x="73" y="66" width="24" height="4" fill="#fae093"/>
+    <rect x="97" y="66" width="4" height="4" fill="#c48a2b"/>
+    <rect x="101" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="105" y="66" width="4" height="4" fill="#c48a2b"/>
+    <rect x="109" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="57" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="70" width="4" height="4" fill="#c48a2b"/>
+    <rect x="65" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="70" width="4" height="4" fill="#c48a2b"/>
+    <rect x="73" y="70" width="4" height="4" fill="#fae093"/>
+    <rect x="77" y="70" width="16" height="4" fill="#c48a2b"/>
+    <rect x="93" y="70" width="4" height="4" fill="#fae093"/>
+    <rect x="97" y="70" width="4" height="4" fill="#c48a2b"/>
+    <rect x="101" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="105" y="70" width="4" height="4" fill="#c48a2b"/>
+    <rect x="109" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="74" width="8" height="4" fill="#4a331d"/>
+    <rect x="69" y="74" width="4" height="4" fill="#c48a2b"/>
+    <rect x="73" y="74" width="4" height="4" fill="#fae093"/>
+    <rect x="77" y="74" width="16" height="4" fill="#c48a2b"/>
+    <rect x="93" y="74" width="4" height="4" fill="#fae093"/>
+    <rect x="97" y="74" width="4" height="4" fill="#c48a2b"/>
+    <rect x="101" y="74" width="8" height="4" fill="#4a331d"/>
+    <rect x="65" y="78" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="78" width="4" height="4" fill="#c48a2b"/>
+    <rect x="73" y="78" width="4" height="4" fill="#fae093"/>
+    <rect x="77" y="78" width="16" height="4" fill="#c48a2b"/>
+    <rect x="93" y="78" width="4" height="4" fill="#fae093"/>
+    <rect x="97" y="78" width="4" height="4" fill="#c48a2b"/>
+    <rect x="101" y="78" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="82" width="4" height="4" fill="#4a331d"/>
+    <rect x="73" y="82" width="24" height="4" fill="#c48a2b"/>
+    <rect x="97" y="82" width="4" height="4" fill="#4a331d"/>
+    <rect x="73" y="86" width="8" height="4" fill="#4a331d"/>
+    <rect x="81" y="86" width="8" height="4" fill="#c48a2b"/>
+    <rect x="89" y="86" width="8" height="4" fill="#4a331d"/>
+    <rect x="77" y="90" width="4" height="4" fill="#4a331d"/>
+    <rect x="81" y="90" width="8" height="4" fill="#c48a2b"/>
+    <rect x="89" y="90" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="94" width="8" height="4" fill="#4a331d"/>
+    <rect x="77" y="94" width="16" height="4" fill="#c48a2b"/>
+    <rect x="93" y="94" width="8" height="4" fill="#4a331d"/>
+    <rect x="65" y="98" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="98" width="32" height="4" fill="#543421"/>
+    <rect x="101" y="98" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="102" width="40" height="4" fill="#4a331d"/>
+  </g>
+  <g class="tw" shape-rendering="crispEdges"><rect x="112" y="58" width="4" height="4" fill="#c78524"/></g>
+  <text x="144" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#1b1611">2nd Place, UBSI West Java IT Bootcamp</text>
+  <text x="144" y="97" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">Built the Trash Point web application from data model</text>
+  <text x="144" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">to deployed competition demo.</text>
+  <g shape-rendering="crispEdges"><rect x="624" y="48" width="82" height="82" fill="#4a331d"/><rect x="626" y="50" width="78" height="78" fill="#8c6840"/><rect x="628" y="52" width="74" height="74" fill="#ebe1cc"/><rect x="628" y="52" width="74" height="2" fill="#c48a2b"/><rect x="642" y="113" width="46" height="6" fill="#784d30"/><rect x="646" y="111" width="38" height="2" fill="#784e14"/><rect x="628" y="52" width="6" height="6" fill="#fae093"/><rect x="696" y="120" width="6" height="6" fill="#784e14"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="645" y="58" width="40" height="4" fill="#4a331d"/>
+    <rect x="641" y="62" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="62" width="4" height="4" fill="#c48a2b"/>
+    <rect x="649" y="62" width="32" height="4" fill="#fffaf0"/>
+    <rect x="681" y="62" width="4" height="4" fill="#c48a2b"/>
+    <rect x="685" y="62" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="66" width="32" height="4" fill="#fffaf0"/>
+    <rect x="681" y="66" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="70" width="4" height="4" fill="#fffaf0"/>
+    <rect x="653" y="70" width="24" height="4" fill="#5e6a82"/>
+    <rect x="677" y="70" width="4" height="4" fill="#fffaf0"/>
+    <rect x="681" y="70" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="74" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="74" width="32" height="4" fill="#fffaf0"/>
+    <rect x="681" y="74" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="78" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="78" width="4" height="4" fill="#fffaf0"/>
+    <rect x="653" y="78" width="12" height="4" fill="#5e6a82"/>
+    <rect x="665" y="78" width="8" height="4" fill="#ad3f18"/>
+    <rect x="673" y="78" width="4" height="4" fill="#5e6a82"/>
+    <rect x="677" y="78" width="4" height="4" fill="#fffaf0"/>
+    <rect x="681" y="78" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="82" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="82" width="12" height="4" fill="#fffaf0"/>
+    <rect x="661" y="82" width="4" height="4" fill="#ad3f18"/>
+    <rect x="665" y="82" width="8" height="4" fill="#b53f2a"/>
+    <rect x="673" y="82" width="4" height="4" fill="#ad3f18"/>
+    <rect x="677" y="82" width="4" height="4" fill="#fffaf0"/>
+    <rect x="681" y="82" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="86" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="86" width="16" height="4" fill="#fffaf0"/>
+    <rect x="665" y="86" width="8" height="4" fill="#ad3f18"/>
+    <rect x="673" y="86" width="4" height="4" fill="#fffaf0"/>
+    <rect x="677" y="86" width="4" height="4" fill="#4a331d"/>
+    <rect x="641" y="90" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="90" width="4" height="4" fill="#c48a2b"/>
+    <rect x="649" y="90" width="32" height="4" fill="#fffaf0"/>
+    <rect x="681" y="90" width="4" height="4" fill="#c48a2b"/>
+    <rect x="685" y="90" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="94" width="40" height="4" fill="#4a331d"/>
+  </g>
+  <g class="tw" shape-rendering="crispEdges"><rect x="692" y="58" width="4" height="4" fill="#c78524"/></g>
+  <text x="724" y="72" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#1b1611">Registered HKI Copyright Inventor</text>
+  <text x="724" y="97" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">Officially recorded intellectual property registration</text>
+  <text x="724" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">for the Trash Point software application.</text>
+  <g shape-rendering="crispEdges"><rect x="44" y="184" width="82" height="82" fill="#4a331d"/><rect x="46" y="186" width="78" height="78" fill="#8c6840"/><rect x="48" y="188" width="74" height="74" fill="#ebe1cc"/><rect x="48" y="188" width="74" height="2" fill="#c48a2b"/><rect x="62" y="249" width="46" height="6" fill="#784d30"/><rect x="66" y="247" width="38" height="2" fill="#784e14"/><rect x="48" y="188" width="6" height="6" fill="#fae093"/><rect x="116" y="256" width="6" height="6" fill="#784e14"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="69" y="194" width="40" height="4" fill="#4a331d"/>
+    <rect x="65" y="198" width="4" height="4" fill="#4a331d"/>
+    <rect x="69" y="198" width="40" height="4" fill="#ad3f18"/>
+    <rect x="109" y="198" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="202" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="202" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="202" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="202" width="32" height="4" fill="#c48a2b"/>
+    <rect x="105" y="202" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="202" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="202" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="206" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="206" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="206" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="206" width="4" height="4" fill="#c48a2b"/>
+    <rect x="77" y="206" width="24" height="4" fill="#fffaf0"/>
+    <rect x="101" y="206" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="206" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="206" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="206" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="210" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="210" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="210" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="210" width="4" height="4" fill="#c48a2b"/>
+    <rect x="77" y="210" width="4" height="4" fill="#fffaf0"/>
+    <rect x="81" y="210" width="16" height="4" fill="#227a6e"/>
+    <rect x="97" y="210" width="4" height="4" fill="#fffaf0"/>
+    <rect x="101" y="210" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="210" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="210" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="210" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="214" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="214" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="214" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="214" width="4" height="4" fill="#c48a2b"/>
+    <rect x="77" y="214" width="8" height="4" fill="#fffaf0"/>
+    <rect x="85" y="214" width="8" height="4" fill="#227a6e"/>
+    <rect x="93" y="214" width="8" height="4" fill="#fffaf0"/>
+    <rect x="101" y="214" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="214" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="214" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="214" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="218" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="218" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="218" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="218" width="4" height="4" fill="#c48a2b"/>
+    <rect x="77" y="218" width="4" height="4" fill="#fffaf0"/>
+    <rect x="81" y="218" width="16" height="4" fill="#227a6e"/>
+    <rect x="97" y="218" width="4" height="4" fill="#fffaf0"/>
+    <rect x="101" y="218" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="218" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="218" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="218" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="222" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="222" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="222" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="222" width="4" height="4" fill="#c48a2b"/>
+    <rect x="77" y="222" width="24" height="4" fill="#fffaf0"/>
+    <rect x="101" y="222" width="4" height="4" fill="#c48a2b"/>
+    <rect x="105" y="222" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="222" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="222" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="226" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="226" width="4" height="4" fill="#ad3f18"/>
+    <rect x="69" y="226" width="4" height="4" fill="#b53f2a"/>
+    <rect x="73" y="226" width="32" height="4" fill="#c48a2b"/>
+    <rect x="105" y="226" width="4" height="4" fill="#b53f2a"/>
+    <rect x="109" y="226" width="4" height="4" fill="#ad3f18"/>
+    <rect x="113" y="226" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="230" width="4" height="4" fill="#4a331d"/>
+    <rect x="65" y="230" width="48" height="4" fill="#ad3f18"/>
+    <rect x="113" y="230" width="4" height="4" fill="#4a331d"/>
+    <rect x="61" y="234" width="8" height="4" fill="#4a331d"/>
+    <rect x="69" y="234" width="40" height="4" fill="#fffaf0"/>
+    <rect x="109" y="234" width="8" height="4" fill="#4a331d"/>
+    <rect x="65" y="238" width="48" height="4" fill="#4a331d"/>
+  </g>
+  <g class="tw" shape-rendering="crispEdges"><rect x="112" y="194" width="4" height="4" fill="#c78524"/></g>
+  <text x="144" y="208" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#1b1611">SINTA 2 Research Contributor</text>
+  <text x="144" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">Co-authored the SALI App research publication in the</text>
+  <text x="144" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">nationally accredited JITK journal.</text>
+  <g shape-rendering="crispEdges"><rect x="624" y="184" width="82" height="82" fill="#4a331d"/><rect x="626" y="186" width="78" height="78" fill="#8c6840"/><rect x="628" y="188" width="74" height="74" fill="#ebe1cc"/><rect x="628" y="188" width="74" height="2" fill="#c48a2b"/><rect x="642" y="249" width="46" height="6" fill="#784d30"/><rect x="646" y="247" width="38" height="2" fill="#784e14"/><rect x="628" y="188" width="6" height="6" fill="#fae093"/><rect x="696" y="256" width="6" height="6" fill="#784e14"/></g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="653" y="194" width="4" height="4" fill="#4a331d"/>
+    <rect x="657" y="194" width="4" height="4" fill="#fae093"/>
+    <rect x="661" y="194" width="8" height="4" fill="#4a331d"/>
+    <rect x="669" y="194" width="4" height="4" fill="#fae093"/>
+    <rect x="673" y="194" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="198" width="8" height="4" fill="#4a331d"/>
+    <rect x="661" y="198" width="8" height="4" fill="#4a331d"/>
+    <rect x="677" y="198" width="8" height="4" fill="#4a331d"/>
+    <rect x="657" y="202" width="4" height="4" fill="#4a331d"/>
+    <rect x="661" y="202" width="8" height="4" fill="#227a6e"/>
+    <rect x="669" y="202" width="4" height="4" fill="#4a331d"/>
+    <rect x="653" y="206" width="4" height="4" fill="#4a331d"/>
+    <rect x="657" y="206" width="4" height="4" fill="#227a6e"/>
+    <rect x="661" y="206" width="8" height="4" fill="#fae093"/>
+    <rect x="669" y="206" width="4" height="4" fill="#227a6e"/>
+    <rect x="673" y="206" width="4" height="4" fill="#4a331d"/>
+    <rect x="657" y="210" width="4" height="4" fill="#4a331d"/>
+    <rect x="661" y="210" width="8" height="4" fill="#227a6e"/>
+    <rect x="669" y="210" width="4" height="4" fill="#4a331d"/>
+    <rect x="653" y="214" width="4" height="4" fill="#4a331d"/>
+    <rect x="657" y="214" width="16" height="4" fill="#5e6a82"/>
+    <rect x="673" y="214" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="218" width="4" height="4" fill="#4a331d"/>
+    <rect x="653" y="218" width="4" height="4" fill="#5e6a82"/>
+    <rect x="657" y="218" width="4" height="4" fill="#8694b0"/>
+    <rect x="661" y="218" width="8" height="4" fill="#5e6a82"/>
+    <rect x="669" y="218" width="4" height="4" fill="#8694b0"/>
+    <rect x="673" y="218" width="4" height="4" fill="#5e6a82"/>
+    <rect x="677" y="218" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="222" width="4" height="4" fill="#4a331d"/>
+    <rect x="653" y="222" width="24" height="4" fill="#5e6a82"/>
+    <rect x="677" y="222" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="226" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="226" width="4" height="4" fill="#5e6a82"/>
+    <rect x="653" y="226" width="4" height="4" fill="#8694b0"/>
+    <rect x="657" y="226" width="16" height="4" fill="#5e6a82"/>
+    <rect x="673" y="226" width="4" height="4" fill="#8694b0"/>
+    <rect x="677" y="226" width="4" height="4" fill="#5e6a82"/>
+    <rect x="681" y="226" width="4" height="4" fill="#4a331d"/>
+    <rect x="645" y="230" width="4" height="4" fill="#4a331d"/>
+    <rect x="649" y="230" width="32" height="4" fill="#5e6a82"/>
+    <rect x="681" y="230" width="4" height="4" fill="#4a331d"/>
+    <rect x="641" y="234" width="48" height="4" fill="#4a331d"/>
+  </g>
+  <g class="tw" shape-rendering="crispEdges"><rect x="692" y="194" width="4" height="4" fill="#c78524"/></g>
+  <text x="724" y="208" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="700" fill="#1b1611">MikroTik MTCNA &amp; Cisco Networking</text>
+  <text x="724" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">Certified in MikroTik network administration and</text>
+  <text x="724" y="254" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#473c30">Cisco Networking fundamentals.</text>
+</svg>

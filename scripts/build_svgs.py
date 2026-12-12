@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate 26 richly textured High-Bit JRPG pixel-craft SVGs into assets/rpg-v3/.
+"""Generate 24 machined Double-Bezel HD-2D pixel-craft SVGs into assets/rpg-v4/.
 
-Breaks flat-box monotony with:
-  - Open Illuminated Grimoire / Spellbook spine & crimson-gold bookmark ribbon (stack-monument)
-  - Guild Hall tapestry-textured Trophy Plaque with gilded cross-emblem (track-record)
-  - Nested-enclosure brass-riveted Command Bar & wide CTA plaques with animated pixel glints
+Design upgrades (gpt-taste + high-end-visual-design + superior-ui):
+  - Double-Bezel nested architectural shells (outer obsidian/parchment rim + inner specular core)
+  - Button-in-Button trailing circular/octagonal arrow islands on Navigation & Wide CTAs
+  - Clean editorial fantasy chapter headers with isometric pixel crests (zero cheap 01/02/03/04 meta-labels)
+  - Guild Record 2x2 gallery with recessed isometric relic pedestals and woven tapestry depth
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import html
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets" / "rpg-v3"
+ASSETS = ROOT / "assets" / "rpg-v4"
 
 SERIF = "Georgia, 'Times New Roman', serif"
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -29,16 +30,16 @@ def theme(mode: str) -> dict[str, str]:
         return {
             "mode": "dark",
             "bg": "#141824",
-            "bg_hi": "#1b2133",
-            "bg_deep": "#0e111a",
-            "bg_panel": "#181d2c",
-            "frame_out": "#07090f",
-            "frame_hi": "#556282",
-            "frame_mid": "#353e56",
-            "frame_lo": "#22293b",
-            "frame_in": "#0a0d14",
-            "inner_hi": "#293248",
-            "inner_lo": "#0e121c",
+            "bg_hi": "#1c2234",
+            "bg_deep": "#0d111b",
+            "bg_shell": "#101420",
+            "frame_out": "#06080e",
+            "frame_hi": "#566485",
+            "frame_mid": "#343e57",
+            "frame_lo": "#202739",
+            "frame_in": "#090c14",
+            "inner_hi": "#2d3750",
+            "inner_lo": "#0d111b",
             "brass_hi": "#fff0b5",
             "brass": "#dba446",
             "brass_lo": "#875c1d",
@@ -64,20 +65,21 @@ def theme(mode: str) -> dict[str, str]:
             "crimson_dk": "#7a2c20",
             "teal": "#53b8a8",
             "grid_dot": "#3a4666",
+            "pill_bg": "#1a2133",
         }
     return {
         "mode": "light",
         "bg": "#f6efe0",
         "bg_hi": "#fcf7ec",
         "bg_deep": "#ebe1cc",
-        "bg_panel": "#faf4e8",
+        "bg_shell": "#efe6d3",
         "frame_out": "#4a331d",
         "frame_hi": "#b08a5d",
         "frame_mid": "#8c6840",
         "frame_lo": "#694a2b",
         "frame_in": "#3d2916",
-        "inner_hi": "#fffbf2",
-        "inner_lo": "#ded1b6",
+        "inner_hi": "#fffdf7",
+        "inner_lo": "#d9cab0",
         "brass_hi": "#fae093",
         "brass": "#c48a2b",
         "brass_lo": "#784e14",
@@ -103,6 +105,7 @@ def theme(mode: str) -> dict[str, str]:
         "crimson_dk": "#7d2618",
         "teal": "#227a6e",
         "grid_dot": "#c2b193",
+        "pill_bg": "#e8ddc6",
     }
 
 
@@ -123,40 +126,51 @@ def svg_wrap(w: int, h: int, title: str, style: str, defs: str, body: str) -> st
     )
 
 
-def jrpg_frame(w: int, h: int, p: dict[str, str], u: int = 3, accent_border: bool = False, mid_clasp: bool = False, fill_ref: str | None = None) -> str:
+def double_bezel_frame(
+    w: int,
+    h: int,
+    p: dict[str, str],
+    u: int = 2,
+    accent_border: bool = False,
+    mid_clasp: bool = False,
+    fill_ref: str | None = None,
+) -> str:
+    """Machined Double-Bezel architectural shell with nested inner specular rim and gilded corner filigree."""
     hi = p["brass"] if accent_border else p["frame_hi"]
     lo = p["brass_lo"] if accent_border else p["frame_lo"]
     bg_fill = fill_ref if fill_ref else p["bg"]
+    pad = u * 3
     parts = [
         f'  <g shape-rendering="crispEdges">',
-        f'    <rect x="{3*u}" y="{u}" width="{w - 6*u}" height="{h - 2*u}" fill="{bg_fill}"/>',
-        f'    <rect x="{u}" y="{3*u}" width="{w - 2*u}" height="{h - 6*u}" fill="{bg_fill}"/>',
-        f'    <rect x="{2*u}" y="{2*u}" width="{w - 4*u}" height="{h - 4*u}" fill="{bg_fill}"/>',
-        f'    <rect x="{4*u}" y="0" width="{w - 8*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{4*u}" y="{h - u}" width="{w - 8*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="0" y="{4*u}" width="{u}" height="{h - 8*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{w - u}" y="{4*u}" width="{u}" height="{h - 8*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{2*u}" y="{u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{u}" y="{2*u}" width="{u}" height="{2*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{w - 4*u}" y="{u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{w - 2*u}" y="{2*u}" width="{u}" height="{2*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{2*u}" y="{h - 2*u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{u}" y="{h - 4*u}" width="{u}" height="{2*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{w - 4*u}" y="{h - 2*u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{w - 2*u}" y="{h - 4*u}" width="{u}" height="{2*u}" fill="{p["frame_out"]}"/>',
-        f'    <rect x="{4*u}" y="{u}" width="{w - 8*u}" height="{u}" fill="{hi}"/>',
-        f'    <rect x="{u}" y="{4*u}" width="{u}" height="{h - 8*u}" fill="{hi}"/>',
-        f'    <rect x="{4*u}" y="{2*u}" width="{w - 8*u}" height="{u}" fill="{p["frame_mid"]}"/>',
-        f'    <rect x="{2*u}" y="{4*u}" width="{u}" height="{h - 8*u}" fill="{p["frame_mid"]}"/>',
-        f'    <rect x="{4*u}" y="{h - 2*u}" width="{w - 8*u}" height="{u}" fill="{lo}"/>',
-        f'    <rect x="{w - 2*u}" y="{4*u}" width="{u}" height="{h - 8*u}" fill="{lo}"/>',
-        f'    <rect x="{5*u}" y="{3*u}" width="{w - 10*u}" height="{u}" fill="{p["frame_in"]}"/>',
-        f'    <rect x="{5*u}" y="{h - 4*u}" width="{w - 10*u}" height="{u}" fill="{p["frame_in"]}"/>',
-        f'    <rect x="{3*u}" y="{5*u}" width="{u}" height="{h - 10*u}" fill="{p["frame_in"]}"/>',
-        f'    <rect x="{w - 4*u}" y="{5*u}" width="{u}" height="{h - 10*u}" fill="{p["frame_in"]}"/>',
-        f'    <rect x="{5*u}" y="{4*u}" width="{w - 10*u}" height="{u}" fill="{p["inner_hi"]}"/>',
-        f'    <rect x="{5*u}" y="{h - 5*u}" width="{w - 10*u}" height="{u}" fill="{p["inner_lo"]}"/>',
+        # Outer machined shell backdrop
+        f'    <rect x="{2*u}" y="{u}" width="{w - 4*u}" height="{h - 2*u}" fill="{p["bg_shell"]}"/>',
+        f'    <rect x="{u}" y="{2*u}" width="{w - 2*u}" height="{h - 4*u}" fill="{p["bg_shell"]}"/>',
+        # Outer pixel chamfer outline
+        f'    <rect x="{3*u}" y="0" width="{w - 6*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{3*u}" y="{h - u}" width="{w - 6*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="0" y="{3*u}" width="{u}" height="{h - 6*u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{w - u}" y="{3*u}" width="{u}" height="{h - 6*u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{u}" y="{u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{u}" y="{2*u}" width="{u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{w - 3*u}" y="{u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{w - 2*u}" y="{2*u}" width="{u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{u}" y="{h - 2*u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{u}" y="{h - 3*u}" width="{u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{w - 3*u}" y="{h - 2*u}" width="{2*u}" height="{u}" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{w - 2*u}" y="{h - 3*u}" width="{u}" height="{u}" fill="{p["frame_out"]}"/>',
+        # Outer metallic bezel bevel
+        f'    <rect x="{3*u}" y="{u}" width="{w - 6*u}" height="{u}" fill="{hi}"/>',
+        f'    <rect x="{u}" y="{3*u}" width="{u}" height="{h - 6*u}" fill="{hi}"/>',
+        f'    <rect x="{3*u}" y="{h - 2*u}" width="{w - 6*u}" height="{u}" fill="{lo}"/>',
+        f'    <rect x="{w - 2*u}" y="{3*u}" width="{u}" height="{h - 6*u}" fill="{lo}"/>',
+        # Inner recessed Double-Bezel core container
+        f'    <rect x="{pad}" y="{pad}" width="{w - 2*pad}" height="{h - 2*pad}" fill="{p["frame_in"]}"/>',
+        f'    <rect x="{pad + u}" y="{pad + u}" width="{w - 2*pad - 2*u}" height="{h - 2*pad - 2*u}" fill="{bg_fill}"/>',
+        # Top inner specular 1px rim highlight + bottom floor shadow
+        f'    <rect x="{pad + u}" y="{pad + u}" width="{w - 2*pad - 2*u}" height="{u}" fill="{p["inner_hi"]}"/>',
+        f'    <rect x="{pad + u}" y="{h - pad - 2*u}" width="{w - 2*pad - 2*u}" height="{u}" fill="{p["inner_lo"]}"/>',
     ]
+    # 4 corner machined brass brackets
     for cx, cy, dx, dy in (
         (2 * u, 2 * u, u, u),
         (w - 3 * u, 2 * u, -u, u),
@@ -165,13 +179,10 @@ def jrpg_frame(w: int, h: int, p: dict[str, str], u: int = 3, accent_border: boo
     ):
         parts.extend([
             f'    <rect x="{cx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass_hi"]}"/>',
-            f'    <rect x="{cx + dx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass_hi"]}"/>',
-            f'    <rect x="{cx}" y="{cy + dy}" width="{u}" height="{u}" fill="{p["brass_hi"]}"/>',
-            f'    <rect x="{cx + dx}" y="{cy + dy}" width="{u}" height="{u}" fill="{p["brass"]}"/>',
-            f'    <rect x="{cx + 2*dx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass"]}"/>',
-            f'    <rect x="{cx}" y="{cy + 2*dy}" width="{u}" height="{u}" fill="{p["brass"]}"/>',
-            f'    <rect x="{cx + 3*dx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass_lo"]}"/>',
-            f'    <rect x="{cx}" y="{cy + 3*dy}" width="{u}" height="{u}" fill="{p["brass_lo"]}"/>',
+            f'    <rect x="{cx + dx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass"]}"/>',
+            f'    <rect x="{cx}" y="{cy + dy}" width="{u}" height="{u}" fill="{p["brass"]}"/>',
+            f'    <rect x="{cx + 2*dx}" y="{cy}" width="{u}" height="{u}" fill="{p["brass_lo"]}"/>',
+            f'    <rect x="{cx}" y="{cy + 2*dy}" width="{u}" height="{u}" fill="{p["brass_lo"]}"/>',
         ])
     if mid_clasp:
         mx = w // 2
@@ -209,8 +220,24 @@ def pixel_sprite(rows: list[str], pal: dict[str, str], x0: int, y0: int, cell: i
     return "\n".join(out)
 
 
-def pixel_chevron(x: int, y: int, col: str, cls: str = "") -> str:
-    return pixel_sprite(["#..", "##.", "###", "##.", "#.."], {"#": col}, x, y, 2, cls=cls)
+def trailing_arrow_island(cx: int, cy: int, p: dict[str, str], primary: bool = False, cls: str = "") -> str:
+    """Button-in-Button machined octagonal trailing icon island."""
+    rim = p["brass"] if primary else p["frame_hi"]
+    core = p["bg_deep"] if primary else p["pill_bg"]
+    arrow_c = p["gold_hi"] if (primary and p["mode"] == "dark") else (p["gold"] if primary else p["sub"])
+    parts = [
+        f'  <g shape-rendering="crispEdges">',
+        f'    <rect x="{cx - 12}" y="{cy - 14}" width="24" height="28" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{cx - 14}" y="{cy - 12}" width="28" height="24" fill="{p["frame_out"]}"/>',
+        f'    <rect x="{cx - 10}" y="{cy - 12}" width="20" height="24" fill="{rim}"/>',
+        f'    <rect x="{cx - 12}" y="{cy - 10}" width="24" height="20" fill="{rim}"/>',
+        f'    <rect x="{cx - 8}" y="{cy - 10}" width="16" height="20" fill="{core}"/>',
+        f'    <rect x="{cx - 10}" y="{cy - 8}" width="20" height="16" fill="{core}"/>',
+        f'    <rect x="{cx - 8}" y="{cy - 10}" width="16" height="2" fill="{p["brass_hi"] if primary else p["inner_hi"]}"/>',
+        f'  </g>',
+        pixel_sprite(["..#..", "...#.", "#####", "...#.", "..#.."], {"#": arrow_c}, cx - 5, cy - 5, 2, cls=cls),
+    ]
+    return "\n".join(parts)
 
 
 SPRITE_COMPASS = [
@@ -253,6 +280,11 @@ SPRITE_BEACON = [
     ".....0TT0.....", "....022220....", "...02322320...", "...02222220...",
     "..0232222320..", "..0222222220..", ".000000000000.",
 ]
+SPRITE_ISO_DIAMOND = [
+    "....00....", "...0HH0...", "..0HggH0..", ".0Hggggg0.",
+    "0HggTTggb0", "0gggTTggb0", ".0gggggb0.", "..0ggbb0..",
+    "...0bb0...", "....00....",
+]
 
 
 def sprite_palette(p: dict[str, str]) -> dict[str, str]:
@@ -267,12 +299,12 @@ def sprite_palette(p: dict[str, str]) -> dict[str, str]:
 def build_command_buttons(mode: str) -> None:
     p = theme(mode)
     sp = sprite_palette(p)
-    w, h = 260, 76
+    w, h = 264, 78
     items = [
-        ("btn-portfolio", "Portfolio", "sutan.dev", SPRITE_COMPASS),
-        ("btn-repos", "Repositories", "22 public", SPRITE_CHEST),
-        ("btn-linkedin", "LinkedIn", "Guild profile", SPRITE_SHIELD),
-        ("btn-email", "Email", "Send raven", SPRITE_LETTER),
+        ("btn-portfolio", "Portfolio", "sutan.dev", SPRITE_COMPASS, True),
+        ("btn-repos", "Repositories", "22 public", SPRITE_CHEST, False),
+        ("btn-linkedin", "LinkedIn", "Guild profile", SPRITE_SHIELD, False),
+        ("btn-email", "Email", "Send raven", SPRITE_LETTER, False),
     ]
     defs = (
         f'    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">'
@@ -283,57 +315,64 @@ def build_command_buttons(mode: str) -> None:
         ".bob { animation: bob 4.0s steps(2) infinite; }\n"
         ".glint { animation: gl 3.2s steps(2) infinite; }\n"
         "@keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }\n"
-        "@keyframes gl { 0%,100% { opacity: 0.35; } 50% { opacity: 1; } }"
+        "@keyframes gl { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }"
     )
-    for slug, title, sub, spr in items:
+    for slug, title, sub, spr, primary in items:
         body = "\n".join([
-            jrpg_frame(w, h, p, u=2, fill_ref="url(#bgGrad)"),
+            double_bezel_frame(w, h, p, u=2, accent_border=primary, fill_ref="url(#bgGrad)"),
+            # Recessed 3D isometric icon alcove
             f'  <g shape-rendering="crispEdges">'
-            f'<rect x="16" y="16" width="44" height="44" fill="{p["frame_in"]}"/>'
-            f'<rect x="18" y="18" width="40" height="40" fill="{p["bg_deep"]}"/>'
-            f'<rect x="18" y="18" width="40" height="2" fill="{p["brass_lo"]}"/>'
-            f'<rect x="18" y="18" width="4" height="4" fill="{p["brass_hi"]}"/>'
-            f'<rect x="54" y="54" width="4" height="4" fill="{p["brass"]}"/>'
+            f'<rect x="16" y="17" width="44" height="44" fill="{p["frame_in"]}"/>'
+            f'<rect x="18" y="19" width="40" height="40" fill="{p["bg_deep"]}"/>'
+            f'<rect x="18" y="19" width="40" height="2" fill="{p["brass_lo"]}"/>'
+            f'<rect x="18" y="19" width="4" height="4" fill="{p["brass_hi"]}"/>'
+            f'<rect x="54" y="55" width="4" height="4" fill="{p["brass"]}"/>'
             f'</g>',
-            pixel_sprite(spr, sp, 20, 20, 3, cls="bob"),
-            f'  <text x="72" y="34" font-family="{SERIF}" font-size="16" font-weight="700" fill="{p["text"]}">{esc(title)}</text>',
-            f'  <text x="72" y="53" font-family="{MONO}" font-size="11.5" fill="{p["mut"]}">{esc(sub)}</text>',
-            pixel_chevron(232, 33, p["gold"], cls="glint"),
+            pixel_sprite(spr, sp, 20, 21, 3, cls="bob"),
+            f'  <text x="70" y="36" font-family="{SERIF}" font-size="16" font-weight="700" fill="{p["text"]}">{esc(title)}</text>',
+            f'  <text x="70" y="54" font-family="{MONO}" font-size="11.5" fill="{p["mut"]}">{esc(sub)}</text>',
+            trailing_arrow_island(w - 28, h // 2, p, primary=primary, cls="glint"),
         ])
         (ASSETS / f"{slug}-{mode}.svg").write_text(svg_wrap(w, h, f"{title}: {sub}", style, defs, body), encoding="utf-8")
 
 
 def build_sections(mode: str) -> None:
+    """Clean editorial fantasy chapter dividers with 3D isometric pixel diamond crests (zero cheap numbered meta-labels)."""
     p = theme(mode)
-    w, h = 1200, 58
+    sp = sprite_palette(p)
+    w, h = 1200, 56
+    style = ".shimmer { animation: sh 3.6s steps(2) infinite; } @keyframes sh { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }"
     sections = [
-        ("section-work", "02", "Quest Board", "6 verified builds · 1 live realm"),
-        ("section-activity", "03", "Activity & Grimoire", "Daily chronicle · 20 original repos"),
-        ("section-record", "04", "Guild Record", "Bootcamp · HKI · SINTA 2 · Certs"),
+        ("section-work", "Selected Quests", "6 VERIFIED BUILDS · 1 LIVE REALM"),
+        ("section-activity", "Activity & Grimoire", "DAILY CHRONICLE · 20 ORIGINAL REPOS"),
+        ("section-record", "Guild Record", "BOOTCAMP · HKI · SINTA 2 · CERTS"),
     ]
-    for slug, num, heading, meta in sections:
+    for slug, heading, meta in sections:
         body = "\n".join([
+            # Machined isometric diamond crest housing
             f'  <g shape-rendering="crispEdges">',
-            f'    <rect x="0" y="11" width="48" height="30" fill="{p["frame_out"]}"/>',
-            f'    <rect x="2" y="13" width="44" height="26" fill="{p["brass"]}"/>',
-            f'    <rect x="4" y="15" width="40" height="22" fill="{p["bg_deep"]}"/>',
-            f'    <rect x="2" y="13" width="4" height="4" fill="{p["brass_hi"]}"/>',
-            f'    <rect x="42" y="35" width="4" height="4" fill="{p["brass_lo"]}"/>',
-            f'    <rect x="0" y="49" width="1200" height="2" fill="{p["divider"]}"/>',
-            f'    <rect x="0" y="47" width="180" height="4" fill="{p["brass"]}"/>',
-            f'    <rect x="180" y="47" width="14" height="4" fill="{p["brass_hi"]}"/>',
-            f'    <rect x="1186" y="47" width="14" height="4" fill="{p["brass_lo"]}"/>',
+            f'    <rect x="0" y="10" width="34" height="34" fill="{p["frame_out"]}"/>',
+            f'    <rect x="2" y="12" width="30" height="30" fill="{p["bg_deep"]}"/>',
+            f'    <rect x="2" y="12" width="30" height="2" fill="{p["brass"]}"/>',
+            f'    <rect x="2" y="12" width="4" height="4" fill="{p["brass_hi"]}"/>',
+            f'    <rect x="28" y="38" width="4" height="4" fill="{p["brass_lo"]}"/>',
+            # Precision machined brass horizon rule
+            f'    <rect x="0" y="50" width="1200" height="2" fill="{p["divider"]}"/>',
+            f'    <rect x="0" y="48" width="210" height="4" fill="{p["brass"]}"/>',
+            f'    <rect x="210" y="48" width="16" height="4" fill="{p["brass_hi"]}"/>',
+            f'    <rect x="1184" y="48" width="16" height="4" fill="{p["brass_lo"]}"/>',
             f'  </g>',
-            f'  <text x="24" y="31" text-anchor="middle" font-family="{MONO}" font-size="14" font-weight="700" fill="{p["gold"]}">{num}</text>',
-            f'  <text x="62" y="35" font-family="{SERIF}" font-size="25" font-weight="700" fill="{p["text"]}">{esc(heading)}</text>',
-            f'  <text x="1196" y="33" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="{p["mut"]}">{esc(meta)}</text>',
+            pixel_sprite(SPRITE_ISO_DIAMOND, sp, 7, 17, 2, cls="shimmer"),
+            f'  <text x="48" y="35" font-family="{SERIF}" font-size="26" font-weight="700" fill="{p["text"]}">{esc(heading)}</text>',
+            f'  <text x="1196" y="33" text-anchor="end" font-family="{MONO}" font-size="11.5" letter-spacing="0.8" fill="{p["mut"]}">{esc(meta)}</text>',
         ])
-        (ASSETS / f"{slug}-{mode}.svg").write_text(svg_wrap(w, h, f"Section {num}: {heading} ({meta})", "", "", body), encoding="utf-8")
+        (ASSETS / f"{slug}-{mode}.svg").write_text(svg_wrap(w, h, f"{heading} ({meta})", style, "", body), encoding="utf-8")
 
 
 def build_wide_buttons(mode: str) -> None:
+    """Machined Double-Bezel Button-in-Button CTA bars with trailing arrow islands."""
     p = theme(mode)
-    w, h = 580, 62
+    w, h = 580, 66
     defs = (
         f'    <linearGradient id="btnGrad" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0%" stop-color="{p["bg_hi"]}"/><stop offset="100%" stop-color="{p["bg_deep"]}"/>'
@@ -349,141 +388,30 @@ def build_wide_buttons(mode: str) -> None:
     for slug, label, badge, primary in buttons:
         b_col = p["emerald"] if slug == "btn-maus-live" else (p["gold"] if primary else p["mut"])
         b_bg = p["emerald_bg"] if slug == "btn-maus-live" else p["bg_deep"]
-        bw = len(badge) * 8 + 22
-        bx = w - bw - 48
+        bw = len(badge) * 8 + 24
+        bx = w - bw - 62
         body = "\n".join([
-            jrpg_frame(w, h, p, u=2, accent_border=primary, fill_ref="url(#btnGrad)"),
+            double_bezel_frame(w, h, p, u=2, accent_border=primary, fill_ref="url(#btnGrad)"),
             f'  <g shape-rendering="crispEdges">'
-            f'<rect x="24" y="27" width="8" height="8" fill="{p["gold"] if primary else p["frame_hi"]}"/>'
-            f'<rect class="pulse" x="26" y="29" width="4" height="4" fill="{p["brass_hi"] if primary else p["bg"]}"/>'
+            f'<rect x="24" y="29" width="8" height="8" fill="{p["gold"] if primary else p["frame_hi"]}"/>'
+            f'<rect class="pulse" x="26" y="31" width="4" height="4" fill="{p["brass_hi"] if primary else p["bg"]}"/>'
             f'</g>',
-            f'  <text x="44" y="36" font-family="{SERIF}" font-size="17" font-weight="700" fill="{p["text"]}">{esc(label)}</text>',
+            f'  <text x="44" y="38" font-family="{SERIF}" font-size="17" font-weight="700" fill="{p["text"]}">{esc(label)}</text>',
             f'  <g shape-rendering="crispEdges">'
-            f'<rect x="{bx}" y="19" width="{bw}" height="24" fill="{b_col}"/>'
-            f'<rect x="{bx + 2}" y="21" width="{bw - 4}" height="20" fill="{b_bg}"/>'
+            f'<rect x="{bx}" y="21" width="{bw}" height="24" fill="{b_col}"/>'
+            f'<rect x="{bx + 2}" y="23" width="{bw - 4}" height="20" fill="{b_bg}"/>'
             f'</g>',
-            f'  <text x="{bx + bw // 2}" y="35" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{b_col}">{esc(badge)}</text>',
-            pixel_chevron(w - 30, 26, p["gold"] if primary else p["mut"], cls="pulse" if primary else ""),
+            f'  <text x="{bx + bw // 2}" y="37" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{b_col}">{esc(badge)}</text>',
+            trailing_arrow_island(w - 32, h // 2, p, primary=primary, cls="pulse" if primary else ""),
         ])
         (ASSETS / f"{slug}-{mode}.svg").write_text(svg_wrap(w, h, f"{label} ({badge})", style, defs, body), encoding="utf-8")
 
 
-def build_stack_monument(mode: str) -> None:
-    """Open Illuminated Grimoire / Twin-Page Spellbook layout with crimson-gold bookmark ribbon."""
-    p = theme(mode)
-    w, h = 1200, 368
-    defs = (
-        f'    <linearGradient id="leftPage" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0%" stop-color="{p["bg_hi"]}"/><stop offset="88%" stop-color="{p["bg"]}"/><stop offset="100%" stop-color="{p["bg_deep"]}"/>'
-        f'</linearGradient>\n'
-        f'    <linearGradient id="rightPage" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0%" stop-color="{p["bg_deep"]}"/><stop offset="12%" stop-color="{p["bg"]}"/><stop offset="100%" stop-color="{p["bg_hi"]}"/>'
-        f'</linearGradient>\n'
-        f'    <pattern id="starGrid" width="28" height="28" patternUnits="userSpaceOnUse">'
-        f'<rect x="13" y="13" width="2" height="2" fill="{p["grid_dot"]}" opacity="0.32"/>'
-        f'</pattern>'
-    )
-    style = ".tw { animation: tw 2.8s steps(2) infinite; } .tw2 { animation: tw 3.4s steps(2) 1.2s infinite; } @keyframes tw { 0%,100% { opacity: 0.25; } 50% { opacity: 1; } }"
-    langs = [
-        ("TS", 9, p["ember"], p["gold_hi"]),
-        ("JS", 4, p["gold"], p["brass_hi"]),
-        ("PY", 2, p["teal"], p["page"]),
-        ("CSS", 2, p["steel_2"], p["steel_3"]),
-        ("PHP", 1, p["crimson"], p["ember"]),
-        ("BLD", 1, p["brass"], p["brass_hi"]),
-        ("HTML", 1, p["wood_3"], p["brass"]),
-    ]
-    stacks = [
-        ("01", "Backend systems", "Laravel 12 · PHP · REST API · PostgreSQL · MySQL"),
-        ("02", "Product interface", "TypeScript · React · Next.js · Tailwind CSS"),
-        ("03", "Workflow & ops", "Git · GitHub Actions · Laravel Reverb · Postman"),
-        ("04", "Extending next", "Supabase · Realtime systems · Automated testing"),
-    ]
-    parts = [
-        jrpg_frame(w, h, p, u=3, mid_clasp=True),
-        # Twin open spellbook pages with subtle spine shadow & astral star-grid
-        f'  <rect x="15" y="15" width="585" height="338" fill="url(#leftPage)"/>',
-        f'  <rect x="600" y="15" width="585" height="338" fill="url(#rightPage)"/>',
-        f'  <rect x="15" y="15" width="1170" height="338" fill="url(#starGrid)"/>',
-        # Carved Book Spine + Crimson-Gold Bookmark Ribbon
-        f'  <g shape-rendering="crispEdges">'
-        f'<rect x="596" y="15" width="8" height="338" fill="{p["frame_in"]}"/>'
-        f'<rect x="598" y="15" width="4" height="338" fill="{p["wood_2"]}"/>'
-        f'<rect x="599" y="15" width="2" height="338" fill="{p["brass_lo"]}"/>'
-        # Hanging crimson bookmark ribbon with forked tail at top of spine
-        f'<rect x="594" y="15" width="12" height="44" fill="{p["crimson_dk"]}"/>'
-        f'<rect x="596" y="15" width="8" height="40" fill="{p["crimson"]}"/>'
-        f'<rect x="599" y="15" width="2" height="36" fill="{p["brass_hi"]}"/>'
-        f'<rect x="594" y="59" width="4" height="6" fill="{p["crimson"]}"/>'
-        f'<rect x="602" y="59" width="4" height="6" fill="{p["crimson"]}"/>'
-        f'</g>',
-        f'  <text x="42" y="54" font-family="{SERIF}" font-size="20" font-weight="700" fill="{p["text"]}">Language distribution</text>',
-        f'  <text x="568" y="54" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{p["mut"]}">20 original repos (22 public)</text>',
-        f'  <text x="632" y="54" font-family="{SERIF}" font-size="20" font-weight="700" fill="{p["text"]}">Working grimoire</text>',
-        f'  <text x="1156" y="54" text-anchor="end" font-family="{MONO}" font-size="11.5" fill="{p["ember"]}">Daily tools</text>',
-        f'  <g shape-rendering="crispEdges">'
-        f'<rect x="40" y="72" width="530" height="210" fill="{p["bg_deep"]}"/>'
-        f'<rect x="40" y="72" width="530" height="2" fill="{p["frame_lo"]}"/>'
-        f'<rect x="40" y="276" width="530" height="6" fill="{p["wood_2"]}"/>'
-        f'<rect x="40" y="276" width="530" height="2" fill="{p["brass"]}"/>'
-        f'</g>',
-    ]
-
-    for idx, (code, count, col, hi) in enumerate(langs):
-        px = 64 + idx * 71
-        bh = 24 + int((count / 9.0) * 140)
-        by = 276 - bh
-        parts.extend([
-            f'  <g shape-rendering="crispEdges">',
-            f'    <rect x="{px - 2}" y="{by - 2}" width="44" height="{bh + 2}" fill="{p["frame_out"]}"/>',
-            f'    <rect x="{px}" y="{by}" width="40" height="{bh}" fill="{col}"/>',
-            f'    <rect x="{px}" y="{by}" width="10" height="{bh}" fill="{hi}" opacity="0.38"/>',
-            f'    <rect x="{px + 34}" y="{by}" width="6" height="{bh}" fill="{p["frame_out"]}" opacity="0.28"/>',
-            f'    <rect x="{px - 4}" y="{by - 6}" width="48" height="8" fill="{p["brass"]}"/>',
-            f'    <rect x="{px - 2}" y="{by - 4}" width="44" height="4" fill="{p["brass_hi"]}"/>',
-            f'  </g>',
-            f'  <text x="{px + 20}" y="{by - 14}" text-anchor="middle" font-family="{MONO}" font-size="13" font-weight="700" fill="{p["text"]}">{count}</text>',
-            f'  <text x="{px + 20}" y="302" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{p["sub"]}">{code}</text>',
-        ])
-        if idx in (0, 1):
-            cls = "tw" if idx == 0 else "tw2"
-            parts.append(
-                f'  <g class="{cls}" shape-rendering="crispEdges">'
-                f'<rect x="{px + 36}" y="{by - 22}" width="4" height="4" fill="{p["gold_hi"]}"/>'
-                f'<rect x="{px + 34}" y="{by - 20}" width="8" height="2" fill="{p["gold"]}"/>'
-                f'</g>'
-            )
-
-    parts.append(
-        f'  <text x="42" y="334" font-family="{MONO}" font-size="11" fill="{p["mut"]}">Source: github.com/Sutannn13 public original repositories · Verified Dec 2026</text>'
-    )
-
-    for idx, (num, title, items) in enumerate(stacks):
-        ry = 108 + idx * 62
-        parts.extend([
-            f'  <g shape-rendering="crispEdges">'
-            f'<rect x="632" y="{ry - 18}" width="34" height="24" fill="{p["frame_out"]}"/>'
-            f'<rect x="634" y="{ry - 16}" width="30" height="20" fill="{p["brass"]}"/>'
-            f'<rect x="636" y="{ry - 14}" width="26" height="16" fill="{p["bg_deep"]}"/>'
-            f'</g>',
-            f'  <text x="649" y="{ry - 2}" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{p["gold"]}">{num}</text>',
-            f'  <text x="680" y="{ry - 2}" font-family="{SERIF}" font-size="17" font-weight="700" fill="{p["text"]}">{esc(title)}</text>',
-            f'  <text x="680" y="{ry + 20}" font-family="{MONO}" font-size="12.5" fill="{p["sub"]}">{esc(items)}</text>',
-        ])
-        if idx < len(stacks) - 1:
-            parts.append(f'  <g shape-rendering="crispEdges"><rect x="632" y="{ry + 33}" width="524" height="1" fill="{p["divider"]}"/></g>')
-
-    (ASSETS / f"stack-monument-{mode}.svg").write_text(
-        svg_wrap(w, h, "Illuminated Working Grimoire and Language Distribution", style, defs, "\n".join(parts)),
-        encoding="utf-8",
-    )
-
-
 def build_track_record(mode: str) -> None:
-    """Guild Hall Trophy Plaque with subtle woven lattice texture and gilded cross-medallion."""
+    """Guild Record machined Double-Bezel 2x2 relic gallery with 3D-shaded isometric pedestals."""
     p = theme(mode)
     sp = sprite_palette(p)
-    w, h = 1200, 308
+    w, h = 1200, 316
     defs = (
         f'    <radialGradient id="hallGlow" cx="50%" cy="50%" r="65%">'
         f'<stop offset="0%" stop-color="{p["bg_hi"]}"/><stop offset="100%" stop-color="{p["bg_deep"]}"/>'
@@ -495,39 +423,45 @@ def build_track_record(mode: str) -> None:
     style = (
         ".bob { animation: bob 4.2s steps(2) infinite; }\n"
         ".tw { animation: tw 3.0s steps(2) infinite; }\n"
-        "@keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }\n"
+        "@keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-3px); } }\n"
         "@keyframes tw { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }"
     )
     records = [
         (44, 42, "2nd Place, UBSI West Java IT Bootcamp", "Built the Trash Point web application from data model", "to deployed competition demo.", SPRITE_TROPHY),
         (624, 42, "Registered HKI Copyright Inventor", "Officially recorded intellectual property registration", "for the Trash Point software application.", SPRITE_HKI_SCROLL),
-        (44, 174, "SINTA 2 Research Contributor", "Co-authored the SALI App research publication in the", "nationally accredited JITK journal.", SPRITE_GRIMOIRE),
-        (624, 174, "MikroTik MTCNA & Cisco Networking", "Certified in MikroTik network administration and", "Cisco Networking fundamentals.", SPRITE_BEACON),
+        (44, 178, "SINTA 2 Research Contributor", "Co-authored the SALI App research publication in the", "nationally accredited JITK journal.", SPRITE_GRIMOIRE),
+        (624, 178, "MikroTik MTCNA & Cisco Networking", "Certified in MikroTik network administration and", "Cisco Networking fundamentals.", SPRITE_BEACON),
     ]
     parts = [
-        jrpg_frame(w, h, p, u=3, mid_clasp=True, fill_ref="url(#hallGlow)"),
-        f'  <rect x="15" y="15" width="1170" height="278" fill="url(#lattice)"/>',
+        double_bezel_frame(w, h, p, u=3, mid_clasp=True, fill_ref="url(#hallGlow)"),
+        f'  <rect x="18" y="18" width="1164" height="280" fill="url(#lattice)"/>',
         f'  <g shape-rendering="crispEdges">'
-        f'<rect x="600" y="26" width="2" height="256" fill="{p["divider"]}"/>'
-        f'<rect x="34" y="153" width="1132" height="2" fill="{p["divider"]}"/>'
-        f'<rect x="594" y="147" width="14" height="14" fill="{p["frame_out"]}"/>'
-        f'<rect x="596" y="149" width="10" height="10" fill="{p["brass"]}"/>'
-        f'<rect x="598" y="151" width="6" height="6" fill="{p["brass_hi"]}"/>'
+        f'<rect x="600" y="28" width="2" height="260" fill="{p["divider"]}"/>'
+        f'<rect x="34" y="157" width="1132" height="2" fill="{p["divider"]}"/>'
+        f'<rect x="593" y="150" width="16" height="16" fill="{p["frame_out"]}"/>'
+        f'<rect x="595" y="152" width="12" height="12" fill="{p["brass"]}"/>'
+        f'<rect x="598" y="155" width="6" height="6" fill="{p["brass_hi"]}"/>'
         f'</g>',
     ]
     for rx, ry, title, l1, l2, spr in records:
         parts.extend([
+            # Double-bezel recessed 3D relic pedestal alcove
             f'  <g shape-rendering="crispEdges">'
-            f'<rect x="{rx}" y="{ry + 8}" width="78" height="78" fill="{p["frame_in"]}"/>'
-            f'<rect x="{rx + 3}" y="{ry + 11}" width="72" height="72" fill="{p["bg_deep"]}"/>'
-            f'<rect x="{rx + 3}" y="{ry + 11}" width="6" height="6" fill="{p["brass"]}"/>'
-            f'<rect x="{rx + 69}" y="{ry + 77}" width="6" height="6" fill="{p["brass_lo"]}"/>'
+            f'<rect x="{rx}" y="{ry + 6}" width="82" height="82" fill="{p["frame_out"]}"/>'
+            f'<rect x="{rx + 2}" y="{ry + 8}" width="78" height="78" fill="{p["frame_mid"]}"/>'
+            f'<rect x="{rx + 4}" y="{ry + 10}" width="74" height="74" fill="{p["bg_deep"]}"/>'
+            f'<rect x="{rx + 4}" y="{ry + 10}" width="74" height="2" fill="{p["brass"]}"/>'
+            # 3D isometric stone plinth shadow inside pedestal
+            f'<rect x="{rx + 18}" y="{ry + 71}" width="46" height="6" fill="{p["wood_2"]}"/>'
+            f'<rect x="{rx + 22}" y="{ry + 69}" width="38" height="2" fill="{p["brass_lo"]}"/>'
+            f'<rect x="{rx + 4}" y="{ry + 10}" width="6" height="6" fill="{p["brass_hi"]}"/>'
+            f'<rect x="{rx + 72}" y="{ry + 78}" width="6" height="6" fill="{p["brass_lo"]}"/>'
             f'</g>',
-            pixel_sprite(spr, sp, rx + 11, ry + 19, 4, cls="bob"),
-            f'  <g class="tw" shape-rendering="crispEdges"><rect x="{rx + 65}" y="{ry + 17}" width="4" height="4" fill="{p["gold_hi"]}"/></g>',
-            f'  <text x="{rx + 96}" y="{ry + 30}" font-family="{SERIF}" font-size="18.5" font-weight="700" fill="{p["text"]}">{esc(title)}</text>',
-            f'  <text x="{rx + 96}" y="{ry + 55}" font-family="{SANS}" font-size="14" fill="{p["sub"]}">{esc(l1)}</text>',
-            f'  <text x="{rx + 96}" y="{ry + 76}" font-family="{SANS}" font-size="14" fill="{p["sub"]}">{esc(l2)}</text>',
+            pixel_sprite(spr, sp, rx + 13, ry + 16, 4, cls="bob"),
+            f'  <g class="tw" shape-rendering="crispEdges"><rect x="{rx + 68}" y="{ry + 16}" width="4" height="4" fill="{p["gold_hi"]}"/></g>',
+            f'  <text x="{rx + 100}" y="{ry + 30}" font-family="{SERIF}" font-size="18.5" font-weight="700" fill="{p["text"]}">{esc(title)}</text>',
+            f'  <text x="{rx + 100}" y="{ry + 55}" font-family="{SANS}" font-size="14" fill="{p["sub"]}">{esc(l1)}</text>',
+            f'  <text x="{rx + 100}" y="{ry + 76}" font-family="{SANS}" font-size="14" fill="{p["sub"]}">{esc(l2)}</text>',
         ])
     (ASSETS / f"track-record-{mode}.svg").write_text(
         svg_wrap(w, h, "Guild Record: Bootcamp, HKI Copyright, SINTA 2 publication, MikroTik and Cisco", style, defs, "\n".join(parts)),
@@ -541,10 +475,9 @@ def main() -> None:
         build_command_buttons(mode)
         build_sections(mode)
         build_wide_buttons(mode)
-        build_stack_monument(mode)
         build_track_record(mode)
     count = len([f for f in ASSETS.glob("*.svg") if not f.name.startswith("snake-")])
-    print(f"Generated {count} textured JRPG SVGs in {ASSETS}")
+    print(f"Generated {count} Double-Bezel HD-2D SVGs in {ASSETS}")
 
 
 if __name__ == "__main__":

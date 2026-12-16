@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
-RPG_DIR = ROOT / "assets" / "rpg-v4"
+RPG_DIR = ROOT / "assets" / "rpg-v5"
 
 
 def _rel_luminance(hex_color: str) -> float:

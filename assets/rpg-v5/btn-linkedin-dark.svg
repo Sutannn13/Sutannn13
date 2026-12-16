@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 84" width="264" height="84" role="img" aria-label="Slot 3 - LinkedIn: Guild profile">
+  <title>Slot 3 - LinkedIn: Guild profile</title>
+  <defs>
+    <linearGradient id="slotBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e2538"/><stop offset="100%" stop-color="#0c101a"/></linearGradient>
+    <linearGradient id="primBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e2416"/><stop offset="100%" stop-color="#1a140d"/></linearGradient>
+  </defs>
+  <style>
+.bob { animation: bob 3.8s steps(2) infinite; }
+.glint { animation: gl 3.0s steps(2) infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
+@keyframes gl { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <rect x="4" y="2" width="256" height="80" fill="#35405c"/>
+    <rect x="2" y="4" width="260" height="76" fill="#35405c"/>
+    <rect x="6" y="0" width="252" height="2" fill="#06080e"/>
+    <rect x="6" y="82" width="252" height="2" fill="#06080e"/>
+    <rect x="0" y="6" width="2" height="72" fill="#06080e"/>
+    <rect x="262" y="6" width="2" height="72" fill="#06080e"/>
+    <rect x="2" y="2" width="4" height="2" fill="#06080e"/>
+    <rect x="2" y="4" width="2" height="2" fill="#06080e"/>
+    <rect x="258" y="2" width="4" height="2" fill="#06080e"/>
+    <rect x="260" y="4" width="2" height="2" fill="#06080e"/>
+    <rect x="2" y="80" width="4" height="2" fill="#06080e"/>
+    <rect x="2" y="78" width="2" height="2" fill="#06080e"/>
+    <rect x="258" y="80" width="4" height="2" fill="#06080e"/>
+    <rect x="260" y="78" width="2" height="2" fill="#06080e"/>
+    <rect x="6" y="2" width="252" height="2" fill="#5c6b8e"/>
+    <rect x="2" y="6" width="2" height="72" fill="#5c6b8e"/>
+    <rect x="6" y="80" width="252" height="2" fill="#20273b"/>
+    <rect x="260" y="6" width="2" height="72" fill="#20273b"/>
+    <rect x="6" y="6" width="252" height="72" fill="#090c14"/>
+    <rect x="8" y="8" width="248" height="68" fill="url(#slotBg)"/>
+    <rect x="8" y="8" width="248" height="2" fill="#34405e"/>
+    <rect x="8" y="74" width="248" height="2" fill="#0b0e17"/>
+    <rect x="4" y="4" width="2" height="2" fill="#fff2bd"/>
+    <rect x="6" y="4" width="2" height="2" fill="#dfa846"/>
+    <rect x="4" y="6" width="2" height="2" fill="#dfa846"/>
+    <rect x="6" y="6" width="2" height="2" fill="#fff2bd"/>
+    <rect x="8" y="4" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="4" y="8" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="258" y="4" width="2" height="2" fill="#fff2bd"/>
+    <rect x="256" y="4" width="2" height="2" fill="#dfa846"/>
+    <rect x="258" y="6" width="2" height="2" fill="#dfa846"/>
+    <rect x="256" y="6" width="2" height="2" fill="#fff2bd"/>
+    <rect x="254" y="4" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="258" y="8" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="4" y="78" width="2" height="2" fill="#fff2bd"/>
+    <rect x="6" y="78" width="2" height="2" fill="#dfa846"/>
+    <rect x="4" y="76" width="2" height="2" fill="#dfa846"/>
+    <rect x="6" y="76" width="2" height="2" fill="#fff2bd"/>
+    <rect x="8" y="78" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="4" y="74" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="258" y="78" width="2" height="2" fill="#fff2bd"/>
+    <rect x="256" y="78" width="2" height="2" fill="#dfa846"/>
+    <rect x="258" y="76" width="2" height="2" fill="#dfa846"/>
+    <rect x="256" y="76" width="2" height="2" fill="#fff2bd"/>
+    <rect x="254" y="78" width="2" height="2" fill="#8a5e1c"/>
+    <rect x="258" y="74" width="2" height="2" fill="#8a5e1c"/>
+  </g>
+  <g shape-rendering="crispEdges">
+    <rect x="16" y="17" width="50" height="50" fill="#06080e"/>
+    <rect x="18" y="19" width="46" height="46" fill="#35405c"/>
+    <rect x="20" y="21" width="42" height="42" fill="#0c101a"/>
+    <rect x="20" y="21" width="42" height="4" fill="#34405e" opacity="0.45"/>
+    <rect x="20" y="21" width="4" height="4" fill="#fff2bd"/>
+    <rect x="58" y="59" width="4" height="4" fill="#8a5e1c"/>
+  </g>
+  <g class="bob" shape-rendering="crispEdges">
+    <rect x="26" y="24" width="30" height="3" fill="#06080e"/>
+    <rect x="23" y="27" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="27" width="30" height="3" fill="#dfa846"/>
+    <rect x="56" y="27" width="3" height="3" fill="#06080e"/>
+    <rect x="23" y="30" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="30" width="3" height="3" fill="#dfa846"/>
+    <rect x="29" y="30" width="9" height="3" fill="#3b4763"/>
+    <rect x="38" y="30" width="6" height="3" fill="#fff2bd"/>
+    <rect x="44" y="30" width="9" height="3" fill="#3b4763"/>
+    <rect x="53" y="30" width="3" height="3" fill="#dfa846"/>
+    <rect x="56" y="30" width="3" height="3" fill="#06080e"/>
+    <rect x="23" y="33" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="33" width="3" height="3" fill="#dfa846"/>
+    <rect x="29" y="33" width="9" height="3" fill="#3b4763"/>
+    <rect x="38" y="33" width="6" height="3" fill="#fff2bd"/>
+    <rect x="44" y="33" width="9" height="3" fill="#3b4763"/>
+    <rect x="53" y="33" width="3" height="3" fill="#dfa846"/>
+    <rect x="56" y="33" width="3" height="3" fill="#06080e"/>
+    <rect x="23" y="36" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="36" width="3" height="3" fill="#dfa846"/>
+    <rect x="29" y="36" width="3" height="3" fill="#3b4763"/>
+    <rect x="32" y="36" width="18" height="3" fill="#fff2bd"/>
+    <rect x="50" y="36" width="3" height="3" fill="#3b4763"/>
+    <rect x="53" y="36" width="3" height="3" fill="#dfa846"/>
+    <rect x="56" y="36" width="3" height="3" fill="#06080e"/>
+    <rect x="23" y="39" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="39" width="3" height="3" fill="#dfa846"/>
+    <rect x="29" y="39" width="9" height="3" fill="#3b4763"/>
+    <rect x="38" y="39" width="6" height="3" fill="#fff2bd"/>
+    <rect x="44" y="39" width="9" height="3" fill="#3b4763"/>
+    <rect x="53" y="39" width="3" height="3" fill="#dfa846"/>
+    <rect x="56" y="39" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="42" width="3" height="3" fill="#06080e"/>
+    <rect x="29" y="42" width="3" height="3" fill="#dfa846"/>
+    <rect x="32" y="42" width="6" height="3" fill="#3b4763"/>
+    <rect x="38" y="42" width="6" height="3" fill="#fff2bd"/>
+    <rect x="44" y="42" width="6" height="3" fill="#3b4763"/>
+    <rect x="50" y="42" width="3" height="3" fill="#dfa846"/>
+    <rect x="53" y="42" width="3" height="3" fill="#06080e"/>
+    <rect x="26" y="45" width="3" height="3" fill="#06080e"/>
+    <rect x="29" y="45" width="3" height="3" fill="#dfa846"/>
+    <rect x="32" y="45" width="6" height="3" fill="#3b4763"/>
+    <rect x="38" y="45" width="6" height="3" fill="#fff2bd"/>
+    <rect x="44" y="45" width="6" height="3" fill="#3b4763"/>
+    <rect x="50" y="45" width="3" height="3" fill="#dfa846"/>
+    <rect x="53" y="45" width="3" height="3" fill="#06080e"/>
+    <rect x="29" y="48" width="3" height="3" fill="#06080e"/>
+    <rect x="32" y="48" width="3" height="3" fill="#dfa846"/>
+    <rect x="35" y="48" width="12" height="3" fill="#3b4763"/>
+    <rect x="47" y="48" width="3" height="3" fill="#dfa846"/>
+    <rect x="50" y="48" width="3" height="3" fill="#06080e"/>
+    <rect x="32" y="51" width="3" height="3" fill="#06080e"/>
+    <rect x="35" y="51" width="3" height="3" fill="#dfa846"/>
+    <rect x="38" y="51" width="6" height="3" fill="#3b4763"/>
+    <rect x="44" y="51" width="3" height="3" fill="#dfa846"/>
+    <rect x="47" y="51" width="3" height="3" fill="#06080e"/>
+    <rect x="35" y="54" width="3" height="3" fill="#06080e"/>
+    <rect x="38" y="54" width="6" height="3" fill="#dfa846"/>
+    <rect x="44" y="54" width="3" height="3" fill="#06080e"/>
+    <rect x="38" y="57" width="6" height="3" fill="#06080e"/>
+  </g>
+  <g shape-rendering="crispEdges">
+    <rect x="13" y="13" width="16" height="16" fill="#06080e"/>
+    <rect x="15" y="15" width="12" height="12" fill="#5c6b8e"/>
+    <rect x="16" y="16" width="10" height="10" fill="#0c101a"/>
+  </g>
+  <text x="21" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f0b954">3</text>
+  <text x="76" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="16.5" font-weight="700" fill="#f5eedc">LinkedIn</text>
+  <text x="76" y="57" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#9e9686">Guild profile</text>
+  <g shape-rendering="crispEdges">
+    <rect x="224" y="28" width="24" height="28" fill="#06080e"/>
+    <rect x="222" y="30" width="28" height="24" fill="#06080e"/>
+    <rect x="226" y="30" width="20" height="24" fill="#5c6b8e"/>
+    <rect x="224" y="32" width="24" height="20" fill="#5c6b8e"/>
+    <rect x="228" y="32" width="16" height="20" fill="#1a2133"/>
+    <rect x="226" y="34" width="20" height="16" fill="#1a2133"/>
+    <rect x="228" y="32" width="16" height="2" fill="#34405e"/>
+  </g>
+  <g class="glint" shape-rendering="crispEdges">
+    <rect x="235" y="37" width="2" height="2" fill="#c4bba7"/>
+    <rect x="237" y="39" width="2" height="2" fill="#c4bba7"/>
+    <rect x="231" y="41" width="10" height="2" fill="#c4bba7"/>
+    <rect x="237" y="43" width="2" height="2" fill="#c4bba7"/>
+    <rect x="235" y="45" width="2" height="2" fill="#c4bba7"/>
+  </g>
+</svg>

@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Composite & animate 22 HD-2D 3D Isometric + Pixel Fantasy APNGs into assets/rpg-v4/.
+"""Composite & animate 22 HD-2D Pixel MMORPG APNGs into assets/rpg-v5/.
 
-Fuses Octopath-style HD-2D 3D isometric floating voxel-pixel dioramas with machined Double-Bezel
-hardware craft and tactile motion:
-  - 2.5D/3D floating observatory & tavern-kitchen island levitation with localized pixel glow/steam
-  - 3 independent levitating Craft Architecture islands (Data Vault, API Clockwork, UI Shrine)
-    with inverse-phase breathing contact shadows and multi-particle golden mana streams
-  - 3D isometric voxel-pixel language pillars inside an animated Open Illuminated Grimoire
-  - True front/back orbital depth ring on Solar System AR + 3D isometric miniature plinths on Row 3
-  - Shared adaptive palette quantization for 100% flicker-free static pixels & fast GitHub loading
+Elevates the entire GitHub profile into a cohesive Pixel MMORPG Character Sheet & Guild Hall:
+  - Beveled pixel-bitmap display typography with dark RPG outline across Hero, Quests & Grimoire
+  - Full-world Hero Observatory with distant citadel silhouette, drifting clouds & Character Class HUD
+  - Sky-Archipelago World Map Craft Architecture with compass rose, drifting clouds & 3 levitating islands
+  - Carved-timber Mau's Kitchen Bounty + all 3 Row-3 Quests upgraded to levitating 3D isometric islands
+  - Physical leather-bound Open Grimoire with layered page edges, 3D isometric crystal pillars & skill icons
+  - Shared adaptive palette quantization for flicker-free pixels & fast GitHub README loading
 """
 
 from __future__ import annotations
@@ -16,10 +15,10 @@ from __future__ import annotations
 import math
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "assets" / "rpg-v4"
+OUT_DIR = ROOT / "assets" / "rpg-v5"
 ART_DIR = Path(r"C:\Users\Sutan Arlie Johan\.gemini\antigravity-cli\brain\d744064e-6002-46d4-aed5-188cc03b89d1")
 
 ART_FILES = {
@@ -29,6 +28,9 @@ ART_FILES = {
     "island_data": ART_DIR / "hd2d_island_data_1797060616745.jpg",
     "island_api": ART_DIR / "hd2d_island_api_v2_1797060663802.jpg",
     "island_ui": ART_DIR / "hd2d_island_ui_v2_1797060673074.jpg",
+    "quest_press": ART_DIR / "hd2d_quest_press_1797437329782.jpg",
+    "quest_fish": ART_DIR / "hd2d_quest_fish_1797437437784.jpg",
+    "quest_hmti": ART_DIR / "hd2d_quest_hmti_1797437343356.jpg",
     "portrait_dark": ART_DIR / "portrait_dark_1796181847622.jpg",
     "portrait_light": ART_DIR / "portrait_light_1796181868747.jpg",
     "skill": ART_DIR / "skill_spire_1796181862403.jpg",
@@ -37,9 +39,6 @@ ART_FILES = {
     "footer_light": ART_DIR / "footer_light_1796181874040.jpg",
 }
 
-# ---------------------------------------------------------------------------
-# Crisp proportional 5x7 & 3x5 pixel bitmap fonts
-# ---------------------------------------------------------------------------
 FONT_5X7: dict[str, list[str]] = {
     "A": [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
     "B": ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
@@ -163,6 +162,7 @@ FONT_3X5: dict[str, list[str]] = {
     "+": ["...", ".#.", "###", ".#.", "..."],
     "!": ["#", "#", "#", ".", "#"],
     "'": ["#", "#", ".", ".", "."],
+    ">": ["#..", ".#.", "..#", ".#.", "#.."],
 }
 
 
@@ -194,49 +194,51 @@ def palettes(mode: str) -> dict[str, tuple[int, int, int]]:
         return {
             "canvas": hex_rgb("#0d1117"),
             "bg": hex_rgb("#141824"),
-            "bg_hi": hex_rgb("#1c2234"),
-            "bg_deep": hex_rgb("#0d111b"),
+            "bg_hi": hex_rgb("#1e2538"),
+            "bg_deep": hex_rgb("#0c101a"),
             "bg_shell": hex_rgb("#101420"),
-            "stage": hex_rgb("#141824"),
+            "wood_bg": hex_rgb("#1b1413"),
+            "wood_hi": hex_rgb("#261b18"),
+            "wood_deep": hex_rgb("#110c0b"),
+            "velvet": hex_rgb("#181728"),
+            "velvet_hi": hex_rgb("#222038"),
             "frame_out": hex_rgb("#06080e"),
-            "frame_hi": hex_rgb("#566485"),
-            "frame_mid": hex_rgb("#343e57"),
-            "frame_lo": hex_rgb("#202739"),
+            "frame_hi": hex_rgb("#5c6b8e"),
+            "frame_mid": hex_rgb("#35405c"),
+            "frame_lo": hex_rgb("#20273b"),
             "frame_in": hex_rgb("#090c14"),
-            "inner_hi": hex_rgb("#2d3750"),
-            "inner_lo": hex_rgb("#0d111b"),
-            "brass_hi": hex_rgb("#fff0b5"),
-            "brass": hex_rgb("#dba446"),
-            "brass_lo": hex_rgb("#875c1d"),
+            "inner_hi": hex_rgb("#34405e"),
+            "inner_lo": hex_rgb("#0b0e17"),
+            "brass_hi": hex_rgb("#fff2bd"),
+            "brass": hex_rgb("#dfa846"),
+            "brass_lo": hex_rgb("#8a5e1c"),
             "text": hex_rgb("#f5eedc"),
             "text_sub": hex_rgb("#c4bba7"),
-            "text_mut": hex_rgb("#9a9384"),
-            "text_sh": hex_rgb("#07090f"),
+            "text_mut": hex_rgb("#9e9686"),
+            "text_sh": hex_rgb("#06080e"),
             "gold": hex_rgb("#f0b954"),
-            "gold_hi": hex_rgb("#fff2c2"),
+            "gold_hi": hex_rgb("#fff3c4"),
             "ember": hex_rgb("#e57a52"),
             "crimson": hex_rgb("#c9533e"),
             "crimson_dk": hex_rgb("#7a2c20"),
             "emerald": hex_rgb("#68c992"),
-            "emerald_bg": hex_rgb("#162c24"),
-            "tag_bg": hex_rgb("#1b2133"),
-            "tag_bd": hex_rgb("#485575"),
+            "emerald_bg": hex_rgb("#132921"),
+            "tag_bg": hex_rgb("#1a2133"),
+            "tag_bd": hex_rgb("#4c5b7d"),
             "glow_rune": hex_rgb("#65e0cc"),
             "lantern_glow": hex_rgb("#ffcb6b"),
             "wood_0": hex_rgb("#211310"),
-            "wood_1": hex_rgb("#3a2218"),
-            "wood_2": hex_rgb("#5c3622"),
-            "wood_3": hex_rgb("#9c643c"),
+            "wood_1": hex_rgb("#3b2318"),
+            "wood_2": hex_rgb("#613924"),
+            "wood_3": hex_rgb("#9e663d"),
             "page": hex_rgb("#f2e8ce"),
+            "page_edge": hex_rgb("#c4b28e"),
             "steel_0": hex_rgb("#1f2638"),
             "steel_1": hex_rgb("#3b4763"),
             "steel_2": hex_rgb("#68789c"),
             "steel_3": hex_rgb("#b0bedb"),
-            "water_0": hex_rgb("#133147"),
-            "water_1": hex_rgb("#1f5470"),
-            "water_2": hex_rgb("#52a8c2"),
             "star": hex_rgb("#fff9e3"),
-            "divider": hex_rgb("#28324a"),
+            "divider": hex_rgb("#2c3650"),
         }
     return {
         "canvas": hex_rgb("#ffffff"),
@@ -244,21 +246,25 @@ def palettes(mode: str) -> dict[str, tuple[int, int, int]]:
         "bg_hi": hex_rgb("#fcf7ec"),
         "bg_deep": hex_rgb("#ebe1cc"),
         "bg_shell": hex_rgb("#efe6d3"),
-        "stage": hex_rgb("#141824"),
+        "wood_bg": hex_rgb("#f2e7d2"),
+        "wood_hi": hex_rgb("#faf3e6"),
+        "wood_deep": hex_rgb("#e5d6ba"),
+        "velvet": hex_rgb("#f5ecda"),
+        "velvet_hi": hex_rgb("#fbf5e8"),
         "frame_out": hex_rgb("#4a331d"),
-        "frame_hi": hex_rgb("#b08a5d"),
+        "frame_hi": hex_rgb("#b58e60"),
         "frame_mid": hex_rgb("#8c6840"),
         "frame_lo": hex_rgb("#694a2b"),
         "frame_in": hex_rgb("#3d2916"),
         "inner_hi": hex_rgb("#fffdf7"),
-        "inner_lo": hex_rgb("#d9cab0"),
-        "brass_hi": hex_rgb("#fae093"),
+        "inner_lo": hex_rgb("#d6c5a7"),
+        "brass_hi": hex_rgb("#fae298"),
         "brass": hex_rgb("#c48a2b"),
         "brass_lo": hex_rgb("#784e14"),
         "text": hex_rgb("#1b1611"),
         "text_sub": hex_rgb("#473c30"),
         "text_mut": hex_rgb("#615344"),
-        "text_sh": hex_rgb("#e8dcc5"),
+        "text_sh": hex_rgb("#dfd2b8"),
         "gold": hex_rgb("#8c5611"),
         "gold_hi": hex_rgb("#d4922a"),
         "ember": hex_rgb("#ad3f18"),
@@ -275,13 +281,11 @@ def palettes(mode: str) -> dict[str, tuple[int, int, int]]:
         "wood_2": hex_rgb("#784d30"),
         "wood_3": hex_rgb("#9e6b43"),
         "page": hex_rgb("#fffaf0"),
+        "page_edge": hex_rgb("#d1bfa0"),
         "steel_0": hex_rgb("#3d4659"),
         "steel_1": hex_rgb("#5e6a82"),
         "steel_2": hex_rgb("#8694b0"),
         "steel_3": hex_rgb("#c4cedf"),
-        "water_0": hex_rgb("#3b738f"),
-        "water_1": hex_rgb("#5c9cb8"),
-        "water_2": hex_rgb("#9cd2e3"),
         "star": hex_rgb("#ffffff"),
         "divider": hex_rgb("#d4c4a8"),
     }
@@ -370,14 +374,22 @@ def draw_3x5(
     return cx - x
 
 
-def draw_double_bezel_border(img: Image.Image, p: dict[str, tuple[int, int, int]], u: int = 3, mid_clasp: bool = True) -> None:
-    """Machined Double-Bezel gilded brass & obsidian/oak pixel border with inner specular rim."""
+def draw_rpg_border(
+    img: Image.Image, p: dict[str, tuple[int, int, int]],
+    u: int = 3, mid_clasp: bool = True, material: str = "iron",
+) -> None:
+    """Stamp diegetic MMORPG border in forged-iron, gilded-brass, or carved-timber."""
     w, h = img.size
     px = img.load()
-    # Chamfer corners cleanly to GitHub canvas color
+    if material == "wood":
+        hi, lo = p["wood_3"], p["wood_1"]
+    elif material == "gold":
+        hi, lo = p["brass"], p["brass_lo"]
+    else:
+        hi, lo = p["frame_hi"], p["frame_lo"]
+
     for cx, cy in ((0, 0), (w - 2 * u, 0), (0, h - 2 * u), (w - 2 * u, h - 2 * u)):
         rect(px, w, h, cx, cy, 2 * u, 2 * u, p["canvas"])
-    # Outer dark outline
     rect(px, w, h, 3 * u, 0, w - 6 * u, u, p["frame_out"])
     rect(px, w, h, 3 * u, h - u, w - 6 * u, u, p["frame_out"])
     rect(px, w, h, 0, 3 * u, u, h - 6 * u, p["frame_out"])
@@ -387,24 +399,18 @@ def draw_double_bezel_border(img: Image.Image, p: dict[str, tuple[int, int, int]
         (2 * u, h - 2 * u), (u, h - 3 * u), (w - 3 * u, h - 2 * u), (w - 2 * u, h - 3 * u),
     ):
         rect(px, w, h, cx, cy, u, u, p["frame_out"])
-    # Outer metallic bevel ring
-    rect(px, w, h, 3 * u, u, w - 6 * u, u, p["frame_hi"])
-    rect(px, w, h, u, 3 * u, u, h - 6 * u, p["frame_hi"])
-    rect(px, w, h, 3 * u, h - 2 * u, w - 6 * u, u, p["frame_lo"])
-    rect(px, w, h, w - 2 * u, 3 * u, u, h - 6 * u, p["frame_lo"])
-    # Inner machined shadow groove (Double-Bezel recess)
+    rect(px, w, h, 3 * u, u, w - 6 * u, u, hi)
+    rect(px, w, h, u, 3 * u, u, h - 6 * u, hi)
+    rect(px, w, h, 3 * u, h - 2 * u, w - 6 * u, u, lo)
+    rect(px, w, h, w - 2 * u, 3 * u, u, h - 6 * u, lo)
     rect(px, w, h, 4 * u, 2 * u, w - 8 * u, u, p["frame_in"])
     rect(px, w, h, 4 * u, h - 3 * u, w - 8 * u, u, p["frame_in"])
     rect(px, w, h, 2 * u, 4 * u, u, h - 8 * u, p["frame_in"])
     rect(px, w, h, w - 3 * u, 4 * u, u, h - 8 * u, p["frame_in"])
-    # Top 1px inner specular highlight rim
-    rect(px, w, h, 5 * u, 3 * u, w - 10 * u, max(1, u - 1), p["inner_hi"])
-    # 4 gilded corner filigree clasps
+    rect(px, w, h, 5 * u, 3 * u, w - 10 * u, max(1, u - 1), p["brass"] if material == "gold" else p["inner_hi"])
     for cx, cy, dx, dy in (
-        (2 * u, 2 * u, u, u),
-        (w - 3 * u, 2 * u, -u, u),
-        (2 * u, h - 3 * u, u, -u),
-        (w - 3 * u, h - 3 * u, -u, -u),
+        (2 * u, 2 * u, u, u), (w - 3 * u, 2 * u, -u, u),
+        (2 * u, h - 3 * u, u, -u), (w - 3 * u, h - 3 * u, -u, -u),
     ):
         rect(px, w, h, cx, cy, u, u, p["brass_hi"])
         rect(px, w, h, cx + dx, cy, u, u, p["brass_hi"])
@@ -417,9 +423,9 @@ def draw_double_bezel_border(img: Image.Image, p: dict[str, tuple[int, int, int]
     if mid_clasp:
         mx = w // 2
         for yy in (u, h - 2 * u):
-            rect(px, w, h, mx - 2 * u, yy, u, u, p["brass_lo"])
-            rect(px, w, h, mx - u, yy, u, u, p["brass"])
-            rect(px, w, h, mx, yy, u, u, p["brass_hi"])
+            rect(px, w, h, mx - 3 * u, yy, u, u, p["brass_lo"])
+            rect(px, w, h, mx - 2 * u, yy, u, u, p["brass"])
+            rect(px, w, h, mx - u, yy, 2 * u, u, p["brass_hi"])
             rect(px, w, h, mx + u, yy, u, u, p["brass"])
             rect(px, w, h, mx + 2 * u, yy, u, u, p["brass_lo"])
 
@@ -428,7 +434,6 @@ def add_radial_glow(
     img: Image.Image, cx: int, cy: int, radius: int,
     color: tuple[int, int, int], alpha_peak: int, pixel_step: int = 3,
 ) -> None:
-    """Pixel-stepped radial warm light pulse with subtle 2x2 Bayer dither."""
     w, h = img.size
     px = img.load()
     r2 = radius * radius
@@ -473,9 +478,8 @@ def draw_pixel_sparkle(
 
 def draw_contact_shadow(
     img: Image.Image, cx: int, cy: int, rx: int, ry: int,
-    shadow_col: tuple[int, int, int], peak_alpha: float = 0.58, step: int = 3,
+    shadow_col: tuple[int, int, int], peak_alpha: float = 0.62, step: int = 3,
 ) -> None:
-    """Pixel-stepped elliptical contact shadow beneath levitating 3D isometric islands."""
     w, h = img.size
     px = img.load()
     for yy in range(max(0, cy - ry), min(h, cy + ry + 1), step):
@@ -490,6 +494,17 @@ def draw_contact_shadow(
             rect(px, w, h, xx, yy, step, step, blend(c0, shadow_col, a))
 
 
+def draw_pixel_cloud(px, w: int, h: int, x0: int, y0: int, scale: int, c_hi: tuple[int, int, int], c_lo: tuple[int, int, int]) -> None:
+    rows = [
+        "....HHHHH.......",
+        "..HHHHHHHHH.....",
+        ".HHHHHHHHHHHH...",
+        "HHHHHHHHHHHHHH..",
+        "LLLLLLLLLLLLLL..",
+    ]
+    draw_sprite(px, w, h, x0, y0, rows, {"H": c_hi, "L": c_lo}, cell=scale)
+
+
 def crisp_pixel_resize(img: Image.Image, target_w: int, target_h: int, pixel_grid: int = 2) -> Image.Image:
     gw, gh = max(1, target_w // pixel_grid), max(1, target_h // pixel_grid)
     small = img.resize((gw, gh), Image.Resampling.LANCZOS)
@@ -497,14 +512,9 @@ def crisp_pixel_resize(img: Image.Image, target_w: int, target_h: int, pixel_gri
 
 
 def extract_floating_island_rgba(
-    src_path: Path,
-    crop_box: tuple[int, int, int, int],
-    target_size: tuple[int, int],
-    pixel_grid: int = 2,
-    lo_dist: float = 14.0,
-    hi_dist: float = 34.0,
+    src_path: Path, crop_box: tuple[int, int, int, int], target_size: tuple[int, int],
+    pixel_grid: int = 2, lo_dist: float = 14.0, hi_dist: float = 34.0,
 ) -> Image.Image:
-    """Extract a 3D isometric floating island from uniform background into crisp RGBA for levitation."""
     raw = Image.open(src_path).convert("RGB")
     bg_ref = raw.getpixel((10, 10))
     cropped = raw.crop(crop_box)
@@ -528,7 +538,6 @@ def extract_floating_island_rgba(
 
 
 def save_quantized_apng(frames_rgb: list[Image.Image], out_path: Path, durations: int | list[int], colors: int = 192) -> None:
-    """Quantize all frames against a shared flicker-free palette for ultra-crisp, compact APNGs."""
     sample_w, sample_h = frames_rgb[0].size
     mid_idx = len(frames_rgb) // 2
     sample = Image.new("RGB", (sample_w, sample_h * 2))
@@ -548,45 +557,48 @@ def save_quantized_apng(frames_rgb: list[Image.Image], out_path: Path, durations
     print(f"Rendered {out_path.name}: {out_path.stat().st_size / 1024:.1f} KB ({len(q_frames)}f)")
 
 
-# ---------------------------------------------------------------------------
-# 1. HD-2D 3D ISOMETRIC FLOATING OBSERVATORY HERO (1200x456)
-#    gpt-taste Hero: wide 1-line display H1, ZERO hero badge spam, 2.5D island float
-# ---------------------------------------------------------------------------
+# 1. FULL-WORLD PIXEL MMORPG CHARACTER SHEET & FLOATING SKY-OBSERVATORY HERO (1200x476)
 def build_hero_layers(mode: str) -> tuple[Image.Image, Image.Image, int, int]:
-    """Return (static_bg_with_typo, floating_island_rgba, island_x0, island_y0)."""
-    w, h = 1200, 456
+    w, h = 1200, 476
     p = palettes(mode)
     src = Image.open(ART_FILES[f"hero_{mode}"]).convert("RGB")
-
-    # Background sky gradient matched pixel-exact to left sky band of generated HD-2D canvas
-    bg = Image.new("RGB", (w, h))
-    bpx = bg.load()
     scaled_full = crisp_pixel_resize(src, 824, 464, pixel_grid=2)
     spx = scaled_full.load()
+
+    bg = Image.new("RGB", (w, h))
+    bpx = bg.load()
     for y in range(h):
-        rc = spx[368, min(463, y + 4)]
+        rc = spx[368, min(463, int(y * 463 / max(1, h - 1)))]
         for x in range(w):
             bpx[x, y] = rc
 
-    # Subtle radial warm atmospheric glow behind the right 3D floating island
-    add_radial_glow(bg, 946, 224, 240, p["lantern_glow"], 30 if mode == "dark" else 22, pixel_step=4)
-
-    # Subtle ambient distant stars in dark sky (left & right backdrop behind floating island)
+    # Atmospheric distant pixel citadel spires & horizon mist across left sky (breaks empty box!)
+    sil_col = hex_rgb("#161f34") if mode == "dark" else hex_rgb("#dfd0b4")
+    sil_hi = hex_rgb("#212d4a") if mode == "dark" else hex_rgb("#ece0c9")
+    # Distant stepped mountain ridge & guild spire silhouette along bottom-left y=396..464
+    for rx, rw, rh in (
+        (24, 90, 38), (104, 62, 56), (124, 22, 82), (160, 120, 44), (266, 86, 62),
+        (294, 18, 96), (344, 146, 36), (476, 98, 50), (506, 20, 74), (566, 144, 32),
+    ):
+        rect(bpx, w, h, rx, h - 14 - rh, rw, rh, sil_col)
+        rect(bpx, w, h, rx, h - 14 - rh, rw, 3, sil_hi)
+    # Tiny warm distant tower windows in dark mode
     if mode == "dark":
+        for wx, wy in ((132, h - 76), (132, h - 62), (301, h - 90), (301, h - 74), (513, h - 68)):
+            rect(bpx, w, h, wx, wy, 4, 5, p["brass"])
         c_top = spx[368, 8]
         for sx, sy in (
-            (92, 34), (218, 28), (384, 48), (540, 32), (620, 96), (642, 206),
-            (592, 354), (664, 412), (488, 392), (1142, 42), (1160, 396), (722, 46),
+            (86, 34), (218, 26), (384, 46), (540, 30), (634, 88), (650, 198),
+            (602, 344), (664, 408), (488, 378), (1142, 42), (1160, 396), (718, 44),
         ):
-            rect(bpx, w, h, sx, sy, 2, 2, blend(p["star"], c_top, 0.35))
+            rect(bpx, w, h, sx, sy, 2, 2, blend(p["star"], c_top, 0.3))
 
-    # Extract floating 3D isometric observatory island cleanly from right half of 1344x756 source
-    island_crop = scaled_full.crop((370, 8, 822, 452))  # 452x444 containing entire floating island + sky margin
+    add_radial_glow(bg, 948, 232, 240, p["lantern_glow"], 30 if mode == "dark" else 22, pixel_step=4)
+
+    island_crop = scaled_full.crop((370, 8, 822, 452))
     island_rgba = island_crop.convert("RGBA")
     ipx = island_rgba.load()
     iw, ih = island_rgba.size
-
-    # Feather the outer edges of the island crop smoothly into the sky gradient (zero hard box!)
     for y in range(ih):
         wy = min(1.0, min(y, ih - 1 - y) / 26.0)
         for x in range(iw):
@@ -595,38 +607,60 @@ def build_hero_layers(mode: str) -> tuple[Image.Image, Image.Image, int, int]:
             r, g, b, _ = ipx[x, y]
             ipx[x, y] = (r, g, b, a)
 
-    # Editorial Typography on calm uncluttered left 54% (gpt-taste 2-line iron rule, ZERO badge spam!)
-    draw_3x5(bpx, w, h, 46, 56, "DEPOK · GUILD OBSERVATORY", p["gold"], p["text_sh"], scale=3)
-    rect(bpx, w, h, 46, 82, 420, 3, p["brass_lo"])
-    rect(bpx, w, h, 46, 82, 136, 3, p["brass"])
-    rect(bpx, w, h, 182, 82, 8, 3, p["brass_hi"])
+    # Top-left MMORPG Server & Live Presence Bar (100% factual, zero fake RPG numbers!)
+    sp_pal = {"0": p["frame_out"], "g": p["brass"], "H": p["brass_hi"], "2": p["steel_1"], "b": p["brass_lo"]}
+    crest = [
+        ".000000.", "0gggggg0", "0g2HH2g0", "0gHHHHg0",
+        "0g2HH2g0", ".0g22g0.", "..0gg0..", "...00...",
+    ]
+    draw_sprite(bpx, w, h, 44, 34, crest, sp_pal, cell=3)
+    draw_3x5(bpx, w, h, 98, 38, "ONLINE · INTERNSHIP ACTIVE", p["emerald"], p["text_sh"], scale=2)
+    draw_3x5(bpx, w, h, 356, 38, "SERVER: DEPOK · ID", p["gold"], p["text_sh"], scale=2)
+    rect(bpx, w, h, 78, 56, 480, 2, p["divider"])
+    rect(bpx, w, h, 78, 55, 166, 3, p["brass"])
+    rect(bpx, w, h, 244, 55, 8, 3, p["brass_hi"])
 
-    font_h1 = load_font(("georgiab.ttf", "georgia.ttf"), 60)
-    font_role = load_font(("georgiab.ttf", "georgia.ttf"), 24)
-    font_company = load_font(("segoeui.ttf", "arial.ttf"), 19)
+    # Commanding Beveled Pixel-Art Display Nameplate (single wide line, authentic 16/32-bit MMORPG!)
+    draw_5x7(
+        bpx, w, h, 44, 82, "Sutan Arlie Johan",
+        p["text"], p["text_sh"], scale=6,
+        bevel=p["gold_hi"] if mode == "dark" else None,
+    )
+
+    # Authentic MMORPG Character Class & Guild Stat Strip (recessed forged iron / parchment ribbon)
+    rect(bpx, w, h, 44, 148, 636, 62, p["frame_out"])
+    rect(bpx, w, h, 47, 151, 630, 56, p["brass"] if mode == "dark" else p["frame_mid"])
+    rect(bpx, w, h, 50, 154, 624, 50, p["bg_deep"])
+    rect(bpx, w, h, 50, 154, 624, 2, p["inner_hi"])
+    # Vertical bronze divider inside Character Sheet strip
+    rect(bpx, w, h, 314, 160, 2, 38, p["divider"])
+    draw_3x5(bpx, w, h, 64, 162, "CLASS", p["gold"], scale=2)
+    draw_3x5(bpx, w, h, 330, 162, "GUILD", p["gold"], scale=2)
+
+    font_val = load_font(("georgiab.ttf", "georgia.ttf"), 17)
     font_lead = load_font(("segoeui.ttf", "arial.ttf"), 16)
-    font_meta = load_font(("consolab.ttf", "consola.ttf"), 13)
-
     draw = ImageDraw.Draw(bg)
-    # Single commanding wide horizontal line: "Sutan Arlie Johan"
-    if mode == "dark":
-        draw.text((48, 114), "Sutan Arlie Johan", fill=p["text_sh"], font=font_h1)
-    draw.text((46, 111), "Sutan Arlie Johan", fill=p["text"], font=font_h1)
+    draw.text((64, 178), "Web Developer Intern", fill=p["text"], font=font_val)
+    draw.text((330, 178), "PT Kamiko Cipta Solusi", fill=p["text"], font=font_val)
 
-    # Clear role + company hierarchy
-    draw.text((46, 198), "Web Developer Intern", fill=p["text"], font=font_role)
-    draw.text((46, 232), "PT Kamiko Cipta Solusi · Backend & Full-Stack", fill=p["gold"], font=font_company)
+    # Concise positioning narrative
+    draw.text((46, 232), "Turning operational workflows and relational data into", fill=p["text_sub"], font=font_lead)
+    draw.text((46, 256), "dependable Laravel APIs and TypeScript product interfaces.", fill=p["text_sub"], font=font_lead)
 
-    # Crisp positioning statement (concise 2 lines max, zero fluff)
-    draw.text((46, 282), "Turning operational workflows and relational data into", fill=p["text_sub"], font=font_lead)
-    draw.text((46, 306), "dependable Laravel APIs and TypeScript product interfaces.", fill=p["text_sub"], font=font_lead)
+    # Equipped Core Runes (4 compact MMORPG rune-tablets cleanly aligned at bottom-left)
+    draw_3x5(bpx, w, h, 46, 304, "EQUIPPED CORE STACK", p["text_mut"], scale=2)
+    tx = 46
+    for tag, gem_c in (("LARAVEL 12", p["ember"]), ("TYPESCRIPT", p["gold"]), ("POSTGRESQL", p["glow_rune"]), ("NEXT.JS", p["steel_2"])):
+        tw = measure_3x5(tag, scale=2) + 34
+        rect(bpx, w, h, tx, 326, tw, 32, p["frame_out"])
+        rect(bpx, w, h, tx + 2, 328, tw - 4, 28, p["tag_bd"])
+        rect(bpx, w, h, tx + 4, 330, tw - 8, 24, p["tag_bg"])
+        rect(bpx, w, h, tx + 10, 338, 8, 8, gem_c)
+        rect(bpx, w, h, tx + 12, 340, 4, 4, p["gold_hi"] if mode == "dark" else p["page"])
+        draw_3x5(bpx, w, h, tx + 24, 337, tag, p["text"], scale=2)
+        tx += tw + 10
 
-    # Clean architectural bottom rule + single monospace stack signature (NO cluttered pill spam!)
-    rect(bpx, w, h, 46, 356, 540, 2, p["divider"])
-    rect(bpx, w, h, 46, 355, 84, 3, p["brass"])
-    draw.text((46, 376), "LARAVEL 12  ·  TYPESCRIPT  ·  POSTGRESQL  ·  NEXT.JS", fill=p["text_mut"], font=font_meta)
-
-    return bg, island_rgba, 734, 6
+    return bg, island_rgba, 734, 14
 
 
 def render_hero(mode: str) -> None:
@@ -642,43 +676,46 @@ def render_hero(mode: str) -> None:
         dy = int(round(math.sin(ang) * 5))
 
         fr = bg_static.copy()
-        # Subtle breathing shadow beneath the floating 3D observatory island
-        sh_rx = int(124 - dy * 2.5)
-        sh_ry = int(18 - dy * 0.4)
+        px = fr.load()
+
+        # Subtle drifting pixel clouds behind left & center sky (2.5D atmosphere!)
+        cloud_hi = hex_rgb("#222d47") if mode == "dark" else hex_rgb("#ffffff")
+        cloud_lo = hex_rgb("#182036") if mode == "dark" else hex_rgb("#e9dcc3")
+        cx1 = 560 + int(math.sin(ang) * 14)
+        cx2 = 420 - int(math.sin(ang) * 10)
+        draw_pixel_cloud(px, w, h, cx1, 386, 3, cloud_hi, cloud_lo)
+        draw_pixel_cloud(px, w, h, cx2, 414, 2, cloud_hi, cloud_lo)
+
+        # Pulsing emerald live-presence beacon dot right before ONLINE status
+        rect(px, w, h, 80, 39, 9, 9, p["gold_hi"] if (f % 8) < 2 else p["emerald"])
+
+        # Breathing contact shadow beneath floating 3D observatory island
         draw_contact_shadow(
-            fr, 956, 434, sh_rx, sh_ry,
+            fr, 956, 444, int(124 - dy * 2.5), int(18 - dy * 0.4),
             hex_rgb("#05070d") if mode == "dark" else hex_rgb("#c7b596"),
-            peak_alpha=0.45 if mode == "dark" else 0.32,
-            step=3,
+            peak_alpha=0.45 if mode == "dark" else 0.32, step=3,
         )
-        # Paste the levitating 3D isometric observatory island cleanly at iy0 + dy
         fr.paste(island_rgba, (ix0, iy0 + dy), island_rgba)
         px = fr.load()
 
         if mode == "dark":
-            # 1. Hanging brass lantern warm flicker (shifts with island dy!)
-            add_radial_glow(fr, 954, 136 + dy, int(62 + pulse * 9), p["lantern_glow"], int(76 + pulse * 24), pixel_step=3)
-            # 2. Glowing open spellbook + rising cyan/gold runes
-            add_radial_glow(fr, 994, 232 + dy, int(42 + pulse * 7), p["glow_rune"], int(62 + pulse * 20), pixel_step=3)
+            add_radial_glow(fr, 954, 144 + dy, int(62 + pulse * 9), p["lantern_glow"], int(76 + pulse * 24), pixel_step=3)
+            add_radial_glow(fr, 994, 240 + dy, int(42 + pulse * 7), p["glow_rune"], int(62 + pulse * 20), pixel_step=3)
             for ri in range(4):
                 prog = (f + ri * 5) % n_frames
-                ry = 228 + dy - prog * 3
+                ry = 236 + dy - prog * 3
                 rx = 974 + ri * 12 + int(math.sin((f + ri * 3) * 0.7) * 4)
                 rect(px, w, h, rx, ry, 3, 3, p["glow_rune"] if ri % 2 == 0 else p["gold_hi"])
-            # 3. Twin floor candles on right stone edge
-            add_radial_glow(fr, 1088, 250 + dy, int(34 + pulse * 5), p["lantern_glow"], int(64 + pulse * 20), pixel_step=3)
-            # 4. Steaming ceramic mug beside ginger cat
+            add_radial_glow(fr, 1088, 258 + dy, int(34 + pulse * 5), p["lantern_glow"], int(64 + pulse * 20), pixel_step=3)
             for si in range(3):
                 prog = (f + si * 7) % n_frames
-                sy = 294 + dy - prog * 2
+                sy = 302 + dy - prog * 2
                 sx = 978 + si * 4 + int(math.sin((f + si * 4) * 0.6) * 3)
-                if sy > 250:
+                if sy > 258:
                     rect(px, w, h, sx, sy, 3, 3, p["page"])
-            # 5. Cute ginger pixel cat happy purr-sparkle
             if 8 <= f <= 15:
                 k = f - 8
-                draw_pixel_sparkle(px, w, h, 956, 278 + dy - k * 2, 1 if k in (2, 3, 4) else 0, p["gold_hi"], p["gold"], u=2)
-            # 6. Multi-depth twinkling stars & diagonal shooting star in starry void
+                draw_pixel_sparkle(px, w, h, 956, 286 + dy - k * 2, 1 if k in (2, 3, 4) else 0, p["gold_hi"], p["gold"], u=2)
             for sx, sy, ph in ((690, 62, 0), (742, 114, 3), (1142, 74, 6), (674, 326, 9), (1148, 342, 12)):
                 if (f // 2 + ph) % 4 == 0:
                     draw_pixel_sparkle(px, w, h, sx, sy, 1, p["gold_hi"], p["star"], u=2)
@@ -689,47 +726,36 @@ def render_hero(mode: str) -> None:
                 rect(px, w, h, sx - 4, sy - 2, 3, 2, p["star"])
                 rect(px, w, h, sx - 8, sy - 3, 3, 2, p["glow_rune"])
         else:
-            # 1. Warm morning sunbeam pulse across arched window & brass armillary sphere
-            add_radial_glow(fr, 938, 198 + dy, int(68 + pulse * 10), p["lantern_glow"], int(44 + pulse * 16), pixel_step=3)
-            # 2. Desk lamp soft golden glow
-            add_radial_glow(fr, 990, 226 + dy, int(36 + pulse * 6), p["lantern_glow"], int(48 + pulse * 16), pixel_step=3)
-            # 3. Brass armillary glint
+            add_radial_glow(fr, 938, 206 + dy, int(68 + pulse * 10), p["lantern_glow"], int(44 + pulse * 16), pixel_step=3)
+            add_radial_glow(fr, 990, 234 + dy, int(36 + pulse * 6), p["lantern_glow"], int(48 + pulse * 16), pixel_step=3)
             if f % 5 < 2:
-                draw_pixel_sparkle(px, w, h, 936, 186 + dy, 1, p["star"], p["gold_hi"], u=2)
-            # 4. Steaming mug & cute ginger pixel cat sparkle on stone parapet
+                draw_pixel_sparkle(px, w, h, 936, 194 + dy, 1, p["star"], p["gold_hi"], u=2)
             for si in range(3):
                 prog = (f + si * 7) % n_frames
-                sy = 276 + dy - prog * 2
+                sy = 284 + dy - prog * 2
                 sx = 860 + si * 4 + int(math.sin((f + si * 4) * 0.6) * 3)
-                if sy > 236:
+                if sy > 244:
                     rect(px, w, h, sx, sy, 3, 3, p["text_mut"])
             if 8 <= f <= 15:
                 k = f - 8
-                draw_pixel_sparkle(px, w, h, 888, 266 + dy - k * 2, 1 if k in (2, 3, 4) else 0, p["star"], p["brass"], u=2)
-            # 5. Sunlit floating dust motes drifting across observatory
-            for mx, my, ph in ((740, 128, 0), (1126, 152, 5), (712, 324, 10), (1120, 316, 15)):
-                a2 = ((f + ph) / n_frames) * math.tau
-                rect(px, w, h, int(mx + math.cos(a2) * 8), int(my + math.sin(a2) * 5), 3, 3, p["gold_hi"])
+                draw_pixel_sparkle(px, w, h, 888, 274 + dy - k * 2, 1 if k in (2, 3, 4) else 0, p["star"], p["brass"], u=2)
 
-        # Drifting warm golden fireflies around the 3D observatory
-        for fx0, fy0, ph in ((754, 188, 0), (1122, 196, 5), (840, 74, 10), (1052, 362, 15)):
+        for fx0, fy0, ph in ((754, 196, 0), (1122, 204, 5), (840, 82, 10), (1052, 370, 15)):
             a2 = ((f + ph) / n_frames) * math.tau
             fx = int(fx0 + math.sin(a2) * 10)
             fy = int(fy0 + math.cos(a2 * 2) * 5)
             if (f + ph) % 5 != 0:
                 rect(px, w, h, fx, fy, 3, 3, p["gold_hi"] if mode == "dark" else p["brass"])
 
-        draw_double_bezel_border(fr, p, u=3, mid_clasp=True)
+        draw_rpg_border(fr, p, u=3, mid_clasp=True, material="gold")
         frames.append(fr)
 
     save_quantized_apng(frames, OUT_DIR / f"hero-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 2. SUTAN · GUILD ARCHITECT MACHINED DOUBLE-BEZEL JRPG DIALOG BOX (1200x198)
-# ---------------------------------------------------------------------------
+# 2. SUTAN · GUILD ARCHITECT ROYAL-VELVET MMORPG NPC DIALOG BOX (1200x200)
 def render_dialog(mode: str) -> None:
-    w, h = 1200, 198
+    w, h = 1200, 200
     p = palettes(mode)
 
     port_src = Image.open(ART_FILES[f"portrait_{mode}"]).convert("RGB")
@@ -738,34 +764,32 @@ def render_dialog(mode: str) -> None:
     slides = [
         ("Welcome, traveler. I'm Sutan Arlie Johan,", "a Backend & Full-Stack Builder from Depok."),
         ("Web Developer Intern at PT Kamiko Cipta", "Solusi, building Laravel & TypeScript apps."),
-        ("Explore Selected Quests below for live work,", "or summon me via Email & LinkedIn anytime."),
+        ("Check the Quest Board below for live work,", "or summon me via Email & LinkedIn anytime."),
     ]
 
-    base = Image.new("RGB", (w, h), p["bg"])
+    base = Image.new("RGB", (w, h), p["velvet"])
     bpx = base.load()
     for y in range(h):
         t = y / max(1, h - 1)
-        row_c = blend(p["bg_hi"], p["bg_deep"], t)
+        row_c = blend(p["velvet_hi"], p["bg_deep"], t)
         for x in range(w):
             bpx[x, y] = row_c
-    draw_double_bezel_border(base, p, u=3, mid_clasp=False)
+    draw_rpg_border(base, p, u=3, mid_clasp=False, material="iron")
 
-    # Iconic nameplate "SUTAN · GUILD ARCHITECT"
     np_txt = "SUTAN · GUILD ARCHITECT"
-    np_w = measure_3x5(np_txt, scale=3) + 40
+    np_w = measure_3x5(np_txt, scale=3) + 42
     rect(bpx, w, h, 38, 0, np_w, 32, p["frame_out"])
     rect(bpx, w, h, 41, 3, np_w - 6, 26, p["brass"])
     rect(bpx, w, h, 44, 6, np_w - 12, 20, p["bg_deep"])
     rect(bpx, w, h, 41, 3, 6, 6, p["brass_hi"])
     rect(bpx, w, h, 38 + np_w - 9, 3, 6, 6, p["brass_hi"])
-    draw_3x5(bpx, w, h, 58, 9, np_txt, p["gold_hi"] if mode == "dark" else p["gold"], scale=3)
+    draw_3x5(bpx, w, h, 59, 9, np_txt, p["gold_hi"] if mode == "dark" else p["gold"], scale=3)
 
-    # Double-bezel portrait housing
-    rect(bpx, w, h, 35, 41, 144, 144, p["frame_out"])
-    rect(bpx, w, h, 38, 44, 138, 138, p["brass"])
-    rect(bpx, w, h, 38, 44, 9, 9, p["brass_hi"])
-    rect(bpx, w, h, 167, 44, 9, 9, p["brass_hi"])
-    base.paste(port_img, (41, 47))
+    rect(bpx, w, h, 35, 42, 144, 144, p["frame_out"])
+    rect(bpx, w, h, 38, 45, 138, 138, p["brass"])
+    rect(bpx, w, h, 38, 45, 9, 9, p["brass_hi"])
+    rect(bpx, w, h, 167, 45, 9, 9, p["brass_hi"])
+    base.paste(port_img, (41, 48))
 
     frames: list[Image.Image] = []
     durations: list[int] = []
@@ -778,26 +802,26 @@ def render_dialog(mode: str) -> None:
             fr = base.copy()
             px = fr.load()
             if shown < total and ti % 2 == 0:
-                rect(px, w, h, 38, 44, 138, 3, p["gold_hi"])
-                rect(px, w, h, 38, 179, 138, 3, p["gold_hi"])
+                rect(px, w, h, 38, 45, 138, 3, p["gold_hi"])
+                rect(px, w, h, 38, 180, 138, 3, p["gold_hi"])
             if mode == "dark" and ti % 3 == 0:
-                draw_pixel_sparkle(px, w, h, 58, 60, 1, p["gold_hi"], p["star"], u=2)
+                draw_pixel_sparkle(px, w, h, 58, 61, 1, p["gold_hi"], p["star"], u=2)
 
             s1 = line1[:min(shown, len(line1))]
             s2 = line2[:max(0, shown - len(line1))]
-            w1 = draw_5x7(px, w, h, 204, 62, s1, p["text"], p["text_sh"], scale=4)
+            w1 = draw_5x7(px, w, h, 204, 63, s1, p["text"], p["text_sh"], scale=4)
             if s2:
-                w2 = draw_5x7(px, w, h, 204, 108, s2, p["text"], p["text_sh"], scale=4)
+                w2 = draw_5x7(px, w, h, 204, 109, s2, p["text"], p["text_sh"], scale=4)
                 if shown < total:
-                    rect(px, w, h, 204 + w2 + 8, 108, 10, 28, p["gold_hi"] if mode == "dark" else p["gold"])
+                    rect(px, w, h, 204 + w2 + 8, 109, 10, 28, p["gold_hi"] if mode == "dark" else p["gold"])
             elif shown < total:
-                rect(px, w, h, 204 + w1 + 8, 62, 10, 28, p["gold_hi"] if mode == "dark" else p["gold"])
+                rect(px, w, h, 204 + w1 + 8, 63, 10, 28, p["gold_hi"] if mode == "dark" else p["gold"])
 
             for pip in range(3):
                 pxc = 1024 + pip * 24
-                rect(px, w, h, pxc, 160, 12, 12, p["gold"] if pip == s_idx else p["frame_lo"])
+                rect(px, w, h, pxc, 162, 12, 12, p["gold"] if pip == s_idx else p["frame_lo"])
                 if pip == s_idx:
-                    rect(px, w, h, pxc + 3, 163, 6, 6, p["gold_hi"])
+                    rect(px, w, h, pxc + 3, 165, 6, 6, p["gold_hi"])
 
             frames.append(fr)
             durations.append(75)
@@ -806,20 +830,20 @@ def render_dialog(mode: str) -> None:
             fr = base.copy()
             px = fr.load()
             if hi_i in (2, 3, 4):
-                draw_pixel_sparkle(px, w, h, 156, 138, 1 if hi_i == 3 else 0, p["gold_hi"], p["gold"], u=2)
+                draw_pixel_sparkle(px, w, h, 156, 139, 1 if hi_i == 3 else 0, p["gold_hi"], p["gold"], u=2)
             if mode == "dark" and hi_i % 2 == 0:
-                draw_pixel_sparkle(px, w, h, 152, 62, 1, p["gold_hi"], p["star"], u=2)
+                draw_pixel_sparkle(px, w, h, 152, 63, 1, p["gold_hi"], p["star"], u=2)
 
-            draw_5x7(px, w, h, 204, 62, line1, p["text"], p["text_sh"], scale=4)
-            draw_5x7(px, w, h, 204, 108, line2, p["text"], p["text_sh"], scale=4)
+            draw_5x7(px, w, h, 204, 63, line1, p["text"], p["text_sh"], scale=4)
+            draw_5x7(px, w, h, 204, 109, line2, p["text"], p["text_sh"], scale=4)
 
             for pip in range(3):
                 pxc = 1024 + pip * 24
-                rect(px, w, h, pxc, 160, 12, 12, p["gold"] if pip == s_idx else p["frame_lo"])
+                rect(px, w, h, pxc, 162, 12, 12, p["gold"] if pip == s_idx else p["frame_lo"])
                 if pip == s_idx:
-                    rect(px, w, h, pxc + 3, 163, 6, 6, p["gold_hi"])
+                    rect(px, w, h, pxc + 3, 165, 6, 6, p["gold_hi"])
 
-            cy = 154 + (hi_i % 2) * 4
+            cy = 156 + (hi_i % 2) * 4
             tri = ["#######", ".#####.", "..###..", "...#..."]
             draw_sprite(px, w, h, 1118, cy + 3, tri, {"#": p["text_sh"]}, cell=3)
             draw_sprite(px, w, h, 1118, cy, tri, {"#": p["gold_hi"] if (hi_i % 2 == 0) else p["gold"]}, cell=3)
@@ -830,26 +854,19 @@ def render_dialog(mode: str) -> None:
     save_quantized_apng(frames, OUT_DIR / f"dialog-{mode}.png", durations=durations, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 3. CRAFT ARCHITECTURE: 3 LEVITATING 3D ISOMETRIC HD-2D ISLANDS (1200x480)
-#    ZERO cheap "01 ·" meta-label; independent phase-offset levitation + breathing shadows!
-# ---------------------------------------------------------------------------
+# 3. CRAFT ARCHITECTURE: SKY-ARCHIPELAGO WORLD MAP & 3 LEVITATING ISLANDS (1200x500)
 def render_architecture(mode: str) -> None:
-    w, h = 1200, 480
+    w, h = 1200, 500
     p = palettes(mode)
-    font_title = load_font(("georgiab.ttf", "georgia.ttf"), 28)
     font_sub = load_font(("segoeui.ttf", "arial.ttf"), 15)
-    font_node = load_font(("georgiab.ttf", "georgia.ttf"), 20)
     font_mono = load_font(("consola.ttf", "cour.ttf"), 12.5)
 
-    # Load & extract our 3 matching 3D isometric floating voxel-pixel islands
     islands = [
         extract_floating_island_rgba(ART_FILES["island_data"], (130, 130, 894, 894), (214, 214), pixel_grid=2),
         extract_floating_island_rgba(ART_FILES["island_api"], (130, 116, 894, 880), (214, 214), pixel_grid=2),
         extract_floating_island_rgba(ART_FILES["island_ui"], (130, 120, 894, 884), (214, 214), pixel_grid=2),
     ]
 
-    # Build clean base frame
     base = Image.new("RGB", (w, h), p["bg"])
     bpx = base.load()
     for y in range(h):
@@ -857,74 +874,91 @@ def render_architecture(mode: str) -> None:
         for x in range(w):
             bpx[x, y] = rc
 
-    # Recessed twilight observatory diorama bay (y=164..394) so glowing 3D islands pop identically in BOTH modes!
-    bay_x0, bay_y0, bay_w, bay_h = 38, 166, 1124, 226
-    stage_bg = hex_rgb("#121622")
-    stage_hi = hex_rgb("#1a2033")
+    # Sky-Archipelago recessed world-map stage (y=166..398)
+    bay_x0, bay_y0, bay_w, bay_h = 38, 166, 1124, 232
+    stage_bg = hex_rgb("#111624")
+    stage_hi = hex_rgb("#1a2236")
     rect(bpx, w, h, bay_x0 - 3, bay_y0 - 3, bay_w + 6, bay_h + 6, p["frame_out"])
-    rect(bpx, w, h, bay_x0, bay_y0, bay_w, bay_h, p["brass"] if mode == "dark" else p["frame_mid"])
+    rect(bpx, w, h, bay_x0, bay_y0, bay_w, bay_h, p["brass"])
     for yy in range(bay_y0 + 3, bay_y0 + bay_h - 3):
         t = (yy - bay_y0) / max(1, bay_h)
         sc = blend(stage_hi, stage_bg, abs(t - 0.45) * 1.4)
         for xx in range(bay_x0 + 3, bay_x0 + bay_w - 3):
             bpx[xx, yy] = sc
-    # Subtle astral blueprint dot-grid & celestial rings inside diorama bay
-    grid_c = hex_rgb("#2c3552")
-    for yy in range(bay_y0 + 18, bay_y0 + bay_h - 14, 24):
+
+    # Cartographic compass rose & subtle star-chart rings inside world map
+    grid_c = hex_rgb("#2b3654")
+    for yy in range(bay_y0 + 20, bay_y0 + bay_h - 14, 24):
         for xx in range(bay_x0 + 20, bay_x0 + bay_w - 16, 24):
             rect(bpx, w, h, xx, yy, 2, 2, grid_c)
-    for rad in (148, 260):
+    for rad in (148, 270):
         for deg in range(0, 360, 4):
             r = math.radians(deg)
             gx = int(600 + math.cos(r) * rad)
-            gy = int(280 + math.sin(r) * rad * 0.34)
+            gy = int(282 + math.sin(r) * rad * 0.34)
             if bay_x0 + 6 < gx < bay_x0 + bay_w - 6 and bay_y0 + 6 < gy < bay_y0 + bay_h - 6:
                 rect(bpx, w, h, gx, gy, 2, 2, grid_c)
+    # Miniature cartographic compass rose at top-right of map bay (x=1122, y=200)
+    ccx, ccy = 1122, 200
+    for d in range(-18, 19, 2):
+        rect(bpx, w, h, ccx + d, ccy, 2, 2, hex_rgb("#5a6c94"))
+        rect(bpx, w, h, ccx, ccy + d, 2, 2, hex_rgb("#5a6c94"))
+    rect(bpx, w, h, ccx - 3, ccy - 3, 6, 6, hex_rgb("#dfa846"))
+    draw_3x5(bpx, w, h, ccx - 2, ccy - 28, "N", hex_rgb("#f0b954"), scale=1)
 
-    # Clean editorial micro-HUD eyebrow (ZERO "01 ·" meta-label!)
-    draw_3x5(bpx, w, h, 42, 34, "CRAFT ARCHITECTURE", p["gold"], p["text_sh"], scale=3)
-    rmeta = "ISOMETRIC PIPELINE · DATA · API · UI"
-    draw_3x5(bpx, w, h, 1158 - measure_3x5(rmeta, scale=2), 38, rmeta, p["text_mut"], scale=2)
-    rect(bpx, w, h, 42, 56, 1116, 2, p["divider"])
-    rect(bpx, w, h, 42, 55, 138, 3, p["brass"])
-    rect(bpx, w, h, 180, 55, 8, 3, p["brass_hi"])
+    # Pixel-art display chapter header
+    draw_3x5(bpx, w, h, 42, 32, "REALM ARCHITECTURE · WORLD MAP", p["gold"], p["text_sh"], scale=3)
+    rmeta = "SKY ARCHIPELAGO · DATA · API · UI"
+    draw_3x5(bpx, w, h, 1158 - measure_3x5(rmeta, scale=2), 36, rmeta, p["text_mut"], scale=2)
+    rect(bpx, w, h, 42, 54, 1116, 2, p["divider"])
+    rect(bpx, w, h, 42, 53, 210, 3, p["brass"])
+    rect(bpx, w, h, 252, 53, 8, 3, p["brass_hi"])
+
+    # Crisp beveled pixel-art title
+    draw_5x7(bpx, w, h, 42, 68, "From schema to deployed realm.", p["text"], p["text_sh"], scale=4, bevel=p["gold_hi"] if mode == "dark" else None)
 
     draw_b = ImageDraw.Draw(base)
-    draw_b.text((42, 70), "From database schema to deployed product.", fill=p["text"], font=font_title)
-    draw_b.text((42, 108), "Web Developer Intern at PT Kamiko Cipta Solusi and final-year IT student in Depok, Indonesia.", fill=p["text_sub"], font=font_sub)
-    draw_b.text((42, 130), "Turning manual processes and scattered operational data into dependable APIs, workflows, and clear web interfaces.", fill=p["text_sub"], font=font_sub)
+    draw_b.text((42, 110), "Web Developer Intern at PT Kamiko Cipta Solusi and final-year IT student in Depok, Indonesia.", fill=p["text_sub"], font=font_sub)
+    draw_b.text((42, 132), "Turning manual processes and scattered operational data into dependable APIs, workflows, and clear web interfaces.", fill=p["text_sub"], font=font_sub)
 
+    # Carved RPG Map Scroll Nameplates beneath each floating island (y=408..476)
     centers = (224, 600, 976)
     for lx, title, sub in (
-        (centers[0], "Data & Domain", "PostgreSQL · MySQL · Supabase"),
-        (centers[1], "API & Automation", "Laravel · PHP · REST API · Workflows"),
-        (centers[2], "Product Interface", "TypeScript · Next.js · Tailwind CSS"),
+        (centers[0], "DATA & DOMAIN", "PostgreSQL · MySQL · Supabase"),
+        (centers[1], "API & AUTOMATION", "Laravel · PHP · REST API · Workflows"),
+        (centers[2], "PRODUCT INTERFACE", "TypeScript · Next.js · Tailwind CSS"),
     ):
-        draw_b.text((lx, 404), title, fill=p["text"], font=font_node, anchor="mt")
-        draw_b.text((lx, 434), sub, fill=p["text_mut"], font=font_mono, anchor="mt")
+        bw = 264
+        bx = lx - bw // 2
+        rect(bpx, w, h, bx, 408, bw, 32, p["frame_out"])
+        rect(bpx, w, h, bx + 2, 410, bw - 4, 28, p["brass"])
+        rect(bpx, w, h, bx + 4, 412, bw - 8, 24, p["bg_deep"])
+        tw = measure_3x5(title, scale=2)
+        draw_3x5(bpx, w, h, lx - tw // 2, 419, title, p["gold_hi"] if mode == "dark" else p["gold"], scale=2)
+        draw_b.text((lx, 450), sub, fill=p["text_mut"], font=font_mono, anchor="mt")
 
-    draw_double_bezel_border(base, p, u=3, mid_clasp=True)
+    draw_rpg_border(base, p, u=3, mid_clasp=True, material="iron")
 
     frames: list[Image.Image] = []
     n_frames = 20
-    gold_hi = hex_rgb("#fff2c2")
-    gold_mid = hex_rgb("#f0b954")
-    brass_lo = hex_rgb("#875c1d")
-    ember = hex_rgb("#e57a52")
-    rune = hex_rgb("#65e0cc")
+    gold_hi, gold_mid, brass_lo = hex_rgb("#fff2c2"), hex_rgb("#f0b954"), hex_rgb("#875c1d")
+    ember, rune = hex_rgb("#e57a52"), hex_rgb("#65e0cc")
+    cloud_hi, cloud_lo = hex_rgb("#222d47"), hex_rgb("#182036")
 
     for f in range(n_frames):
         ang = (f / n_frames) * math.tau
         fr = base.copy()
         px = fr.load()
 
-        # Flowing golden 3D mana conduits connecting Data -> API -> UI
+        # Subtle drifting clouds inside sky-archipelago map
+        draw_pixel_cloud(px, w, h, 386 + int(math.sin(ang) * 12), 196, 2, cloud_hi, cloud_lo)
+        draw_pixel_cloud(px, w, h, 756 - int(math.sin(ang) * 12), 344, 2, cloud_hi, cloud_lo)
+
         for x_start in (338, 714):
-            y_beam = 278
+            y_beam = 280
             rect(px, w, h, x_start, y_beam, 148, 3, hex_rgb("#26304a"))
             for dx in range(6, 142, 14):
                 rect(px, w, h, x_start + dx, y_beam, 8, 3, brass_lo)
-            # Twin animated glowing mana comets traveling left-to-right
             for wave_off in (0, 74):
                 ox = x_start + ((f * 7 + wave_off) % 142)
                 for trail, col in ((0, gold_hi), (-6, gold_mid), (-12, ember), (-18, brass_lo)):
@@ -932,128 +966,104 @@ def render_architecture(mode: str) -> None:
                     if x_start <= tx < x_start + 144:
                         sz = 7 if trail == 0 else (5 if trail == -6 else 3)
                         rect(px, w, h, tx, y_beam + 1 - sz // 2, sz, sz, col)
-            # Arrowhead entering next island
             ax = x_start + 142
             rect(px, w, h, ax, y_beam - 2, 4, 7, gold_mid)
             rect(px, w, h, ax + 4, y_beam, 4, 3, gold_hi)
 
-        # Render each of the 3 3D isometric floating islands with phase-shifted levitation + breathing contact shadow!
         for idx, (cx, isl) in enumerate(zip(centers, islands)):
             phase = ang + idx * 2.1
             dy = int(round(math.sin(phase) * 5))
             pulse = math.sin(phase)
 
-            # Inverse-phase breathing contact shadow on diorama bay floor
-            sh_rx = int(76 - dy * 2.4)
-            sh_ry = int(12 - dy * 0.4)
-            draw_contact_shadow(fr, cx, 372, sh_rx, sh_ry, hex_rgb("#04060c"), peak_alpha=0.72, step=3)
-
-            # Soft ambient under-glow & paste floating 3D island
-            gcol = rune if idx == 0 else (gold_mid if idx == 1 else rune)
-            add_radial_glow(fr, cx, 274 + dy, 96, gcol, int(30 + pulse * 10), pixel_step=4)
-            fr.paste(isl, (cx - isl.width // 2, 174 + dy), isl)
+            draw_contact_shadow(fr, cx, 376, int(76 - dy * 2.4), int(12 - dy * 0.4), hex_rgb("#04060c"), peak_alpha=0.72, step=3)
+            gcol = rune if idx in (0, 2) else gold_mid
+            add_radial_glow(fr, cx, 276 + dy, 96, gcol, int(30 + pulse * 10), pixel_step=4)
+            fr.paste(isl, (cx - isl.width // 2, 176 + dy), isl)
             px = fr.load()
 
-            # Localized animated accents moving WITH each floating island
             if idx == 0:
-                # Rising cyan-gold data sparks above open grimoire & crystals
-                add_radial_glow(fr, cx, 250 + dy, 46, gold_mid, int(42 + pulse * 14), pixel_step=3)
+                add_radial_glow(fr, cx, 252 + dy, 46, gold_mid, int(42 + pulse * 14), pixel_step=3)
                 for si in range(3):
                     prog = (f + si * 7) % n_frames
-                    rect(px, w, h, cx - 54 + si * 54, 266 + dy - prog * 3, 3, 3, rune if si != 1 else gold_hi)
+                    rect(px, w, h, cx - 54 + si * 54, 268 + dy - prog * 3, 3, 3, rune if si != 1 else gold_hi)
             elif idx == 1:
-                # Pulsing central golden API energy conduit ring + tiny rising steam puffs
-                add_radial_glow(fr, cx, 224 + dy, int(54 + pulse * 8), gold_mid, int(68 + pulse * 22), pixel_step=3)
+                add_radial_glow(fr, cx, 226 + dy, int(54 + pulse * 8), gold_mid, int(68 + pulse * 22), pixel_step=3)
                 if f % 4 < 2:
-                    draw_pixel_sparkle(px, w, h, cx, 220 + dy, 1, gold_hi, ember, u=2)
+                    draw_pixel_sparkle(px, w, h, cx, 222 + dy, 1, gold_hi, ember, u=2)
                 for sx_off in (-58, 58):
                     prog = (f + (0 if sx_off < 0 else 10)) % n_frames
-                    rect(px, w, h, cx + sx_off, 248 + dy - prog * 2, 3, 3, hex_rgb("#b0bedb"))
+                    rect(px, w, h, cx + sx_off, 250 + dy - prog * 2, 3, 3, hex_rgb("#b0bedb"))
             else:
-                # Radiant UI crystal lantern core + rising golden sparkles
-                add_radial_glow(fr, cx, 268 + dy, int(52 + pulse * 8), rune, int(64 + pulse * 20), pixel_step=3)
+                add_radial_glow(fr, cx, 270 + dy, int(52 + pulse * 8), rune, int(64 + pulse * 20), pixel_step=3)
                 for si in range(3):
                     prog = (f + si * 6) % n_frames
-                    rect(px, w, h, cx - 44 + si * 44, 268 + dy - prog * 3, 3, 3, gold_hi if si == 1 else rune)
+                    rect(px, w, h, cx - 44 + si * 44, 270 + dy - prog * 3, 3, 3, gold_hi if si == 1 else rune)
 
         frames.append(fr)
 
     save_quantized_apng(frames, OUT_DIR / f"architecture-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 4. HD-2D 3D ISOMETRIC FLOATING MAU'S KITCHEN DIORAMA (1200x416)
-# ---------------------------------------------------------------------------
+# 4. CARVED-TIMBER TAVERN BOUNTY: MAU'S KITCHEN (1200x420)
 def render_maus_kitchen(mode: str) -> None:
-    w, h = 1200, 416
+    w, h = 1200, 420
     p = palettes(mode)
-    font_title = load_font(("georgiab.ttf", "georgia.ttf"), 50)
     font_body = load_font(("segoeui.ttf", "arial.ttf"), 17)
     font_domain = load_font(("consolab.ttf", "consola.ttf"), 14)
 
-    # Extract 3D floating tavern-kitchen island cleanly (1344x756 -> crop 606..1316, 48..728 -> 336x322)
     kitchen_rgba = extract_floating_island_rgba(
         ART_FILES["maus"], (606, 48, 1316, 728), (336, 322), pixel_grid=2, lo_dist=13.0, hi_dist=32.0,
     )
     kx0, ky0 = 780, 22
 
-    base = Image.new("RGB", (w, h), hex_rgb("#111520") if mode == "dark" else p["bg"])
+    # Warm dark-timber tavern wood backdrop (distinct from flat navy boxes!)
+    base = Image.new("RGB", (w, h), p["wood_bg"])
     bpx = base.load()
-    if mode == "dark":
-        for y in range(h):
-            rc = blend(hex_rgb("#151a28"), hex_rgb("#0e121c"), y / max(1, h - 1))
-            for x in range(w):
-                bpx[x, y] = rc
-        add_radial_glow(base, 948, 194, 200, p["lantern_glow"], 34, pixel_step=4)
-    else:
-        for y in range(h):
-            rc = blend(p["bg_hi"], p["bg_deep"], y / max(1, h - 1))
-            for x in range(w):
-                bpx[x, y] = rc
-        # Recessed Double-Bezel twilight hearth diorama window on the right half for crisp Light-mode harmony
-        wx0, wy0, ww, wh = 706, 16, 466, 384
-        rect(bpx, w, h, wx0 - 3, wy0 - 3, ww + 6, wh + 6, p["frame_out"])
-        rect(bpx, w, h, wx0, wy0, ww, wh, p["brass"])
-        rect(bpx, w, h, wx0 + 3, wy0 + 3, ww - 6, wh - 6, hex_rgb("#121622"))
-        add_radial_glow(base, 948, 194, 190, hex_rgb("#ffcb6b"), 34, pixel_step=4)
+    for y in range(h):
+        rc = blend(p["wood_hi"], p["wood_deep"], y / max(1, h - 1))
+        for x in range(w):
+            bpx[x, y] = rc
 
-    # Left Quest Plaque copy & crisp wide typography
-    bw = measure_3x5("LIVE REALM", scale=3) + 42
+    # Recessed obsidian hearth showcase stage on right half (works identically in Dark & Light!)
+    wx0, wy0, ww, wh = 706, 18, 466, 384
+    rect(bpx, w, h, wx0 - 3, wy0 - 3, ww + 6, wh + 6, p["frame_out"])
+    rect(bpx, w, h, wx0, wy0, ww, wh, p["brass"])
+    rect(bpx, w, h, wx0 + 3, wy0 + 3, ww - 6, wh - 6, hex_rgb("#111520"))
+    add_radial_glow(base, 948, 196, 195, hex_rgb("#ffcb6b"), 34, pixel_step=4)
+
+    # Top-left Live Server badge + domain
+    bw = measure_3x5("LIVE SERVER", scale=3) + 42
     rect(bpx, w, h, 44, 38, bw, 33, p["emerald"])
     rect(bpx, w, h, 47, 41, bw - 6, 27, p["emerald_bg"])
-    draw_3x5(bpx, w, h, 78, 47, "LIVE REALM", p["emerald"], scale=3)
+    draw_3x5(bpx, w, h, 78, 47, "LIVE SERVER", p["emerald"], scale=3)
+
+    # Beveled Pixel Display Title "Mau's Kitchen"
+    draw_5x7(bpx, w, h, 44, 98, "Mau's Kitchen", p["text"], p["text_sh"], scale=7, bevel=p["gold_hi"] if mode == "dark" else None)
 
     draw_b = ImageDraw.Draw(base)
     draw_b.text((44 + bw + 18, 46), "maukitchen.my.id", fill=p["text_mut"], font=font_domain)
-    if mode == "dark":
-        draw_b.text((46, 94), "Mau's Kitchen", fill=p["text_sh"], font=font_title)
-    draw_b.text((44, 92), "Mau's Kitchen", fill=p["text"], font=font_title)
-    draw_b.text((44, 174), "Customer menu discovery, structured ordering, and daily", fill=p["text_sub"], font=font_body)
-    draw_b.text((44, 200), "kitchen admin operations running live in production.", fill=p["text_sub"], font=font_body)
+    draw_b.text((44, 178), "Customer menu discovery, structured ordering, and daily", fill=p["text_sub"], font=font_body)
+    draw_b.text((44, 204), "kitchen admin operations running live in production.", fill=p["text_sub"], font=font_body)
 
-    # Subtle bottom metadata tags on left
     tx = 44
     for tag in ("TYPESCRIPT", "OPERATIONS UI", "ORDER FLOW"):
         tw = measure_3x5(tag, scale=3) + 22
-        rect(bpx, w, h, tx, 266, tw, 33, p["tag_bd"])
-        rect(bpx, w, h, tx + 3, 269, tw - 6, 27, p["tag_bg"])
-        rect(bpx, w, h, tx + 3, 269, tw - 6, 2, p["inner_hi"])
-        draw_3x5(bpx, w, h, tx + 11, 275, tag, p["text"], scale=3)
+        rect(bpx, w, h, tx, 266, tw, 33, p["frame_out"])
+        rect(bpx, w, h, tx + 2, 268, tw - 4, 29, p["brass_lo"])
+        rect(bpx, w, h, tx + 4, 270, tw - 8, 25, p["tag_bg"])
+        draw_3x5(bpx, w, h, tx + 11, 276, tag, p["text"], scale=3)
         tx += tw + 12
 
-    # Subtle engraved divider & live operations caption on left bottom
-    rect(bpx, w, h, 44, 332, 580, 2, p["divider"])
-    draw_3x5(bpx, w, h, 44, 352, "LIVE ORDER PIPELINE · MENU TO KITCHEN TO SERVED", p["text_mut"], scale=2)
+    rect(bpx, w, h, 44, 334, 622, 2, p["divider"])
+    draw_3x5(bpx, w, h, 44, 354, "FEATURED GUILD BOUNTY · MENU TO KITCHEN TO SERVED", p["gold"], scale=2)
 
-    draw_double_bezel_border(base, p, u=3, mid_clasp=True)
+    draw_rpg_border(base, p, u=3, mid_clasp=True, material="wood")
 
     frames: list[Image.Image] = []
     n_frames = 20
-    gold_hi = hex_rgb("#fff2c2")
-    gold_mid = hex_rgb("#f0b954")
-    ember = hex_rgb("#e57a52")
-    emerald = hex_rgb("#68c992")
-    steam_c = hex_rgb("#f2e8ce")
+    gold_hi, gold_mid, ember, emerald, steam_c = (
+        hex_rgb("#fff2c2"), hex_rgb("#f0b954"), hex_rgb("#e57a52"), hex_rgb("#68c992"), hex_rgb("#f2e8ce"),
+    )
 
     for f in range(n_frames):
         ang = (f / n_frames) * math.tau
@@ -1061,29 +1071,21 @@ def render_maus_kitchen(mode: str) -> None:
         dy = int(round(math.sin(ang) * 4))
 
         fr = base.copy()
-        # Breathing elliptical shadow beneath the floating 3D kitchen island
-        draw_contact_shadow(
-            fr, 949, 344, int(124 - dy * 3), int(14 - dy * 0.4),
-            hex_rgb("#05070e"), peak_alpha=0.72, step=3,
-        )
+        draw_contact_shadow(fr, 949, 344, int(124 - dy * 3), int(14 - dy * 0.4), hex_rgb("#05070e"), peak_alpha=0.72, step=3)
         fr.paste(kitchen_rgba, (kx0, ky0 + dy), kitchen_rgba)
         px = fr.load()
 
-        # Pulsing emerald live indicator dot
         rect(px, w, h, 56, 50, 9, 9, p["gold_hi"] if (f % 8) < 2 else p["emerald"])
 
-        # 1. Brick hearth oven lively fire glow & rising ember sparks (scaled cleanly to 336x322)
         add_radial_glow(fr, kx0 + 111, ky0 + 136 + dy, int(48 + pulse * 8), hex_rgb("#ffcb6b"), int(74 + pulse * 24), pixel_step=3)
         for ei in range(3):
             ey = ky0 + 142 + dy - ((f * 3 + ei * 12) % 32)
             ex = kx0 + 104 + ei * 7 + int(math.sin((f + ei * 3) * 0.7) * 3)
             rect(px, w, h, ex, ey, 3, 3, gold_hi if ei % 2 == 0 else ember)
 
-        # 2. Three hanging brass kitchen lanterns flickering warmly
         for lx, ly in ((kx0 + 92, ky0 + 112), (kx0 + 168, ky0 + 81), (kx0 + 233, ky0 + 108)):
             add_radial_glow(fr, lx, ly + dy, int(26 + pulse * 4), hex_rgb("#ffcb6b"), int(54 + pulse * 16), pixel_step=3)
 
-        # 3. Curling pixel steam wisps from copper ramen pot AND counter ramen bowl
         for sx0, sy0 in ((kx0 + 215, ky0 + 134), (kx0 + 185, ky0 + 184)):
             for si in range(3):
                 prog = (f + si * 7) % n_frames
@@ -1091,44 +1093,36 @@ def render_maus_kitchen(mode: str) -> None:
                 sx = sx0 + si * 4 + int(math.sin((f + si * 4) * 0.6) * 3)
                 rect(px, w, h, sx, sy, 3, 3, steam_c)
 
-        # 4. Gleaming golden cloche sparkle on oak counter
         if f % 6 < 3:
             draw_pixel_sparkle(px, w, h, kx0 + 141, ky0 + 180 + dy, 1 if f % 6 == 1 else 0, gold_hi, gold_mid, u=2)
-
-        # 5. Cute ginger pixel cat on wooden stool purr-sparkle
         if 10 <= f <= 15:
             draw_pixel_sparkle(px, w, h, kx0 + 202, ky0 + 198 + dy - (f - 10) * 2, 1 if f in (12, 13) else 0, gold_hi, gold_mid, u=2)
 
-        # 6. Double-Bezel illuminated order pipeline HUD cleanly centered below floating island (y=356..386)
         act = (f // 7) % 3
         for st_i, (sx, lbl, scol) in enumerate(((744, "MENU", hex_rgb("#68789c")), (882, "QUEUE", ember), (1020, "SERVED", emerald))):
             is_a = (st_i == act)
-            rect(px, w, h, sx, 356, 114, 30, hex_rgb("#06080e"))
-            rect(px, w, h, sx + 3, 359, 108, 24, hex_rgb("#dba446") if is_a else hex_rgb("#26304a"))
-            rect(px, w, h, sx + 6, 362, 102, 18, hex_rgb("#0d111b"))
-            rect(px, w, h, sx + 51, 352, 12, 4, gold_hi if is_a else scol)
+            rect(px, w, h, sx, 358, 114, 30, hex_rgb("#06080e"))
+            rect(px, w, h, sx + 3, 361, 108, 24, hex_rgb("#dfa846") if is_a else hex_rgb("#26304a"))
+            rect(px, w, h, sx + 6, 364, 102, 18, hex_rgb("#0d111b"))
+            rect(px, w, h, sx + 51, 354, 12, 4, gold_hi if is_a else scol)
             lw = measure_3x5(lbl, scale=2)
-            draw_3x5(px, w, h, sx + 57 - lw // 2, 366, lbl, gold_hi if is_a else hex_rgb("#c4bba7"), scale=2)
+            draw_3x5(px, w, h, sx + 57 - lw // 2, 368, lbl, gold_hi if is_a else hex_rgb("#c4bba7"), scale=2)
         for ax in (860, 998):
-            rect(px, w, h, ax, 370, 20, 3, hex_rgb("#875c1d"))
-            rect(px, w, h, ax + ((f * 2) % 16), 370, 5, 3, gold_hi)
+            rect(px, w, h, ax, 372, 20, 3, hex_rgb("#875c1d"))
+            rect(px, w, h, ax + ((f * 2) % 16), 372, 5, 3, gold_hi)
 
         frames.append(fr)
 
     save_quantized_apng(frames, OUT_DIR / f"project-maus-kitchen-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 5 & 6. SKILL PATH AI (684x312) & SOLAR SYSTEM AR (498x312) — DOUBLE-BEZEL + ORBITAL DEPTH
-# ---------------------------------------------------------------------------
+# 5 & 6. RIVETED QUEST TOME CARDS: SKILL PATH AI (684x326) & SOLAR SYSTEM AR (498x326)
 def render_skill_path(mode: str) -> None:
-    w, h = 684, 312
+    w, h = 684, 326
     p = palettes(mode)
-    font_title = load_font(("georgiab.ttf", "georgia.ttf"), 29)
     font_body = load_font(("segoeui.ttf", "arial.ttf"), 15)
-    font_link = load_font(("consolab.ttf", "consola.ttf"), 13)
 
-    art = crisp_pixel_resize(Image.open(ART_FILES["skill"]).convert("RGB"), 264, 264, pixel_grid=2)
+    art = crisp_pixel_resize(Image.open(ART_FILES["skill"]).convert("RGB"), 272, 272, pixel_grid=2)
     base = Image.new("RGB", (w, h), p["bg"])
     bpx = base.load()
     for y in range(h):
@@ -1136,30 +1130,39 @@ def render_skill_path(mode: str) -> None:
         for x in range(w):
             bpx[x, y] = rc
 
-    # Recessed Double-Bezel gilded diorama showcase
-    rect(bpx, w, h, 389, 17, 280, 280, p["frame_out"])
-    rect(bpx, w, h, 392, 20, 274, 274, p["brass"])
-    rect(bpx, w, h, 395, 23, 268, 268, p["frame_in"])
-    rect(bpx, w, h, 392, 20, 9, 9, p["brass_hi"])
-    base.paste(art, (397, 25))
+    rect(bpx, w, h, 383, 19, 286, 286, p["frame_out"])
+    rect(bpx, w, h, 386, 22, 280, 280, p["brass"])
+    rect(bpx, w, h, 389, 25, 274, 274, p["frame_in"])
+    rect(bpx, w, h, 386, 22, 9, 9, p["brass_hi"])
+    base.paste(art, (390, 26))
 
-    draw_3x5(bpx, w, h, 36, 36, "QUEST · 3 STARS", p["gold"], p["text_sh"], scale=3)
-    tx = 36
+    # Quest ribbon pill
+    rect(bpx, w, h, 34, 30, 176, 26, p["brass"])
+    rect(bpx, w, h, 36, 32, 172, 22, p["bg_deep"])
+    draw_3x5(bpx, w, h, 46, 38, "QUEST · 3 STARS", p["gold_hi"] if mode == "dark" else p["gold"], scale=2)
+
+    # Beveled Pixel Display Title
+    draw_5x7(bpx, w, h, 34, 72, "Skill Path AI", p["text"], p["text_sh"], scale=4, bevel=p["gold_hi"] if mode == "dark" else None)
+
+    tx = 34
     for tag in ("TYPESCRIPT", "CAREER ENGINE"):
         tw = measure_3x5(tag, scale=2) + 18
         rect(bpx, w, h, tx, 206, tw, 28, p["tag_bd"])
         rect(bpx, w, h, tx + 2, 208, tw - 4, 24, p["tag_bg"])
         draw_3x5(bpx, w, h, tx + 9, 215, tag, p["text"], scale=2)
         tx += tw + 10
-    draw_sprite(bpx, w, h, 194, 258, ["#..", "##.", "###", "##.", "#.."], {"#": p["ember"]}, cell=2)
+
+    # Tactile MMORPG quest action footer pill
+    rect(bpx, w, h, 34, 258, 224, 34, p["frame_out"])
+    rect(bpx, w, h, 36, 260, 220, 30, p["brass_lo"])
+    rect(bpx, w, h, 38, 262, 216, 26, p["bg_deep"])
+    draw_3x5(bpx, w, h, 50, 270, "> INSPECT QUEST", p["ember"], scale=2)
 
     draw = ImageDraw.Draw(base)
-    draw.text((36, 68), "Skill Path AI", fill=p["text"], font=font_title)
-    draw.text((36, 114), "Turns an existing developer profile into", fill=p["text_sub"], font=font_body)
-    draw.text((36, 137), "a structured skill roadmap, portfolio guide,", fill=p["text_sub"], font=font_body)
-    draw.text((36, 160), "and clear career direction.", fill=p["text_sub"], font=font_body)
-    draw.text((36, 256), "Inspect repository", fill=p["ember"], font=font_link)
-    draw_double_bezel_border(base, p, u=3, mid_clasp=False)
+    draw.text((34, 118), "Turns an existing developer profile into", fill=p["text_sub"], font=font_body)
+    draw.text((34, 141), "a structured skill roadmap, portfolio guide,", fill=p["text_sub"], font=font_body)
+    draw.text((34, 164), "and clear career direction.", fill=p["text_sub"], font=font_body)
+    draw_rpg_border(base, p, u=3, mid_clasp=False, material="iron")
 
     frames: list[Image.Image] = []
     n_frames = 20
@@ -1167,15 +1170,15 @@ def render_skill_path(mode: str) -> None:
         fr = base.copy()
         px = fr.load()
         pulse = math.sin((f / n_frames) * math.tau)
-        add_radial_glow(fr, 594, 94, int(54 + pulse * 10), p["lantern_glow"], int(74 + pulse * 26), pixel_step=3)
-        for sx, sy, ph in ((562, 74, 0), (622, 86, 4), (576, 124, 8), (434, 62, 12), (496, 54, 16)):
+        add_radial_glow(fr, 594, 96, int(54 + pulse * 10), p["lantern_glow"], int(74 + pulse * 26), pixel_step=3)
+        for sx, sy, ph in ((562, 76, 0), (622, 88, 4), (576, 126, 8), (434, 64, 12), (496, 56, 16)):
             if (f // 2 + ph) % 5 == 0:
                 draw_pixel_sparkle(px, w, h, sx, sy, 1, p["gold_hi"], p["gold"], u=2)
         for mi in range(5):
             prog = (f + mi * 4) % n_frames
-            mx = 420 + mi * 44 + int(math.sin((f + mi) * 0.7) * 5)
-            my = 256 - prog * 7
-            if 36 < my < 280:
+            mx = 414 + mi * 44 + int(math.sin((f + mi) * 0.7) * 5)
+            my = 264 - prog * 7
+            if 36 < my < 288:
                 rect(px, w, h, mx, my, 3, 3, p["gold_hi"])
         frames.append(fr)
 
@@ -1183,12 +1186,9 @@ def render_skill_path(mode: str) -> None:
 
 
 def render_solar_ar(mode: str) -> None:
-    """Solar System AR with true Front/Back 3D Orbital Depth Ring occlusion & depth scaling."""
-    w, h = 498, 312
+    w, h = 498, 326
     p = palettes(mode)
-    font_title = load_font(("georgiab.ttf", "georgia.ttf"), 23)
-    font_body = load_font(("segoeui.ttf", "arial.ttf"), 15)
-    font_link = load_font(("consolab.ttf", "consola.ttf"), 13)
+    font_body = load_font(("segoeui.ttf", "arial.ttf"), 14.5)
 
     art = crisp_pixel_resize(Image.open(ART_FILES["solar"]).convert("RGB"), 226, 226, pixel_grid=2)
     base = Image.new("RGB", (w, h), p["bg"])
@@ -1198,62 +1198,66 @@ def render_solar_ar(mode: str) -> None:
         for x in range(w):
             bpx[x, y] = rc
 
-    rect(bpx, w, h, 247, 37, 242, 242, p["frame_out"])
-    rect(bpx, w, h, 250, 40, 236, 236, p["brass"])
-    rect(bpx, w, h, 253, 43, 230, 230, p["frame_in"])
-    rect(bpx, w, h, 250, 40, 9, 9, p["brass_hi"])
-    base.paste(art, (255, 45))
+    rect(bpx, w, h, 247, 45, 242, 242, p["frame_out"])
+    rect(bpx, w, h, 250, 48, 236, 236, p["brass"])
+    rect(bpx, w, h, 253, 51, 230, 230, p["frame_in"])
+    rect(bpx, w, h, 250, 48, 9, 9, p["brass_hi"])
+    base.paste(art, (255, 53))
 
-    draw_3x5(bpx, w, h, 30, 36, "WEBAR · AR.JS", p["gold"], p["text_sh"], scale=3)
+    rect(bpx, w, h, 28, 30, 152, 26, p["brass"])
+    rect(bpx, w, h, 30, 32, 148, 22, p["bg_deep"])
+    draw_3x5(bpx, w, h, 40, 38, "WEBAR · AR.JS", p["gold_hi"] if mode == "dark" else p["gold"], scale=2)
+
+    draw_5x7(bpx, w, h, 28, 70, "Solar", p["text"], p["text_sh"], scale=4, bevel=p["gold_hi"] if mode == "dark" else None)
+    draw_5x7(bpx, w, h, 28, 102, "System AR", p["gold"] if mode == "dark" else p["text"], p["text_sh"], scale=3)
+
     tw = measure_3x5("TYPESCRIPT", scale=2) + 18
-    rect(bpx, w, h, 30, 206, tw, 28, p["tag_bd"])
-    rect(bpx, w, h, 32, 208, tw - 4, 24, p["tag_bg"])
-    draw_3x5(bpx, w, h, 39, 215, "TYPESCRIPT", p["text"], scale=2)
-    draw_sprite(bpx, w, h, 188, 258, ["#..", "##.", "###", "##.", "#.."], {"#": p["ember"]}, cell=2)
+    rect(bpx, w, h, 28, 210, tw, 28, p["tag_bd"])
+    rect(bpx, w, h, 30, 212, tw - 4, 24, p["tag_bg"])
+    draw_3x5(bpx, w, h, 37, 219, "TYPESCRIPT", p["text"], scale=2)
+
+    rect(bpx, w, h, 28, 258, 198, 34, p["frame_out"])
+    rect(bpx, w, h, 30, 260, 194, 30, p["brass_lo"])
+    rect(bpx, w, h, 32, 262, 190, 26, p["bg_deep"])
+    draw_3x5(bpx, w, h, 42, 270, "> INSPECT QUEST", p["ember"], scale=2)
 
     draw = ImageDraw.Draw(base)
-    draw.text((30, 70), "Solar System AR", fill=p["text"], font=font_title)
-    draw.text((30, 114), "Browser learning tool", fill=p["text_sub"], font=font_body)
-    draw.text((30, 137), "uniting product UI with", fill=p["text_sub"], font=font_body)
-    draw.text((30, 160), "3D augmented reality.", fill=p["text_sub"], font=font_body)
-    draw.text((30, 256), "Inspect repository", fill=p["ember"], font=font_link)
-    draw_double_bezel_border(base, p, u=3, mid_clasp=False)
+    draw.text((28, 136), "Browser learning tool", fill=p["text_sub"], font=font_body)
+    draw.text((28, 158), "uniting product UI with", fill=p["text_sub"], font=font_body)
+    draw.text((28, 180), "3D augmented reality.", fill=p["text_sub"], font=font_body)
+    draw_rpg_border(base, p, u=3, mid_clasp=False, material="iron")
 
     frames: list[Image.Image] = []
     n_frames = 20
-    cx, cy = 368, 158
+    cx, cy = 368, 166
     for f in range(n_frames):
         fr = base.copy()
         px = fr.load()
         pulse = math.sin((f / n_frames) * math.tau)
         add_radial_glow(fr, cx, cy, int(46 + pulse * 8), p["ember"], int(48 + pulse * 18), pixel_step=3)
 
-        # True Front/Back 3D Orbital Depth Ring: front arc renders larger & luminous, back arc dims behind sphere
         ang1 = (f / n_frames) * math.tau
         mx1 = int(cx + math.cos(ang1) * 90)
         my1 = int(cy + math.sin(ang1) * 38 - math.cos(ang1) * 18)
         in_front = math.sin(ang1) >= -0.15
-        dist_center = math.hypot(mx1 - cx, my1 - cy)
-        if 258 < mx1 < 476 and 48 < my1 < 268 and (in_front or dist_center > 46):
+        if 258 < mx1 < 476 and 56 < my1 < 276 and (in_front or math.hypot(mx1 - cx, my1 - cy) > 46):
             r_sz = 10 if in_front else 6
-            col_outer = p["glow_rune"] if in_front else p["steel_2"]
-            col_core = p["star"] if in_front else p["glow_rune"]
-            rect(px, w, h, mx1 - r_sz // 2, my1 - r_sz // 2, r_sz, r_sz, col_outer)
-            rect(px, w, h, mx1 - 2, my1 - 2, 4, 4, col_core)
+            rect(px, w, h, mx1 - r_sz // 2, my1 - r_sz // 2, r_sz, r_sz, p["glow_rune"] if in_front else p["steel_2"])
+            rect(px, w, h, mx1 - 2, my1 - 2, 4, 4, p["star"] if in_front else p["glow_rune"])
 
         ang2 = -(f / n_frames) * math.tau + 1.5
         mx2 = int(cx + math.cos(ang2) * 66)
         my2 = int(cy + math.sin(ang2) * 74)
         in_front2 = math.sin(ang2) >= 0.0
-        if 258 < mx2 < 476 and 48 < my2 < 268 and (in_front2 or math.hypot(mx2 - cx, my2 - cy) > 46):
+        if 258 < mx2 < 476 and 56 < my2 < 276 and (in_front2 or math.hypot(mx2 - cx, my2 - cy) > 46):
             rect(px, w, h, mx2 - 3, my2 - 3, 6, 6, p["gold_hi"] if in_front2 else p["brass"])
 
-        for sx, sy, ph in ((272, 66, 0), (460, 72, 4), (276, 246, 8), (456, 242, 12)):
+        for sx, sy, ph in ((272, 74, 0), (460, 80, 4), (276, 254, 8), (456, 250, 12)):
             if (f // 2 + ph) % 4 == 0:
                 draw_pixel_sparkle(px, w, h, sx, sy, 1, p["gold_hi"], p["glow_rune"], u=2)
         if 6 <= f <= 12:
             k = f - 6
-            sx, sy = 272 + k * 24, 62 + k * 8
+            sx, sy = 272 + k * 24, 70 + k * 8
             if sx < 474:
                 rect(px, w, h, sx, sy, 3, 3, p["gold_hi"])
                 rect(px, w, h, sx - 4, sy - 1, 3, 2, p["glow_rune"])
@@ -1262,216 +1266,195 @@ def render_solar_ar(mode: str) -> None:
     save_quantized_apng(frames, OUT_DIR / f"project-solar-ar-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 7-9. ROW 3 ANIMATED 3D ISOMETRIC PLINTH QUEST CARDS (381x246)
-# ---------------------------------------------------------------------------
-def draw_iso_plinth(px, w: int, h: int, cx: int, cy: int, p: dict[str, tuple[int, int, int]]) -> None:
-    """Draw a crisp 3D isometric stone-and-brass miniature floating pedestal in low-res pixel space."""
-    # Top diamond (16 wide x 8 tall)
-    for dy in range(-4, 5):
-        span = 8 - abs(dy) * 2
-        if span > 0:
-            rect(px, w, h, cx - span, cy + dy, span * 2, 1, p["steel_2"] if dy < 0 else p["steel_1"])
-    # Left lit bevel + right shaded bevel
-    for i in range(8):
-        rect(px, w, h, cx - 8 + i, cy + 1 + i // 2, 1, 4, p["steel_1"])
-        rect(px, w, h, cx + i, cy + 4 - i // 2, 1, 4, p["steel_0"])
-    # Brass trim corner glint
-    put(px, w, h, cx, cy - 4, p["brass_hi"])
-    put(px, w, h, cx - 8, cy, p["brass"])
-    put(px, w, h, cx + 7, cy, p["brass_lo"])
-
-
+# 7-9. ROW 3: FULL HD-2D 3D ISOMETRIC FLOATING ISLAND QUEST CARDS (384x364)
 def render_row3_cards(mode: str) -> None:
-    w, h = 127, 82
-    scale = 3
+    w, h = 384, 364
     p = palettes(mode)
-    font_title = load_font(("georgiab.ttf", "georgia.ttf"), 20)
-    font_body = load_font(("segoeui.ttf", "arial.ttf"), 13)
-    font_link = load_font(("consolab.ttf", "consola.ttf"), 12)
+    font_body = load_font(("segoeui.ttf", "arial.ttf"), 13.5)
 
     specs = [
-        ("project-press-release", "Press Release", "Generator", ("Turns structured 5W+1H field notes", "into consistent press release drafts."), ["TYPESCRIPT"], "quill"),
-        ("project-fresh-fish", "Fresh Fish", "E-Commerce", ("Online storefront and order workflow", "built with Laravel, Blade, and MySQL."), ["LARAVEL", "MYSQL", "BLADE"], "fish"),
-        ("project-hmti", "HMTI", "Margonda", ("Public website for the Informatics", "Student Association, UBSI Margonda."), ["TYPESCRIPT"], "banner"),
+        ("project-press-release", "quest_press", "Press Release", "Generator",
+         ("Turns structured 5W+1H field notes", "into consistent press release drafts."),
+         ["TYPESCRIPT"], "press"),
+        ("project-fresh-fish", "quest_fish", "Fresh Fish", "E-Commerce",
+         ("Online storefront and order workflow", "built with Laravel, Blade, and MySQL."),
+         ["LARAVEL", "MYSQL", "BLADE"], "fish"),
+        ("project-hmti", "quest_hmti", "HMTI", "Margonda",
+         ("Public website for the Informatics", "Student Association, UBSI Margonda."),
+         ["TYPESCRIPT"], "hmti"),
     ]
 
-    for slug, t1, t2, lines, tags, kind in specs:
+    gold_hi, gold_mid, ember, rune = hex_rgb("#fff2c2"), hex_rgb("#f0b954"), hex_rgb("#e57a52"), hex_rgb("#65e0cc")
+
+    for card_idx, (slug, art_key, t1, t2, lines, tags, kind) in enumerate(specs):
+        # Extract matching HD-2D 3D isometric quest island cleanly (150x150 fits 164px stage with float room!)
+        isl = extract_floating_island_rgba(ART_FILES[art_key], (116, 116, 908, 908), (154, 154), pixel_grid=2)
+
+        base = Image.new("RGB", (w, h), p["bg"])
+        bpx = base.load()
+        for yy in range(h):
+            rc = blend(p["bg_hi"], p["bg_deep"], yy / max(1, h - 1))
+            for xx in range(w):
+                bpx[xx, yy] = rc
+
+        # Upper Recessed HD-2D 3D Isometric Diorama Stage (x=18..366, y=18..184)
+        sx0, sy0, sw, sh = 18, 18, 348, 166
+        rect(bpx, w, h, sx0 - 3, sy0 - 3, sw + 6, sh + 6, p["frame_out"])
+        rect(bpx, w, h, sx0, sy0, sw, sh, p["brass"])
+        rect(bpx, w, h, sx0 + 3, sy0 + 3, sw - 6, sh - 6, hex_rgb("#121622"))
+        # Subtle astral grid inside diorama stage
+        for gy in range(sy0 + 18, sy0 + sh - 12, 22):
+            for gx in range(sx0 + 18, sx0 + sw - 12, 22):
+                rect(bpx, w, h, gx, gy, 2, 2, hex_rgb("#26304a"))
+
+        # Beveled Pixel Display Quest Title (2 crisp lines max)
+        draw_5x7(bpx, w, h, 24, 198, t1, p["text"], p["text_sh"], scale=3, bevel=p["gold_hi"] if mode == "dark" else None)
+        draw_5x7(bpx, w, h, 24, 222, t2, p["gold"] if mode == "dark" else p["text"], p["text_sh"], scale=3)
+
+        # Riveted tech tags
+        tx = 24
+        for tg in tags:
+            tw = measure_3x5(tg, scale=2) + 14
+            rect(bpx, w, h, tx, 286, tw, 24, p["tag_bd"])
+            rect(bpx, w, h, tx + 2, 288, tw - 4, 20, p["tag_bg"])
+            draw_3x5(bpx, w, h, tx + 7, 293, tg, p["text"], scale=2)
+            tx += tw + 8
+
+        # Bottom MMORPG quest action strip
+        rect(bpx, w, h, 24, 320, 336, 26, p["frame_out"])
+        rect(bpx, w, h, 26, 322, 332, 22, p["bg_deep"])
+        draw_3x5(bpx, w, h, 36, 328, "> INSPECT QUEST", p["ember"], scale=2)
+        draw_3x5(bpx, w, h, 314, 328, "REPO", p["text_mut"], scale=2)
+
+        draw_b = ImageDraw.Draw(base)
+        draw_b.text((24, 248), lines[0], fill=p["text_sub"], font=font_body)
+        draw_b.text((24, 265), lines[1], fill=p["text_sub"], font=font_body)
+        draw_rpg_border(base, p, u=3, mid_clasp=False, material="iron")
+
         frames: list[Image.Image] = []
-        for f in range(20):
-            img = Image.new("RGB", (w, h), p["bg"])
-            px = img.load()
-            for yy in range(h):
-                rc = blend(p["bg_hi"], p["bg_deep"], yy / max(1, h - 1))
-                for xx in range(w):
-                    px[xx, yy] = rc
+        n_frames = 20
+        cx_isl = w // 2
+        for f in range(n_frames):
+            ang = (f / n_frames) * math.tau + card_idx * 1.9
+            pulse = math.sin(ang)
+            dy = int(round(math.sin(ang) * 4))
 
-            # Double-bezel recessed 3D miniature stage (x=86..120, y=7..41)
-            dx0, dy0, dx1, dy1 = 86, 7, 120, 41
-            rect(px, w, h, dx0 - 2, dy0 - 2, dx1 - dx0 + 4, dy1 - dy0 + 4, p["frame_out"])
-            rect(px, w, h, dx0 - 1, dy0 - 1, dx1 - dx0 + 2, dy1 - dy0 + 2, p["brass"])
-            rect(px, w, h, dx0, dy0, dx1 - dx0, dy1 - dy0, hex_rgb("#111522"))
+            fr = base.copy()
+            # Breathing contact shadow beneath floating 3D quest island
+            draw_contact_shadow(fr, cx_isl, 170, int(56 - dy * 2), int(8 - dy * 0.3), hex_rgb("#04060c"), peak_alpha=0.72, step=2)
+            gcol = gold_mid if kind == "press" else (rune if kind == "fish" else ember)
+            add_radial_glow(fr, cx_isl, 100 + dy, 68, gcol, int(30 + pulse * 10), pixel_step=3)
+            fr.paste(isl, (cx_isl - isl.width // 2, 24 + dy), isl)
+            px = fr.load()
 
-            bob = -1 if (f % 10) < 5 else 0
-            # Breathing contact shadow on floor of miniature stage
-            rect(px, w, h, 96 + (1 if bob < 0 else 0), 37, 14 - (2 if bob < 0 else 0), 2, hex_rgb("#05070e"))
-            # 3D isometric stone plinth levitating inside stage
-            draw_iso_plinth(px, w, h, 103, 30 + bob, p)
-
-            if kind == "quill":
-                rect(px, w, h, 96, 14 + bob, 14, 14, p["page"])
-                rect(px, w, h, 95, 13 + bob, 16, 2, p["brass"])
-                rect(px, w, h, 95, 27 + bob, 16, 2, p["brass"])
-                written = 1 + (f // 3) % 6
-                for li in range(min(3, (written + 1) // 2)):
-                    lw = min(9, max(2, (written - li * 2) * 4))
-                    rect(px, w, h, 98, 17 + bob + li * 3, lw, 1, p["ember"] if li == 0 else p["text_mut"])
-                qx, qy = 104 + (f % 4), 11 + bob + ((f // 7) % 3) * 2
-                draw_sprite(px, w, h, qx, qy, ["...HH", "..Hgg", ".Hg..", "g0..."], {"H": p["gold_hi"], "g": p["gold"], "0": p["frame_out"]})
+            if kind == "press":
+                # Hovering golden feather quill sparkle + banker's lantern glow
+                add_radial_glow(fr, cx_isl + 10, 62 + dy, int(26 + pulse * 5), gold_mid, int(62 + pulse * 20), pixel_step=3)
                 if f % 4 < 2:
-                    put(px, w, h, qx - 1, qy + 3, hex_rgb("#65e0cc"))
+                    draw_pixel_sparkle(px, w, h, cx_isl - 12, 66 + dy, 1, gold_hi, gold_mid, u=2)
+                for mi in range(3):
+                    prog = (f + mi * 7) % n_frames
+                    rect(px, w, h, cx_isl - 18 + mi * 18, 86 + dy - prog * 2, 3, 3, gold_hi)
             elif kind == "fish":
-                # Rippling isometric water top & floating wooden crate + pixel fish with continuous foam shimmer
-                rect(px, w, h, 94, 24 + bob, 18, 6, hex_rgb("#1f5470"))
-                sh = f % 10
-                rect(px, w, h, 95 + (sh % 7), 26 + bob, 5, 1, hex_rgb("#52a8c2"))
-                rect(px, w, h, 108 - (sh % 8), 28 + bob, 4, 1, hex_rgb("#52a8c2"))
-                put(px, w, h, 94 + ((f * 2) % 17), 25 + bob, p["page"])
-                rect(px, w, h, 96, 18 + bob, 15, 7, p["wood_2"])
-                rect(px, w, h, 97, 19 + bob, 13, 5, p["wood_3"])
-                draw_sprite(px, w, h, 97, 12 + bob, ["...00000....", ".00TTTTT00..", "0T2TTTTTT00T", ".00TTTTT00.."], {"0": p["frame_out"], "T": hex_rgb("#65e0cc"), "2": p["page"]})
-                rect(px, w, h, 102, 20 + bob, 3, 3, p["gold"])
-                put(px, w, h, 102 + (f % 3), 20 + bob, p["gold_hi"])
+                # Harbor lantern warm flicker + shimmering turquoise voxel water highlights
+                add_radial_glow(fr, cx_isl - 16, 84 + dy, int(24 + pulse * 4), gold_mid, int(58 + pulse * 18), pixel_step=3)
+                for wi in range(4):
+                    wx = cx_isl - 24 + ((f * 3 + wi * 17) % 66)
+                    wy = 122 + dy + (wi % 2) * 8
+                    rect(px, w, h, wx, wy, 4, 2, rune if wi % 2 == 0 else hex_rgb("#d6fff8"))
+                if f % 5 < 2:
+                    draw_pixel_sparkle(px, w, h, cx_isl - 10, 96 + dy, 1, hex_rgb("#ffffff"), rune, u=2)
             else:
-                rect(px, w, h, 94, 10 + bob, 19, 2, p["brass_hi"])
-                wave = 1 if (f % 8) < 4 else 0
-                for by in range(12, 26):
-                    wx = wave if by > 18 else 0
-                    rect(px, w, h, 98 + wx, by + bob, 11, 1, p["crimson"])
-                    if 15 <= by <= 21:
-                        rect(px, w, h, 101 + wx, by + bob, 5, 1, p["gold"])
-                put(px, w, h, 103, 18 + bob, p["gold_hi"])
-                for tx_t in (92, 113):
-                    rect(px, w, h, tx_t, 21 + bob, 2, 7, p["wood_3"])
-                    put(px, w, h, tx_t, 19 + bob - (f % 2), p["gold_hi"])
-                    put(px, w, h, tx_t + 1, 20 + bob, p["ember"])
+                # Twin crackling flame braziers + glowing turquoise crystal beacon
+                add_radial_glow(fr, cx_isl - 20, 74 + dy, int(22 + pulse * 4), ember, int(66 + pulse * 20), pixel_step=3)
+                add_radial_glow(fr, cx_isl + 36, 94 + dy, int(22 + pulse * 4), ember, int(66 + pulse * 20), pixel_step=3)
+                add_radial_glow(fr, cx_isl, 114 + dy, int(24 + pulse * 5), rune, int(64 + pulse * 20), pixel_step=3)
+                for ei in range(3):
+                    prog = (f + ei * 7) % n_frames
+                    rect(px, w, h, cx_isl - 22 + ei * 28, 80 + dy - prog * 2, 3, 3, gold_hi if ei != 1 else rune)
 
-            tx = 9
-            for tg in tags:
-                tw = measure_3x5(tg) + 4
-                rect(px, w, h, tx, 53, tw, 9, p["tag_bd"])
-                rect(px, w, h, tx + 1, 54, tw - 2, 7, p["tag_bg"])
-                draw_3x5(px, w, h, tx + 2, 55, tg, p["text"])
-                tx += tw + 3
-            draw_sprite(px, w, h, 56, 68, ["#..", "##.", "###", "##.", "#.."], {"#": p["ember"]})
+            frames.append(fr)
 
-            hi = img.resize((w * scale, h * scale), Image.NEAREST)
-            draw_double_bezel_border(hi, p, u=3, mid_clasp=False)
-            draw = ImageDraw.Draw(hi)
-            draw.text((26, 24), t1, fill=p["text"], font=font_title)
-            draw.text((26, 48), t2, fill=p["text"], font=font_title)
-            draw.text((26, 94), lines[0], fill=p["text_sub"], font=font_body)
-            draw.text((26, 114), lines[1], fill=p["text_sub"], font=font_body)
-            draw.text((26, 202), "Inspect repository", fill=p["ember"], font=font_link)
-            frames.append(hi)
-
-        save_quantized_apng(frames, OUT_DIR / f"{slug}-{mode}.png", durations=125, colors=128)
+        save_quantized_apng(frames, OUT_DIR / f"{slug}-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 10. ANIMATED 3D ISOMETRIC VOXEL-PIXEL LANGUAGE MONUMENT & WORKING GRIMOIRE (1200x388)
-# ---------------------------------------------------------------------------
+# 10. PHYSICAL LEATHER-BOUND OPEN MMORPG GRIMOIRE & 3D ISOMETRIC CRYSTAL PILLARS (1200x404)
 def draw_iso_pillar(
-    draw: ImageDraw.ImageDraw,
-    cx: int,
-    base_y: int,
-    height: int,
-    half_w: int,
-    half_d: int,
-    top_c: tuple[int, int, int],
-    left_c: tuple[int, int, int],
-    right_c: tuple[int, int, int],
-    outline: tuple[int, int, int],
-    cap_hi: tuple[int, int, int],
+    draw: ImageDraw.ImageDraw, cx: int, base_y: int, height: int, half_w: int, half_d: int,
+    top_c: tuple[int, int, int], left_c: tuple[int, int, int], right_c: tuple[int, int, int],
+    outline: tuple[int, int, int], cap_hi: tuple[int, int, int],
 ) -> None:
-    """Draw a crisp 3D isometric hexagonal/cubic voxel-pixel crystal pillar with beveled brass cap."""
     ty = base_y - height
-    # Ground contact shadow
     shadow = [(cx, base_y + half_d + 4), (cx + half_w + 5, base_y + 2), (cx, base_y - half_d + 2), (cx - half_w - 5, base_y + 2)]
     draw.polygon(shadow, fill=outline)
-    # Left illuminated vertical face
     left_poly = [(cx - half_w, ty), (cx, ty + half_d), (cx, base_y + half_d), (cx - half_w, base_y)]
-    # Right shaded vertical face
     right_poly = [(cx, ty + half_d), (cx + half_w, ty), (cx + half_w, base_y), (cx, base_y + half_d)]
-    # Top isometric diamond face
     top_poly = [(cx, ty - half_d), (cx + half_w, ty), (cx, ty + half_d), (cx - half_w, ty)]
-
     draw.polygon(left_poly, fill=left_c, outline=outline)
     draw.polygon(right_poly, fill=right_c, outline=outline)
     draw.polygon(top_poly, fill=top_c, outline=outline)
-
-    # Machined top specular inner diamond rim
     inner_top = [(cx, ty - half_d + 4), (cx + half_w - 5, ty), (cx, ty + half_d - 4), (cx - half_w + 5, ty)]
     draw.polygon(inner_top, fill=cap_hi)
-    # Crisp vertical center ridge highlight
     draw.line([(cx, ty + half_d), (cx, base_y + half_d)], fill=cap_hi, width=2)
 
 
 def render_stack_monument(mode: str) -> None:
-    """Open Illuminated Grimoire housing animated 3D Isometric Voxel Language Pillars + Working Stack."""
-    w, h = 1200, 388
+    w, h = 1200, 404
     p = palettes(mode)
-    font_h = load_font(("georgiab.ttf", "georgia.ttf"), 21)
     font_item = load_font(("georgiab.ttf", "georgia.ttf"), 18)
     font_mono = load_font(("consola.ttf", "cour.ttf"), 12.5)
     font_mono_b = load_font(("consolab.ttf", "consola.ttf"), 13)
     font_foot = load_font(("consola.ttf", "cour.ttf"), 11)
 
-    base = Image.new("RGB", (w, h), p["bg"])
+    base = Image.new("RGB", (w, h), p["wood_1"])
     bpx = base.load()
-    # Twin open grimoire pages shading softly into center spine
-    for x in range(15, 596):
-        t = (x - 15) / 581.0
+
+    # Physical stacked parchment page edges on left & right of open leather spellbook!
+    for layer in range(3):
+        off = 12 + layer * 4
+        col = p["page_edge"] if layer % 2 == 0 else p["wood_2"]
+        rect(bpx, w, h, off, 14 + layer * 2, w - 2 * off, h - 28 - layer * 4, col)
+
+    # Twin open grimoire pages shading softly into center leather spine (x=24..594 & 606..1176)
+    for x in range(24, 594):
+        t = (x - 24) / 570.0
         col = blend(p["bg_hi"], p["bg_deep"], (t ** 2.4) * 0.85)
-        for y in range(15, h - 15):
+        for y in range(20, h - 20):
             bpx[x, y] = col
-    for x in range(604, w - 15):
-        t = (x - 604) / 581.0
+    for x in range(606, w - 24):
+        t = (x - 606) / 570.0
         col = blend(p["bg_deep"], p["bg_hi"], min(1.0, (t ** 0.45) * 0.92))
-        for y in range(15, h - 15):
+        for y in range(20, h - 20):
             bpx[x, y] = col
 
-    # Subtle astral grid dots across both pages
     dot_c = blend(p["bg"], p["frame_hi"], 0.25)
-    for y in range(28, h - 24, 28):
-        for x in range(28, w - 24, 28):
-            if abs(x - 600) > 14:
+    for y in range(32, h - 26, 28):
+        for x in range(34, w - 34, 28):
+            if abs(x - 600) > 16:
                 rect(bpx, w, h, x, y, 2, 2, dot_c)
 
-    # Carved book spine + hanging crimson-gold forked bookmark ribbon
-    rect(bpx, w, h, 594, 15, 12, h - 30, p["frame_in"])
-    rect(bpx, w, h, 597, 15, 6, h - 30, p["wood_2"])
-    rect(bpx, w, h, 599, 15, 2, h - 30, p["brass_lo"])
-    rect(bpx, w, h, 593, 15, 14, 46, p["crimson_dk"])
-    rect(bpx, w, h, 595, 15, 10, 42, p["crimson"])
-    rect(bpx, w, h, 599, 15, 2, 38, p["brass_hi"])
-    rect(bpx, w, h, 593, 61, 4, 7, p["crimson"])
-    rect(bpx, w, h, 603, 61, 4, 7, p["crimson"])
+    # Leather & brass center book spine + hanging crimson-gold forked bookmark ribbon
+    rect(bpx, w, h, 592, 14, 16, h - 28, p["frame_in"])
+    rect(bpx, w, h, 596, 14, 8, h - 28, p["wood_2"])
+    rect(bpx, w, h, 599, 14, 2, h - 28, p["brass_lo"])
+    rect(bpx, w, h, 592, 14, 16, 48, p["crimson_dk"])
+    rect(bpx, w, h, 594, 14, 12, 44, p["crimson"])
+    rect(bpx, w, h, 599, 14, 2, 40, p["brass_hi"])
+    rect(bpx, w, h, 592, 62, 5, 8, p["crimson"])
+    rect(bpx, w, h, 603, 62, 5, 8, p["crimson"])
 
-    # Left Recessed 3D Isometric Obsidian Monument Stage (x=38..572, y=74..332)
-    sx0, sy0, sw, sh = 38, 74, 534, 256
-    stage_bg = hex_rgb("#101420")
+    # Left Recessed 3D Isometric Crystal Monument Stage (x=44..574, y=78..342)
+    sx0, sy0, sw, sh = 44, 78, 530, 262
     rect(bpx, w, h, sx0 - 3, sy0 - 3, sw + 6, sh + 6, p["frame_out"])
-    rect(bpx, w, h, sx0, sy0, sw, sh, p["brass"] if mode == "dark" else p["frame_mid"])
-    rect(bpx, w, h, sx0 + 3, sy0 + 3, sw - 6, sh - 6, stage_bg)
+    rect(bpx, w, h, sx0, sy0, sw, sh, p["brass"])
+    rect(bpx, w, h, sx0 + 3, sy0 + 3, sw - 6, sh - 6, hex_rgb("#101420"))
 
     draw_b = ImageDraw.Draw(base)
-    # Isometric perspective floor deck inside left monument stage
-    deck_poly = [(sx0 + 18, 280), (sx0 + sw - 18, 280), (sx0 + sw - 46, 308), (sx0 + 46, 308)]
+    deck_poly = [(sx0 + 18, 288), (sx0 + sw - 18, 288), (sx0 + sw - 46, 316), (sx0 + 46, 316)]
     draw_b.polygon(deck_poly, fill=hex_rgb("#182034"), outline=hex_rgb("#354161"))
     for gx in range(sx0 + 68, sx0 + sw - 40, 68):
-        draw_b.line([(gx, 280), (gx - 12, 308)], fill=hex_rgb("#26314c"), width=1)
-    draw_b.line([(sx0 + 32, 294), (sx0 + sw - 32, 294)], fill=hex_rgb("#26314c"), width=1)
+        draw_b.line([(gx, 288), (gx - 12, 316)], fill=hex_rgb("#26314c"), width=1)
+    draw_b.line([(sx0 + 32, 302), (sx0 + sw - 32, 302)], fill=hex_rgb("#26314c"), width=1)
 
     langs = [
         ("TS", 9, hex_rgb("#f7a960"), hex_rgb("#e57a52"), hex_rgb("#a84a2a"), hex_rgb("#fff0b5")),
@@ -1485,75 +1468,76 @@ def render_stack_monument(mode: str) -> None:
 
     pillar_coords: list[tuple[int, int, str, int]] = []
     for idx, (code, count, top_c, left_c, right_c, cap_hi) in enumerate(langs):
-        px_c = sx0 + 54 + idx * 71
+        px_c = sx0 + 52 + idx * 71
         bh = 22 + int((count / 9.0) * 144)
-        base_y = 288
+        base_y = 296
         draw_iso_pillar(draw_b, px_c, base_y, bh, half_w=20, half_d=9, top_c=top_c, left_c=left_c, right_c=right_c, outline=hex_rgb("#07090f"), cap_hi=cap_hi)
-        draw_b.text((px_c, 310), code, fill=hex_rgb("#c4bba7"), font=font_mono_b, anchor="mt")
+        draw_b.text((px_c, 318), code, fill=hex_rgb("#c4bba7"), font=font_mono_b, anchor="mt")
         pillar_coords.append((px_c, base_y - bh, code, count))
 
-    # Page titles & footer source
-    draw_b.text((40, 38), "Language distribution", fill=p["text"], font=font_h)
-    draw_b.text((570, 44), "20 original repos (22 public)", fill=p["text_mut"], font=font_mono, anchor="rt")
-    draw_b.text((40, 346), "Source: github.com/Sutannn13 public original repositories · Verified Dec 2026", fill=p["text_mut"], font=font_foot)
+    # Crisp Pixel Display Book Chapter Headings
+    draw_5x7(bpx, w, h, 44, 40, "Language Spires", p["text"], p["text_sh"], scale=3, bevel=p["gold_hi"] if mode == "dark" else None)
+    draw_b.text((572, 46), "20 original repos (22 public)", fill=p["text_mut"], font=font_mono, anchor="rt")
+    draw_b.text((44, 356), "Source: github.com/Sutannn13 public original repositories · Verified Dec 2026", fill=p["text_mut"], font=font_foot)
 
-    draw_b.text((634, 38), "Working grimoire", fill=p["text"], font=font_h)
-    draw_b.text((1158, 44), "Daily tools", fill=p["ember"], font=font_mono, anchor="rt")
+    draw_5x7(bpx, w, h, 632, 40, "Working Grimoire", p["text"], p["text_sh"], scale=3, bevel=p["gold_hi"] if mode == "dark" else None)
+    draw_b.text((1154, 46), "Equipped tools", fill=p["ember"], font=font_mono, anchor="rt")
 
-    # Right page: CV-synced Working Stack with 3D isometric gilded diamond rune markers (NO cheap 01/02/03/04!)
-    stacks = [
-        ("Backend systems", "Laravel 12 · PHP · REST API · PostgreSQL · MySQL", p["ember"]),
-        ("Product interface", "TypeScript · React · Next.js · Tailwind CSS", p["gold"]),
-        ("Workflow & ops", "Git · GitHub Actions · Laravel Reverb · Postman", p["glow_rune"]),
-        ("Extending next", "Supabase · Realtime systems · Automated testing", p["steel_2"]),
+    # Right page: 4 bespoke 8x8 pixel skill icons + CV-synced stack categories
+    icon_pal = {"0": p["frame_out"], "g": p["brass"], "H": p["brass_hi"], "r": p["ember"], "T": p["glow_rune"], "s": p["steel_2"], "p": p["page"]}
+    skill_icons = [
+        ["..0000..", ".0rrrr0.", "0rHHHHr0", "0rrrrrr0", ".0gggg0.", "..0gg0..", ".00gg00.", "00000000"],
+        ["...00...", "..0HH0..", ".0HggH0.", "0HggggH0", ".0HggH0.", "..0gg0..", "...00...", "........"],
+        [".00..00.", "0TT00TT0", ".0TTTT0.", "00THHT00", "00THHT00", ".0TTTT0.", "0TT00TT0", ".00..00."],
+        ["...00...", "..0ss0..", ".0sHHs0.", "0sHppHs0", ".0sHHs0.", "..0ss0..", "...00...", "........"],
     ]
-    for idx, (title, items, gem_c) in enumerate(stacks):
-        ry = 98 + idx * 66
-        # 3D isometric faceted gem marker
-        mx, my = 648, ry + 10
-        draw_b.polygon([(mx, my - 11), (mx + 11, my), (mx, my + 11), (mx - 11, my)], fill=p["frame_out"])
-        draw_b.polygon([(mx, my - 8), (mx + 8, my), (mx, my + 8), (mx - 8, my)], fill=p["brass"])
-        draw_b.polygon([(mx, my - 5), (mx + 5, my), (mx, my + 5), (mx - 5, my)], fill=gem_c)
-        draw_b.text((674, ry - 4), title, fill=p["text"], font=font_item)
-        draw_b.text((674, ry + 20), items, fill=p["text_sub"], font=font_mono)
+    stacks = [
+        ("Backend systems", "Laravel 12 · PHP · REST API · PostgreSQL · MySQL"),
+        ("Product interface", "TypeScript · React · Next.js · Tailwind CSS"),
+        ("Workflow & ops", "Git · GitHub Actions · Laravel Reverb · Postman"),
+        ("Extending next", "Supabase · Realtime systems · Automated testing"),
+    ]
+    for idx, ((title, items), spr) in enumerate(zip(stacks, skill_icons)):
+        ry = 98 + idx * 70
+        # Recessed pixel skill icon socket
+        rect(bpx, w, h, 632, ry - 4, 42, 42, p["frame_out"])
+        rect(bpx, w, h, 634, ry - 2, 38, 38, p["brass"])
+        rect(bpx, w, h, 636, ry, 34, 34, p["bg_deep"])
+        draw_sprite(bpx, w, h, 641, ry + 5, spr, icon_pal, cell=3)
+        draw_b.text((688, ry - 4), title, fill=p["text"], font=font_item)
+        draw_b.text((688, ry + 20), items, fill=p["text_sub"], font=font_mono)
         if idx < len(stacks) - 1:
-            rect(bpx, w, h, 634, ry + 48, 524, 1, p["divider"])
+            rect(bpx, w, h, 632, ry + 50, 522, 1, p["divider"])
 
-    draw_double_bezel_border(base, p, u=3, mid_clasp=True)
+    draw_rpg_border(base, p, u=3, mid_clasp=True, material="wood")
 
     frames: list[Image.Image] = []
     n_frames = 20
-    gold_hi = hex_rgb("#fff2c2")
-    gold_mid = hex_rgb("#f0b954")
-    rune = hex_rgb("#65e0cc")
+    gold_hi, gold_mid, rune = hex_rgb("#fff2c2"), hex_rgb("#f0b954"), hex_rgb("#65e0cc")
 
     for f in range(n_frames):
         fr = base.copy()
         px = fr.load()
         pulse = math.sin((f / n_frames) * math.tau)
 
-        # Warm glowing beacons pulsing atop the 2 flagship 3D isometric pillars (TS 9 & JS 4)
         ts_x, ts_y, _, _ = pillar_coords[0]
         js_x, js_y, _, _ = pillar_coords[1]
         py_x, py_y, _, _ = pillar_coords[2]
-        add_radial_glow(fr, ts_x, ts_y - 4, int(36 + pulse * 7), hex_rgb("#ffcb6b"), int(64 + pulse * 20), pixel_step=3)
-        add_radial_glow(fr, js_x, js_y - 4, int(28 + pulse * 5), hex_rgb("#ffcb6b"), int(46 + pulse * 16), pixel_step=3)
+        add_radial_glow(fr, ts_x, ts_y - 4, int(34 + pulse * 7), hex_rgb("#ffcb6b"), int(64 + pulse * 20), pixel_step=3)
+        add_radial_glow(fr, js_x, js_y - 4, int(26 + pulse * 5), hex_rgb("#ffcb6b"), int(46 + pulse * 16), pixel_step=3)
 
-        # Rising golden & cyan mana motes floating up from the 3D pillars
         for mi, (mx0, my0, col) in enumerate(((ts_x, ts_y, gold_hi), (js_x, js_y, gold_mid), (py_x, py_y, rune))):
             prog = (f + mi * 7) % n_frames
             my = my0 - 8 - prog * 3
             mx = mx0 + int(math.sin((f + mi * 4) * 0.65) * 6)
-            if 82 < my < 280:
+            if 86 < my < 288:
                 rect(px, w, h, mx, my, 3, 3, col)
 
-        # Subtle twinkle beside TS & JS pillar peaks
         if f % 6 < 2:
             draw_pixel_sparkle(px, w, h, ts_x + 22, ts_y - 8, 1, gold_hi, gold_mid, u=2)
         if (f + 3) % 6 < 2:
             draw_pixel_sparkle(px, w, h, js_x + 20, js_y - 6, 1, gold_hi, rune, u=2)
 
-        # Draw razor-sharp count numerals AFTER glow so radial pulse never dithers typography!
         draw_f = ImageDraw.Draw(fr)
         for px_c, top_y, _, count in pillar_coords:
             draw_f.text((px_c, top_y - 28), str(count), fill=hex_rgb("#f5eedc"), font=font_mono_b, anchor="mt")
@@ -1563,48 +1547,47 @@ def render_stack_monument(mode: str) -> None:
     save_quantized_apng(frames, OUT_DIR / f"stack-monument-{mode}.png", durations=125, colors=192)
 
 
-# ---------------------------------------------------------------------------
-# 11. FULL-BLEED ILLUSTRATED CASTLE BALCONY & STARGAZING CAT FOOTER (1200x366)
-# ---------------------------------------------------------------------------
+# 11. GRAND MMORPG CASTLE BALCONY HORIZON FOOTER (1200x374)
 def build_footer_base(mode: str) -> Image.Image:
-    w, h = 1200, 366
+    w, h = 1200, 374
     p = palettes(mode)
     src = Image.open(ART_FILES[f"footer_{mode}"]).convert("RGB")
     full = crisp_pixel_resize(src, w, 670, pixel_grid=2)
 
     base = Image.new("RGB", (w, h))
-    top_sky = full.crop((0, 0, w, 138))
-    bot_scene = full.crop((0, 670 - 260, w, 670))
+    top_sky = full.crop((0, 0, w, 144))
+    bot_scene = full.crop((0, 670 - 262, w, 670))
     base.paste(top_sky, (0, 0))
-    base.paste(bot_scene, (0, h - 260))
+    base.paste(bot_scene, (0, h - 262))
 
     tpx = top_sky.load()
     bpx = base.load()
-    for y in range(106, 138):
-        a = (y - 106) / 32.0
+    for y in range(112, 144):
+        a = (y - 112) / 32.0
         for x in range(w):
             bpx[x, y] = blend(tpx[x, y], bpx[x, y], a)
 
     scrim = hex_rgb("#0d1221") if mode == "dark" else hex_rgb("#f7f1e3")
-    for y in range(16, 166):
-        wy = max(0.0, 1.0 - abs((y - 90) / 76.0)) ** 0.7
-        for x in range(130, 1070):
-            wx = max(0.0, 1.0 - abs((x - 600) / 470.0)) ** 0.6
-            a = wx * wy * (0.44 if mode == "dark" else 0.60)
+    for y in range(16, 174):
+        wy = max(0.0, 1.0 - abs((y - 94) / 80.0)) ** 0.7
+        for x in range(120, 1080):
+            wx = max(0.0, 1.0 - abs((x - 600) / 480.0)) ** 0.6
+            a = wx * wy * (0.48 if mode == "dark" else 0.62)
             if a > 0.01:
                 bpx[x, y] = blend(bpx[x, y], scrim, a)
 
-    font_motto = load_font(("georgiab.ttf", "georgia.ttf"), 30)
-    font_sub = load_font(("segoeui.ttf", "arial.ttf"), 15.5)
-    font_meta = load_font(("consola.ttf", "cour.ttf"), 12)
-    draw = ImageDraw.Draw(base)
-    if mode == "dark":
-        draw.text((602, 36), "Observe the problem · Design the flow · Ship the system", fill=p["text_sh"], font=font_motto, anchor="mt")
-    draw.text((600, 34), "Observe the problem · Design the flow · Ship the system", fill=p["text"], font=font_motto, anchor="mt")
-    draw.text((600, 84), "Web Developer Intern at PT Kamiko Cipta Solusi. Open to focused product collaborations and technical discussions.", fill=p["text_sub"], font=font_sub, anchor="mt")
-    draw.text((600, 116), "Sutan Arlie Johan · Depok, Indonesia · sutanarliejohan@gmail.com", fill=p["text_mut"], font=font_meta, anchor="mt")
+    # Centered beveled pixel-art motto banner
+    motto = "Observe · Design · Ship"
+    mw = measure_5x7(motto, scale=4)
+    draw_5x7(bpx, w, h, 600 - mw // 2, 32, motto, p["text"], p["text_sh"], scale=4, bevel=p["gold_hi"] if mode == "dark" else None)
 
-    draw_double_bezel_border(base, p, u=3, mid_clasp=True)
+    font_sub = load_font(("segoeui.ttf", "arial.ttf"), 15.5)
+    font_meta = load_font(("consolab.ttf", "consola.ttf"), 12.5)
+    draw = ImageDraw.Draw(base)
+    draw.text((600, 82), "Web Developer Intern at PT Kamiko Cipta Solusi. Open to focused product collaborations and technical discussions.", fill=p["text_sub"], font=font_sub, anchor="mt")
+    draw.text((600, 114), "Sutan Arlie Johan · Depok, Indonesia · sutanarliejohan@gmail.com", fill=p["gold"] if mode == "dark" else p["text_mut"], font=font_meta, anchor="mt")
+
+    draw_rpg_border(base, p, u=3, mid_clasp=True, material="gold")
     return base
 
 
@@ -1620,19 +1603,19 @@ def render_footer(mode: str) -> None:
         px = fr.load()
         pulse = math.sin((f / n_frames) * math.tau)
 
-        add_radial_glow(fr, 320, 228, int(76 + pulse * 12), p["lantern_glow"], int(78 + pulse * 26) if mode == "dark" else int(44 + pulse * 18), pixel_step=3)
+        add_radial_glow(fr, 320, 234, int(76 + pulse * 12), p["lantern_glow"], int(78 + pulse * 26) if mode == "dark" else int(44 + pulse * 18), pixel_step=3)
         for ei in range(5):
             prog = (f + ei * 4) % n_frames
-            ey = 220 - prog * 3
+            ey = 226 - prog * 3
             ex = 304 + ei * 8 + int(math.sin((f + ei * 3) * 0.7) * 5)
-            if ey > 142:
+            if ey > 146:
                 rect(px, w, h, ex, ey, 3, 3, p["gold_hi"] if ei % 2 == 0 else p["ember"])
 
         if f % 4 < 3:
-            rect(px, w, h, 766, 248, 3, 3, p["gold_hi"])
-            rect(px, w, h, 774, 256, 3, 3, p["gold"])
+            rect(px, w, h, 766, 254, 3, 3, p["gold_hi"])
+            rect(px, w, h, 774, 262, 3, 3, p["gold"])
 
-        for fx0, fy0, ph in ((190, 204, 0), (412, 192, 3), (586, 270, 6), (674, 280, 10), (924, 206, 14), (1092, 190, 17)):
+        for fx0, fy0, ph in ((190, 210, 0), (412, 198, 3), (586, 276, 6), (674, 286, 10), (924, 212, 14), (1092, 196, 17)):
             ang = ((f + ph) / n_frames) * math.tau
             fx = int(fx0 + math.sin(ang) * 11)
             fy = int(fy0 + math.cos(ang * 2) * 5)
@@ -1656,7 +1639,7 @@ def render_footer(mode: str) -> None:
 
         if 8 <= f <= 15:
             k = f - 8
-            draw_pixel_sparkle(px, w, h, 1016, 186 - k * 2, 1 if k in (2, 3, 4) else 0, p["gold_hi"], p["gold"], u=2)
+            draw_pixel_sparkle(px, w, h, 1016, 192 - k * 2, 1 if k in (2, 3, 4) else 0, p["gold_hi"], p["gold"], u=2)
 
         frames.append(fr)
 
